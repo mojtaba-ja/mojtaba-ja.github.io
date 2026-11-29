@@ -349,12 +349,13 @@ ol.pubs > li::marker { color: var(--muted); font-size: .92rem; }
 .badge-preprint  { color: #29a9cf; }
 .badge-prep      { color: var(--muted); }
 
-/* Deep inks on Clean Soft White (#fcfcfc). Contrast (on bg / card):
-   green 6.6:1 / 6.1:1, amber 6.5:1 / 5.9:1, blue 7.2:1 / 6.6:1. */
-:root[data-theme="light"] .badge-published { color: #136932; }
-:root[data-theme="light"] .badge-review    { color: #825206; }
-:root[data-theme="light"] .badge-revision  { color: #825206; }
-:root[data-theme="light"] .badge-preprint  { color: #0056a3; }
+/* Soft tinted pills on Clean Soft White (#fcfcfc). Contrast (text on pill):
+   green 4.7:1, amber 4.6:1, blue 5.2:1, neutral 6.7:1 — all pass WCAG AA. */
+:root[data-theme="light"] .badge-published { color: #15803d; background: #e1fdec; border-color: #86efac; }
+:root[data-theme="light"] .badge-review    { color: #b45309; background: #fef5d4; border-color: #f6c965; }
+:root[data-theme="light"] .badge-revision  { color: #b45309; background: #fef5d4; border-color: #f6c965; }
+:root[data-theme="light"] .badge-preprint  { color: #0369a1; background: #e0f2fe; border-color: #7dd3fc; }
+:root[data-theme="light"] .badge-prep      { color: var(--muted); background: var(--card); border-color: var(--rule); }
 
 /* ---------- Selected research ----------
    The only section with pictures, so it gets the only card-ish treatment on

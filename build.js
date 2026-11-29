@@ -189,9 +189,11 @@ function pubItem(p, base) {
     ? `<div class="pub-links">${parts.join(`<span class="sep"> &middot; </span>`)}</div>`
     : "";
 
+  const statusBadge = p.group === "peer-reviewed" ? "" : badge(p.status);
+
   return `
         <li>
-          <div class="pub-title">${titleHtml}${badge(p.status)}</div>
+          <div class="pub-title">${titleHtml}${statusBadge}</div>
           <div class="pub-authors">${p.authors}</div>
           <div class="pub-venue">${p.venues.join(" &middot; ")}${note}</div>
           ${linkLine}
