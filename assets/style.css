@@ -118,6 +118,19 @@ h2 {
   padding-bottom: 3px;
 }
 
+/* Subheadings inside grouped sections (e.g., Conference / Workshop under
+   Presentations): same muted letter-spaced kind as .lede-title so they never
+   compete with the bold entry titles beneath them. */
+section > h3 {
+  margin: 1.25rem 0 .45rem;
+  font-weight: 400;
+  font-size: .8rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+section > h2 + h3 { margin-top: .7rem; }
+
 p { margin: .4rem 0; }
 
 .muted { color: var(--muted); }

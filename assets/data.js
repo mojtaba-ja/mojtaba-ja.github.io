@@ -63,8 +63,8 @@ const interests = [
   "Spatial Graph Neural Networks",
   "Computer Vision &amp; LiDAR Processing",
   "Urban Transportation Safety Modeling",
-  "Urban Digital Twins &amp; CFD Simulation",
   "Spatiotemporal Flow Prediction",
+  "Urban Digital Twins &amp; CFD Simulation",
 ];
 
 /* Publications.
@@ -367,8 +367,8 @@ const presentations = [
 ];
 
 const talkSections = [
-  { key: "conference", title: "Conference Presentations", short: "Conference" },
-  { key: "workshop", title: "Workshop Presentations", short: "Workshop" },
+  { key: "conference", title: "Conference", short: "Conference" },
+  { key: "workshop", title: "Workshop", short: "Workshop" },
 ];
 
 /* News is for things that are not already listed elsewhere on the page, or that
@@ -704,5 +704,5 @@ const skills = [
   { group: "Programming &amp; Tools", items: "Python, MATLAB, LaTeX, Typst, Git, Tableau" },
   { group: "AI &amp; Machine Learning", items: "PyTorch, TensorFlow, Keras" },
   { group: "Data Science", items: "Pandas, NumPy, Scikit-learn, GeoPandas, ArcGIS" },
-  { group: "Engineering Software", items: "ABAQUS, OpenFOAM (HPC), ParaView, SAP2000, ETABS, SAFE, Synchro, Civil 3D, MicroStation, AutoCAD" },
+  { group: "Engineering Software", items: "Synchro, Civil 3D, MicroStation, AutoCAD, OpenFOAM (HPC), ParaView, ABAQUS, SAP2000, ETABS, SAFE" },
 ];

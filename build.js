@@ -225,6 +225,15 @@ const talkList = (key) => {
   return `<ol class="pubs">${li}</ol>`;
 };
 
+const presentations = () =>
+  D.talkSections
+    .map((g) => {
+      const inner = talkList(g.key);
+      return inner ? `<h3>${g.title}</h3>${inner}` : "";
+    })
+    .filter(Boolean)
+    .join("");
+
 const news = () => {
   const items = [...D.news]
     .sort((a, b) => new Date(b.date) - new Date(a.date))
@@ -413,15 +422,14 @@ function collect(fn) {
 
 /* THE HOME PAGE IS THE CV.
    There is no second web copy of it. A visitor who wants the record reads this
-   page; a recruiter who wants a file clicks CV (PDF) in the masthead and gets
-   the file. Two web pages holding the same content was one page too many, and
-   it split the search ranking between them.
+   page; a recruiter who wants a file clicks CV in the masthead and gets the
+   file. Two web pages holding the same content was one page too many, and it
+   split the search ranking between them.
 
-   Order: what he studies, what is new, what he has published, what he has
-   said, where he has worked, what he was given, who he taught, what he can
-   use. It is the CV's own order, which is the order a reader of an academic
-   page already expects — the only thing gained by inventing a new one is that
-   nobody can find anything.
+   Order: interests first, then the core record (Experience, Education, Skills)
+   so both consulting/industry visitors and faculty readers see roles, degrees,
+   and tools right away, followed by papers, presentations, teaching, awards,
+   funding, mentoring, and news at the bottom.
 
    The work with pictures in it is NOT here. Figures and 27-second animations
    below a biography make a page that scrolls forever and buries the record
@@ -431,19 +439,16 @@ function collect(fn) {
 const homeSections = (base) =>
   collect((add) => {
     add("interests", "Research Interests", interests(), "Interests");
-    add("news", "News", news());
-    D.pubSections.forEach((g) => add(slugId(g.short), g.title, pubList(g.key, base), g.short));
-    D.talkSections.forEach((g) => add(slugId(g.short), g.title, talkList(g.key), g.short));
     add("experience", "Experience", experience(false));
-    add("teaching", "Teaching", teaching());
     add("education", "Education", education());
+    add("skills", "Technical Skills", skills(), "Skills");
+    D.pubSections.forEach((g) => add(slugId(g.short), g.title, pubList(g.key, base), g.short));
+    add("presentations", "Presentations", presentations());
+    add("teaching", "Teaching", teaching());
+    add("awards", "Awards", list(D.awards));
     add("funding", "Research Funding", list(D.funding), "Funding");
     add("mentoring", "Mentoring", mentoring());
-    add("awards", "Awards", list(D.awards));
-    // Affiliations are on the CV (PDF), not here — see the note in data.js.
-    // To restore: add("affiliations", "Professional Affiliations",
-    //                 list(D.affiliations), "Affiliations");
-    add("skills", "Technical Skills", skills(), "Skills");
+    add("news", "News", news());
   });
 
 /* The projects page: everything that earns its space by being looked at.

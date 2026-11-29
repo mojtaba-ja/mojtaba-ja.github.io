@@ -108,30 +108,33 @@ Talks live in their own `presentations` list, kept out of the paper list:
 },
 ```
 
-`talkSections` names those two sections the same way `pubSections` does.
+`talkSections` sets the `Conference` and `Workshop` subheadings inside the unified `Presentations` section.
 
-## The site is three kinds of page
+## The site is two main pages
 
 | Page | Answers | Built from |
 |---|---|---|
-| `/` | "Who is this and is he any good?" — 30 seconds | `homeSections()` |
-| `/cv/` | "Give me the complete record." | `cvSections()` |
+| `/` | Complete profile and academic/engineering record | `homeSections()` |
+| `/projects/` | Visual portfolio: selected research figures and code demos | `projectSections()` |
 
-The homepage is a funnel: masthead → Selected Research (pictures) → Publications
-→ Working Papers → Code → News → Education → Experience (compact) → a link to
-`/cv/`. News sits below the papers deliberately — dated one-liners are the
-weakest content on the page and should not be the first thing a stranger reads.
-Experience on the homepage shows roles and dates only; the bullets are on
-`/cv/`, driven by the same data and the same renderer.
+(`/cv/` still redirects to `/` so old links never 404.)
+
+Homepage order: masthead → Research Interests → Experience → Education →
+Technical Skills → Publications → Working Papers → Presentations (Conference,
+then Workshop) → Teaching → Awards → Research Funding → Mentoring → News →
+a link to `/projects/`. Putting `Experience`, `Education`, and `Skills` before
+the papers helps both consulting recruiters and faculty readers; `News` sits at
+the bottom deliberately because dated one-liners repeat items already listed
+above.
 
 ## Page order and the jump nav
 
-`homeSections()` and `cvSections()` in `build.js` are the two pages: one line
-per section, in the order they appear. The row of jump links under the photo is generated from that
-same list, so a section can never be missing from the nav, and an empty section
-(no data) prints neither a heading nor a link. To move a section, move its line;
-to rename it, change the title there; the anchor (`#working-papers`) follows the
-short nav label automatically.
+`homeSections()` and `projectSections()` in `build.js` define the two pages:
+one line per section, in the order they appear. The row of jump links under the
+photo is generated from that same list, so a section can never be missing from
+the nav, and an empty section (no data) prints neither a heading nor a link. To
+move a section, move its line; to rename it, change the title there; the anchor
+(`#working-papers`) follows the short nav label automatically.
 
 ## Add a news item
 
