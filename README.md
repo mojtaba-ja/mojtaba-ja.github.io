@@ -119,13 +119,11 @@ Talks live in their own `presentations` list, kept out of the paper list:
 
 (`/cv/` still redirects to `/` so old links never 404.)
 
-Homepage order: masthead → Research Interests → Experience → Education →
+Homepage order: masthead → Research Interests → News → Experience → Education →
 Technical Skills → Publications → Working Papers → Presentations (Conference,
-then Workshop) → Teaching → Awards → Research Funding → Mentoring → News →
-a link to `/projects/`. Putting `Experience`, `Education`, and `Skills` before
-the papers helps both consulting recruiters and faculty readers; `News` sits at
-the bottom deliberately because dated one-liners repeat items already listed
-above.
+then Workshop) → Teaching → Awards → Research Funding → Mentoring → a link to
+`/projects/`. Putting `Experience`, `Education`, and `Skills` before the papers
+helps both consulting recruiters and faculty readers.
 
 ## Page order and the jump nav
 

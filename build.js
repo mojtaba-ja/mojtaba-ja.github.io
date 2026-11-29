@@ -426,10 +426,10 @@ function collect(fn) {
    file. Two web pages holding the same content was one page too many, and it
    split the search ranking between them.
 
-   Order: interests first, then the core record (Experience, Education, Skills)
-   so both consulting/industry visitors and faculty readers see roles, degrees,
-   and tools right away, followed by papers, presentations, teaching, awards,
-   funding, mentoring, and news at the bottom.
+   Order: interests and recent news first, then the core record (Experience,
+   Education, Skills) so both consulting/industry visitors and faculty readers
+   see roles, degrees, and tools early, followed by papers, presentations,
+   teaching, awards, funding, and mentoring.
 
    The work with pictures in it is NOT here. Figures and 27-second animations
    below a biography make a page that scrolls forever and buries the record
@@ -439,6 +439,7 @@ function collect(fn) {
 const homeSections = (base) =>
   collect((add) => {
     add("interests", "Research Interests", interests(), "Interests");
+    add("news", "News", news());
     add("experience", "Experience", experience(false));
     add("education", "Education", education());
     add("skills", "Technical Skills", skills(), "Skills");
@@ -448,7 +449,6 @@ const homeSections = (base) =>
     add("awards", "Awards", list(D.awards));
     add("funding", "Research Funding", list(D.funding), "Funding");
     add("mentoring", "Mentoring", mentoring());
-    add("news", "News", news());
   });
 
 /* The projects page: everything that earns its space by being looked at.
