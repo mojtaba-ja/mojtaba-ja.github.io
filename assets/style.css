@@ -27,18 +27,18 @@
   line-height: 1.5;
 }
 
-/* Light (Soft Off-White), applied when the visitor picks it.
-   Low-glare warm paper (~90.3% of pure white) with zero blue/yellow cast.
-   Contrast against #f4f4f2, WCAG AA needs 4.5:1 for body text:
-     text  #181818  16.1:1   muted #555553  6.8:1   link #0056a3  6.7:1  */
+/* Light (Crisper Paper White), applied when the visitor picks it.
+   Low-glare warm paper (~92.0% of pure white) with zero blue/yellow cast.
+   Contrast against #f6f6f4, WCAG AA needs 4.5:1 for body text:
+     text  #181818  16.4:1   muted #555553  6.9:1   link #0056a3  6.8:1  */
 :root[data-theme="light"] {
-  --bg:      #f4f4f2;
+  --bg:      #f6f6f4;
   --text:    #181818;
   --muted:   #555553;
   --rule:    #c0c0bc;
   --link:    #0056a3;
   --sep:     #878784;
-  --card:    #eaeae7;
+  --card:    #ecece9;
   color-scheme: light;
 }
 :root[data-theme="light"] figure.fig img,
@@ -349,8 +349,8 @@ ol.pubs > li::marker { color: var(--muted); font-size: .92rem; }
 .badge-preprint  { color: #29a9cf; }
 .badge-prep      { color: var(--muted); }
 
-/* Deep inks on Soft Off-White (#f4f4f2). Contrast (on bg / card):
-   green 6.2:1 / 5.6:1, amber 6.0:1 / 5.5:1, blue 6.7:1 / 6.1:1. */
+/* Deep inks on Crisper Paper White (#f6f6f4). Contrast (on bg / card):
+   green 6.3:1 / 5.7:1, amber 6.1:1 / 5.6:1, blue 6.8:1 / 6.2:1. */
 :root[data-theme="light"] .badge-published { color: #136932; }
 :root[data-theme="light"] .badge-review    { color: #825206; }
 :root[data-theme="light"] .badge-revision  { color: #825206; }
