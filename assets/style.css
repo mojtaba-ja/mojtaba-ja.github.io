@@ -27,18 +27,18 @@
   line-height: 1.5;
 }
 
-/* Light (Neutral Soft Stone), applied when the visitor picks it.
-   Low-glare stone paper (~82.2% of pure white) with zero blue/yellow cast.
-   Contrast against #eaeae8, WCAG AA needs 4.5:1 for body text:
-     text  #181818  14.7:1   muted #555553  6.2:1   link #0056a3  6.1:1  */
+/* Light (Soft Off-White), applied when the visitor picks it.
+   Low-glare warm paper (~90.3% of pure white) with zero blue/yellow cast.
+   Contrast against #f4f4f2, WCAG AA needs 4.5:1 for body text:
+     text  #181818  16.1:1   muted #555553  6.8:1   link #0056a3  6.7:1  */
 :root[data-theme="light"] {
-  --bg:      #eaeae8;
+  --bg:      #f4f4f2;
   --text:    #181818;
   --muted:   #555553;
-  --rule:    #b8b8b4;
+  --rule:    #c0c0bc;
   --link:    #0056a3;
   --sep:     #878784;
-  --card:    #dfdfdc;
+  --card:    #eaeae7;
   color-scheme: light;
 }
 :root[data-theme="light"] figure.fig img,
@@ -349,8 +349,8 @@ ol.pubs > li::marker { color: var(--muted); font-size: .92rem; }
 .badge-preprint  { color: #29a9cf; }
 .badge-prep      { color: var(--muted); }
 
-/* Deep inks on Neutral Soft Stone (#eaeae8). Contrast (on bg / card):
-   green 5.6:1 / 5.1:1, amber 5.5:1 / 5.0:1, blue 6.1:1 / 5.5:1. */
+/* Deep inks on Soft Off-White (#f4f4f2). Contrast (on bg / card):
+   green 6.2:1 / 5.6:1, amber 6.0:1 / 5.5:1, blue 6.7:1 / 6.1:1. */
 :root[data-theme="light"] .badge-published { color: #136932; }
 :root[data-theme="light"] .badge-review    { color: #825206; }
 :root[data-theme="light"] .badge-revision  { color: #825206; }
