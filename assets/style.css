@@ -28,16 +28,16 @@
 }
 
 /* Light (Clean Soft White), applied when the visitor picks it.
-   Near-white paper (~97.3% of pure white) for high contrast without pure-white glare.
+   Near-white paper (~97.3% of pure white) with crisp, pronounced ink and accents.
    Contrast against #fcfcfc, WCAG AA needs 4.5:1 for body text:
-     text  #181818  17.3:1   muted #555553  7.3:1   link #0056a3  7.2:1  */
+     text  #141414  18.0:1   muted #4c4c4a  8.4:1   link #0066cc  5.4:1  */
 :root[data-theme="light"] {
   --bg:      #fcfcfc;
-  --text:    #181818;
-  --muted:   #555553;
+  --text:    #141414;
+  --muted:   #4c4c4a;
   --rule:    #b0b0ac;
-  --link:    #0056a3;
-  --sep:     #878784;
+  --link:    #0066cc;
+  --sep:     #767673;
   --card:    #f2f2f0;
   color-scheme: light;
 }
@@ -160,7 +160,7 @@ header.masthead .identity { flex: 1 1 340px; }
    mass. Raise the line-height and these must follow. */
 header.masthead .identity p {
   max-width: 38rem;
-  margin: 1.75rem 0;
+  margin: 1.2rem 0 1.75rem;
   line-height: 1.62;
 }
 
@@ -195,7 +195,12 @@ header.masthead h1 {
   line-height: 1.25;
 }
 
-.subtitle { color: var(--muted); margin-bottom: .75rem; }
+.subtitle {
+  color: var(--muted);
+  padding-bottom: .75rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid var(--rule);
+}
 
 /* A flex row so the space on each side of every dot is identical — the links
    were reading as one run-on string because the gap between them was barely
@@ -349,12 +354,12 @@ ol.pubs > li::marker { color: var(--muted); font-size: .92rem; }
 .badge-preprint  { color: #29a9cf; }
 .badge-prep      { color: var(--muted); }
 
-/* Soft tinted pills on Clean Soft White (#fcfcfc). Contrast (text on pill):
-   green 4.7:1, amber 4.6:1, blue 5.2:1, neutral 6.7:1 — all pass WCAG AA. */
-:root[data-theme="light"] .badge-published { color: #15803d; background: #e1fdec; border-color: #86efac; }
-:root[data-theme="light"] .badge-review    { color: #b45309; background: #fef5d4; border-color: #f6c965; }
-:root[data-theme="light"] .badge-revision  { color: #b45309; background: #fef5d4; border-color: #f6c965; }
-:root[data-theme="light"] .badge-preprint  { color: #0369a1; background: #e0f2fe; border-color: #7dd3fc; }
+/* Pronounced pastel pills on Clean Soft White (#fcfcfc). Contrast (text on pill):
+   green 4.6:1, amber 4.9:1, blue 5.1:1, neutral 7.7:1 — all pass WCAG AA. */
+:root[data-theme="light"] .badge-published { color: #15803d; background: #dcfce7; border-color: #4ade80; }
+:root[data-theme="light"] .badge-review    { color: #a84c08; background: #fef0c3; border-color: #f59e0b; }
+:root[data-theme="light"] .badge-revision  { color: #a84c08; background: #fef0c3; border-color: #f59e0b; }
+:root[data-theme="light"] .badge-preprint  { color: #0369a1; background: #daf0fe; border-color: #38bdf8; }
 :root[data-theme="light"] .badge-prep      { color: var(--muted); background: var(--card); border-color: var(--rule); }
 
 /* ---------- Selected research ----------
