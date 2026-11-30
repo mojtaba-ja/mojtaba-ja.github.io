@@ -1,22 +1,25 @@
 /* ============================================================
    Palette. Change the accent in one place: --link.
    ============================================================ */
-/* Dark is the default for everyone. The toggle switches to light and the
-   choice is remembered.
+/* Light (Clean Soft White) is the default for everyone. The toggle switches
+   to dark and the choice is remembered.
+   Near-white paper (~97.3% of pure white) with crisp, pronounced ink and accents.
+   Contrast against #fcfcfc, WCAG AA needs 4.5:1 for body text:
+     text  #141414  18.0:1   muted #4c4c4a  8.4:1   link #0066cc  5.4:1
 
-   To follow the visitor's OS setting instead, wrap the light block below in
-   @media (prefers-color-scheme: light) and change its selector to
-   :root:not([data-theme="dark"]). */
+   To follow the visitor's OS setting instead, wrap the dark block below in
+   @media (prefers-color-scheme: dark) and change its selector to
+   :root:not([data-theme="light"]). */
 :root {
-  --bg:      #1c1c1d;
-  --text:    #e8e8e8;
-  --muted:   #9e9ea4;
-  --rule:    #424246;
-  --link:    #29a9cf;
-  --sep:     #68686d;
-  --card:    #242528;
+  --bg:      #fcfcfc;
+  --text:    #141414;
+  --muted:   #4c4c4a;
+  --rule:    #b0b0ac;
+  --link:    #0066cc;
+  --sep:     #767673;
+  --card:    #f2f2f0;
 
-  color-scheme: dark;
+  color-scheme: light;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -27,24 +30,21 @@
   line-height: 1.5;
 }
 
-/* Light (Clean Soft White), applied when the visitor picks it.
-   Near-white paper (~97.3% of pure white) with crisp, pronounced ink and accents.
-   Contrast against #fcfcfc, WCAG AA needs 4.5:1 for body text:
-     text  #141414  18.0:1   muted #4c4c4a  8.4:1   link #0066cc  5.4:1  */
-:root[data-theme="light"] {
-  --bg:      #fcfcfc;
-  --text:    #141414;
-  --muted:   #4c4c4a;
-  --rule:    #b0b0ac;
-  --link:    #0066cc;
-  --sep:     #767673;
-  --card:    #f2f2f0;
-  color-scheme: light;
+/* Dark (al-folio Dark), applied when the visitor picks it. */
+:root[data-theme="dark"] {
+  --bg:      #1c1c1d;
+  --text:    #e8e8e8;
+  --muted:   #9e9ea4;
+  --rule:    #424246;
+  --link:    #29a9cf;
+  --sep:     #68686d;
+  --card:    #242528;
+  color-scheme: dark;
 }
-:root[data-theme="light"] figure.fig img,
-:root[data-theme="light"] .stat,
-:root[data-theme="light"] video.demo {
-  box-shadow: none;
+:root[data-theme="dark"] figure.fig img,
+:root[data-theme="dark"] .stat,
+:root[data-theme="dark"] video.demo {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .28);
 }
 
 * { box-sizing: border-box; }
@@ -285,10 +285,10 @@ html { scroll-behavior: smooth; }
 #theme-toggle:hover { color: var(--text); border-color: var(--sep); }
 #theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
-/* Default (dark) shows the "go light" label; light shows the "go dark" one. */
-#theme-toggle .when-light { display: none; }
-:root[data-theme="light"] #theme-toggle .when-dark { display: none; }
-:root[data-theme="light"] #theme-toggle .when-light { display: inline; }
+/* Default (light) shows the "go dark" label; dark shows the "go light" one. */
+#theme-toggle .when-dark { display: none; }
+:root[data-theme="dark"] #theme-toggle .when-light { display: none; }
+:root[data-theme="dark"] #theme-toggle .when-dark { display: inline; }
 
 /* ---------- Generic lists ---------- */
 ul { padding-left: 1.15rem; margin: .5rem 0; }
@@ -346,21 +346,21 @@ ol.pubs > li::marker { color: var(--muted); font-size: .92rem; }
   vertical-align: 1.5px;
   border: 1px solid currentColor;
 }
-/* Bright inks on al-folio Dark (#1c1c1d). Contrast:
-   green 9.8:1, amber 10.2:1, cyan 6.2:1 — all well past AA. */
-.badge-published { color: #4ade80; }
-.badge-review    { color: #fbbf24; }
-.badge-revision  { color: #fbbf24; }
-.badge-preprint  { color: #29a9cf; }
-.badge-prep      { color: var(--muted); }
-
 /* Pronounced pastel pills on Clean Soft White (#fcfcfc). Contrast (text on pill):
    green 4.6:1, amber 4.9:1, blue 5.1:1, neutral 7.7:1 — all pass WCAG AA. */
-:root[data-theme="light"] .badge-published { color: #15803d; background: #dcfce7; border-color: #4ade80; }
-:root[data-theme="light"] .badge-review    { color: #a84c08; background: #fef0c3; border-color: #f59e0b; }
-:root[data-theme="light"] .badge-revision  { color: #a84c08; background: #fef0c3; border-color: #f59e0b; }
-:root[data-theme="light"] .badge-preprint  { color: #0369a1; background: #daf0fe; border-color: #38bdf8; }
-:root[data-theme="light"] .badge-prep      { color: var(--muted); background: var(--card); border-color: var(--rule); }
+.badge-published { color: #15803d; background: #dcfce7; border-color: #4ade80; }
+.badge-review    { color: #a84c08; background: #fef0c3; border-color: #f59e0b; }
+.badge-revision  { color: #a84c08; background: #fef0c3; border-color: #f59e0b; }
+.badge-preprint  { color: #0369a1; background: #daf0fe; border-color: #38bdf8; }
+.badge-prep      { color: var(--muted); background: var(--card); border-color: var(--rule); }
+
+/* Bright inks on al-folio Dark (#1c1c1d). Contrast:
+   green 9.8:1, amber 10.2:1, cyan 6.2:1 — all well past AA. */
+:root[data-theme="dark"] .badge-published { color: #4ade80; background: transparent; border-color: currentColor; }
+:root[data-theme="dark"] .badge-review    { color: #fbbf24; background: transparent; border-color: currentColor; }
+:root[data-theme="dark"] .badge-revision  { color: #fbbf24; background: transparent; border-color: currentColor; }
+:root[data-theme="dark"] .badge-preprint  { color: #29a9cf; background: transparent; border-color: currentColor; }
+:root[data-theme="dark"] .badge-prep      { color: var(--muted); background: transparent; border-color: currentColor; }
 
 /* ---------- Selected research ----------
    The only section with pictures, so it gets the only card-ish treatment on
@@ -392,7 +392,6 @@ figure.fig img {
   border: 1px solid var(--rule);
   border-radius: 6px;
   background: var(--card);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, .28);
 }
 figure.fig figcaption {
   color: var(--muted);
@@ -429,7 +428,6 @@ ul.points li {
   border: 1px solid var(--rule);
   border-radius: 6px;
   background: var(--card);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, .28);
   padding: .55rem .75rem;
 }
 .stat-value { font-size: 1.25rem; font-weight: 600; line-height: 1.2; }
@@ -460,7 +458,6 @@ video.demo {
   border: 1px solid var(--rule);
   border-radius: 6px;
   background: var(--card);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, .28);
 }
 
 /* ---------- Code ---------- */
