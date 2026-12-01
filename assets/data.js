@@ -28,9 +28,9 @@ const profile = {
   research: ``,
   researchTitle: `Current research`,
   researchPoints: [
-    `<strong>Trajectory prediction:</strong> Transformer models for road users, from LiDAR`,
-    `<strong>Travel demand:</strong> bike-share trip flows forecast with graph networks`,
-    `<strong>Hurricane wind:</strong> computational fluid dynamics (CFD) of pedestrian wind hazard`,
+    `<strong>Trajectory prediction:</strong> Transformer models for interacting road users, from LiDAR`,
+    `<strong>Cyclist exposure:</strong> origin-destination flows forecast with graph networks`,
+    `<strong>Urban digital twins:</strong> CFD-ready city models for pedestrian wind hazard`,
   ],
 };
 
@@ -271,7 +271,7 @@ const publications = [
   {
     slug: "hurricane-wind-voxel",
     group: "working",
-    title: "The Impact of Building Geometry Fidelity on Hurricane Pedestrian Wind Hazard Across Inflow Conditions",
+    title: "Effect of City-Model Level of Detail on Pedestrian Wind Hazard from Everyday to Hurricane Wind Speeds",
     // Four authors — the two undergraduate researchers are on the manuscript.
     authors: "<strong>M. Jafarian Abyaneh</strong>, J. Jang, D. Smith, J. Lalla",
     venues: ["In preparation, 2026"],
@@ -446,11 +446,11 @@ const research = [
   },
   {
     id: "bike-od",
-    title: "Forecasting bike-share demand a year ahead",
+    title: "Forecasting cyclist exposure from bike-share flows",
     status: "preprint",
-    hook: "A graph network forecasts next year's bike-share trips between stations, from public data.",
+    hook: "Cyclist injuries concentrate where people ride, yet that exposure is usually known only after the crashes. A graph network forecasts it from public data.",
     points: [
-      "Predicts station-to-station demand <strong>a year ahead</strong> with a spatial graph convolutional network.",
+      "Forecasts <strong>origin-destination flows</strong> between every station pair with a spatial graph convolutional network.",
       "Public data only (trip records, census, OpenStreetMap), so an agency with no data budget can run it.",
       "Morning-peak flows mapped by land-use zone in GIS for the Jersey City Citi Bike network.",
     ],
@@ -470,13 +470,13 @@ const research = [
     id: "urban-wind",
     // HIDDEN until the paper is public. See the note on SIPT above.
     hidden: true,
-    title: "How much building detail does a hurricane wind map need?",
+    title: "How much city detail does a pedestrian wind hazard map need?",
     status: "prep",
     hook: "Wind studies model cities as flat blocks, because that geometry is easy to get. Does the shortcut change where the dangerous air goes?",
     points: [
       "A pipeline turns Google's photogrammetric 3D city tiles, full of holes and overlaps, into watertight solids a CFD solver can actually use.",
-      "Same Miami high-rise corridor, two geometries, Category 5 forcing.",
-      "Flat blocks fire sharp corner jets, and the detailed geometry spreads them out. How much that matters depends on the inflow profile.",
+      "Same Miami high-rise corridor, two city models, four wind speeds from everyday wind to the Hurricane Irma peak.",
+      "The two hazard maps disagree more as the wind rises, more than any change of mesh or turbulence model.",
     ],
     links: [],
   },
@@ -556,8 +556,8 @@ const experience = [
     points: [
       "<strong>Interaction-aware prediction (SIPT):</strong> cut predicted collisions 49% vs. a standard Transformer, with a model of how road users react to each other (<em>IEEE T-ITS</em>, under review).",
       "<strong>LiDAR trajectory prediction:</strong> turned roadside LiDAR into 12,390+ trajectories at a West Palm Beach intersection. A Transformer cut path error 15.24% vs. an LSTM (<em>IEEE OJ-ITS</em>, 2026).",
-      "<strong>Bike-share demand:</strong> forecast bike-share trips a year ahead with a graph network and mapped the flows in GIS (TRB 2026 poster).",
-      "<strong>Hurricane wind:</strong> lead a study of how building detail changes hurricane wind for pedestrians in downtown Miami (OpenFOAM, high-performance computing).",
+      "<strong>Cyclist exposure:</strong> forecast origin-destination flows between bike-share stations with a graph network, from public data (TRB 2026 poster).",
+      "<strong>Urban digital twin for wind:</strong> turned Google 3D Tiles and LiDAR into a CFD-ready Miami district; city-model detail changes pedestrian wind hazard (OpenFOAM, HPC).",
       "<strong>Older-driver data (NIH):</strong> manage the dataset and its quality control for an NIH in-vehicle sensor study of 750 older drivers.",
       "<strong>Mentoring:</strong> co-mentor four NSF CS3 undergraduates on urban digital twins and GPS-based driver behavior, work that led to two student posters (2026).",
     ],
