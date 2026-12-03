@@ -29,7 +29,7 @@ const profile = {
   researchTitle: `Current research`,
   researchPoints: [
     `<strong>Trajectory prediction:</strong> Transformer models for interacting road users, from LiDAR`,
-    `<strong>Cyclist exposure:</strong> origin-destination flows forecast with graph networks`,
+    `<strong>Travel demand:</strong> long-term origin-destination forecasting with graph networks`,
     `<strong>Urban digital twins:</strong> CFD-ready city models for pedestrian wind hazard`,
   ],
 };
@@ -446,9 +446,9 @@ const research = [
   },
   {
     id: "bike-od",
-    title: "Forecasting cyclist exposure from bike-share flows",
+    title: "Long-term origin-destination demand forecasting",
     status: "preprint",
-    hook: "Cyclist injuries concentrate where people ride, yet that exposure is usually known only after the crashes. A graph network forecasts it from public data.",
+    hook: "Agencies plan infrastructure on multi-year capital cycles, yet origin-destination matrices come from costly, temporally coarse surveys. A spatial graph network forecasts station-to-station demand from public data.",
     points: [
       "Forecasts <strong>origin-destination flows</strong> between every station pair with a spatial graph convolutional network.",
       "Public data only (trip records, census, OpenStreetMap), so an agency with no data budget can run it.",
@@ -556,7 +556,7 @@ const experience = [
     points: [
       "<strong>Interaction-aware prediction (SIPT):</strong> cut predicted collisions 49% vs. a standard Transformer, with a model of how road users react to each other (<em>IEEE T-ITS</em>, under review).",
       "<strong>LiDAR trajectory prediction:</strong> turned roadside LiDAR into 12,390+ trajectories at a West Palm Beach intersection. A Transformer cut path error 15.24% vs. an LSTM (<em>IEEE OJ-ITS</em>, 2026).",
-      "<strong>Cyclist exposure:</strong> forecast origin-destination flows between bike-share stations with a graph network, from public data (TRB 2026 poster).",
+      "<strong>Travel demand forecasting:</strong> forecast long-term origin-destination flows between bike-share stations with a graph network, from public data (TRB 2026 poster).",
       "<strong>Urban digital twin for wind:</strong> turned Google 3D Tiles and LiDAR into a CFD-ready Miami district; city-model detail changes pedestrian wind hazard (OpenFOAM, HPC).",
       "<strong>Older-driver data (NIH):</strong> manage the dataset and its quality control for an NIH in-vehicle sensor study of 750 older drivers.",
       "<strong>Mentoring:</strong> co-mentor four NSF CS3 undergraduates on urban digital twins and GPS-based driver behavior, work that led to two student posters (2026).",
