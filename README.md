@@ -108,7 +108,7 @@ Talks live in their own `presentations` list, kept out of the paper list:
 },
 ```
 
-`talkSections` sets the `Conference` and `Workshop` subheadings inside the unified `Presentations` section.
+`talkSections` names those two sections the same way `pubSections` does.
 
 ## The site is two main pages
 
@@ -120,8 +120,8 @@ Talks live in their own `presentations` list, kept out of the paper list:
 (`/cv/` still redirects to `/` so old links never 404.)
 
 Homepage order: masthead → Research Interests → News → Experience → Education →
-Technical Skills → Publications → Working Papers → Presentations (Conference,
-then Workshop) → Teaching → Awards → Research Funding → Mentoring → a link to
+Technical Skills → Publications → Working Papers → Conference Presentations →
+Workshop Presentations → Teaching → Awards → Research Funding → Mentoring → a link to
 `/projects/`. Putting `Experience`, `Education`, and `Skills` before the papers
 helps both consulting recruiters and faculty readers.
 

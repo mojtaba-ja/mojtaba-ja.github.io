@@ -367,8 +367,8 @@ const presentations = [
 ];
 
 const talkSections = [
-  { key: "conference", title: "Conference", short: "Conference" },
-  { key: "workshop", title: "Workshop", short: "Workshop" },
+  { key: "conference", title: "Conference Presentations", short: "Conference" },
+  { key: "workshop", title: "Workshop Presentations", short: "Workshop" },
 ];
 
 /* News is for things that are not already listed elsewhere on the page, or that
@@ -682,8 +682,8 @@ const teaching = [
     location: "Fredericton, NB, Canada",
     dates: "Jan. 2019 – Apr. 2020",
     points: [
-      "<strong>Mechanics of Materials Experimental Lab</strong> (2019): led undergraduate lab sections in tension, compression and torsion testing, keeping procedures safe and data reliable.",
-      "<strong>Statics Computational Lab</strong> (2020): taught equilibrium, force and moment analysis through computational problem solving.",
+      "<strong>CE 2023 Mechanics of Materials</strong> (Winter &amp; Fall 2019): led undergraduate experimental lab sections in tension, compression and torsion testing, keeping procedures safe and data reliable.",
+      "<strong>CE 1023 Statics for Engineers</strong> (Winter 2020): taught computational lab sections on equilibrium, force and moment analysis.",
     ],
   },
 ];

@@ -227,15 +227,6 @@ const talkList = (key) => {
   return `<ol class="pubs">${li}</ol>`;
 };
 
-const presentations = () =>
-  D.talkSections
-    .map((g) => {
-      const inner = talkList(g.key);
-      return inner ? `<h3>${g.title}</h3>${inner}` : "";
-    })
-    .filter(Boolean)
-    .join("");
-
 const news = () => {
   const items = [...D.news]
     .sort((a, b) => new Date(b.date) - new Date(a.date))
@@ -446,7 +437,7 @@ const homeSections = (base) =>
     add("education", "Education", education());
     add("skills", "Technical Skills", skills(), "Skills");
     D.pubSections.forEach((g) => add(slugId(g.short), g.title, pubList(g.key, base), g.short));
-    add("presentations", "Presentations", presentations());
+    D.talkSections.forEach((g) => add(slugId(g.short), g.title, talkList(g.key), g.short));
     add("teaching", "Teaching", teaching());
     add("awards", "Awards", list(D.awards));
     add("funding", "Research Funding", list(D.funding), "Funding");
