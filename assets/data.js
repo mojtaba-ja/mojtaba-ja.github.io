@@ -559,7 +559,7 @@ const experience = [
       "<strong>Travel demand forecasting:</strong> forecast long-term origin-destination flows between bike-share stations with a graph network, from public data (TRB 2026 poster).",
       "<strong>Urban digital twin for wind:</strong> turned Google 3D Tiles and LiDAR into a CFD-ready Miami district; city-model detail changes pedestrian wind hazard (OpenFOAM, HPC).",
       "<strong>Older-driver data (NIH):</strong> manage the dataset and its quality control for an NIH in-vehicle sensor study of 750 older drivers.",
-      "<strong>Mentoring:</strong> co-mentor four NSF CS3 undergraduates on urban digital twins and GPS-based driver behavior, work that led to two student posters (2026).",
+      "<strong>Mentoring:</strong> co-mentor four NSF CS3 undergraduates on urban digital twins and GPS-based driver behavior, work that led to three student posters (2026).",
     ],
   },
   {
@@ -695,6 +695,7 @@ const teaching = [
 const affiliations = [
   "Institute of Electrical and Electronics Engineers (IEEE), Member",
   "American Society of Civil Engineers (ASCE), Member",
+  "Institute of Transportation Engineers (ITE), Student Member",
 ];
 
 /* Tools only. Methods and research areas were removed 2026-09-07 — they are
@@ -704,5 +705,5 @@ const skills = [
   { group: "Programming &amp; Tools", items: "Python, MATLAB, LaTeX, Typst, Git, Tableau" },
   { group: "AI &amp; Machine Learning", items: "PyTorch, TensorFlow, Keras" },
   { group: "Data Science", items: "Pandas, NumPy, Scikit-learn, GeoPandas, ArcGIS" },
-  { group: "Engineering Software", items: "Synchro, Civil 3D, MicroStation, AutoCAD, OpenFOAM (HPC), ParaView, ABAQUS, SAP2000, ETABS, SAFE" },
+  { group: "Engineering Software", items: "Synchro, Civil 3D, MicroStation, AutoCAD, OpenFOAM (HPC), ParaView, ABAQUS, SAP2000, ETABS, SAFE, STAAD.Pro" },
 ];
