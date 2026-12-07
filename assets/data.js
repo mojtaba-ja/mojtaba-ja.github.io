@@ -64,7 +64,7 @@ const interests = [
   "Computer Vision &amp; LiDAR Processing",
   "Urban Transportation Safety Modeling",
   "Spatiotemporal Flow Prediction",
-  "Urban Digital Twins &amp; CFD Simulation",
+  "Urban Digital Twins &amp; Computational Fluid Dynamics (CFD)",
 ];
 
 /* Publications.
@@ -705,5 +705,5 @@ const skills = [
   { group: "Programming &amp; Tools", items: "Python, MATLAB, LaTeX, Typst, Git, Tableau" },
   { group: "AI &amp; Machine Learning", items: "PyTorch, TensorFlow, Keras" },
   { group: "Data Science", items: "Pandas, NumPy, Scikit-learn, GeoPandas, ArcGIS" },
-  { group: "Engineering Software", items: "Synchro, Civil 3D, MicroStation, AutoCAD, OpenFOAM (HPC), ParaView, ABAQUS, SAP2000, ETABS, SAFE, STAAD.Pro" },
+  { group: "Engineering Software", items: "Synchro, Civil 3D, MicroStation, AutoCAD, OpenFOAM on high-performance computing (HPC), ParaView, ABAQUS, SAP2000, ETABS, SAFE, STAAD.Pro" },
 ];
