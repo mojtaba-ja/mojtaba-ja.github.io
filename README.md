@@ -192,4 +192,4 @@ copy helps nobody. `publish.sh` carries the note on how to undo this.
 - Repo is public because GitHub Pages only serves public repos on the free plan.
 - `index.html`, `projects/`, `cv/`, `sitemap.xml` and `robots.txt` are generated.
   Don't hand-edit them; `node build.js` overwrites them.
-- Light mode is the default, with an `al-folio`-style dark mode as a toggle top-right (the colors live in `assets/style.css` only); `assets/favicon.png` is the circular headshot icon from `assets/profile.jpg`.
+- Dark mode (`al-folio` Dark) is the default, with light mode as a toggle top-right (a visitor's choice is remembered) (the colors live in `assets/style.css` only); `assets/favicon.png` is the circular headshot icon from `assets/profile.jpg`.

@@ -511,7 +511,7 @@ function personJsonLd() {
 /* ---- Page shell ------------------------------------------- */
 function page({ title, description, canonical, body, base, jsonLd, ogType }) {
   return `<!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -551,7 +551,8 @@ ${jsonLd}
     </script>
 
     <script>
-      // Apply the saved theme before first paint, so the page never flashes.
+      // Dark is the default (set on <html> above). Apply a saved choice
+      // before first paint, so the page never flashes.
       (function () {
         try {
           var t = localStorage.getItem("theme");

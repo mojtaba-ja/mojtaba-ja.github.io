@@ -1,9 +1,10 @@
 /* ============================================================
    Palette. Change the accent in one place: --link.
    ============================================================ */
-/* Light (Clean Soft White) is the default for everyone. The toggle switches
-   to dark and the choice is remembered.
-   Near-white paper (~97.3% of pure white) with crisp, pronounced ink and accents.
+/* Dark is the default: every page's <html> carries data-theme="dark" (set in
+   build.js), so it is dark even with JavaScript off. The toggle switches to
+   this light palette and the choice is remembered.
+   Light (Clean Soft White): near-white paper (~97.3% of pure white) with crisp, pronounced ink and accents.
    Contrast against #fcfcfc, WCAG AA needs 4.5:1 for body text:
      text  #141414  18.0:1   muted #4c4c4a  8.4:1   link #0066cc  5.4:1
 
@@ -30,7 +31,7 @@
   line-height: 1.5;
 }
 
-/* Dark (al-folio Dark), applied when the visitor picks it. */
+/* Dark (al-folio Dark), the default. */
 :root[data-theme="dark"] {
   --bg:      #1c1c1d;
   --text:    #e8e8e8;
