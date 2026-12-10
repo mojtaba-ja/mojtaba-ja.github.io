@@ -573,14 +573,6 @@ const showcase = [
     href: "#bike-od",
   },
   {
-    title: "FluidX3D Urban Wind Simulation Guide",
-    kind: "Guide",
-    text: "GPU lattice-Boltzmann wind flow over real city geometry, from setup to ParaView.",
-    thumb: "assets/img/thumbs/urban-wind.jpg",
-    href: "#fluidx3d-wind-simulation-guide",
-    video: "assets/img/urban-wind-demo.mp4",
-  },
-  {
     title: "Interactive 2D Beam Solver",
     kind: "Tool",
     text: "Drag supports and loads onto a beam. Shear, moment and deflection update live.",
@@ -589,11 +581,20 @@ const showcase = [
     video: "assets/img/beam-solver-demo.mp4",
   },
   {
+    title: "FluidX3D Urban Wind Simulation Guide",
+    kind: "Guide",
+    text: "GPU lattice-Boltzmann wind flow over real city geometry, from setup to ParaView.",
+    thumb: "assets/img/thumbs/urban-wind.jpg",
+    href: "#fluidx3d-wind-simulation-guide",
+    video: "assets/img/urban-wind-demo.mp4",
+  },
+  {
     title: "FAU Steel Bridge 2027",
     kind: "Team website",
     text: "The team's bridge in interactive 3D: every tube at true size, the bridge under load, and the connections.",
     thumb: "assets/img/thumbs/steel-bridge-2027.jpg",
     href: "https://mojtaba-ja.github.io/steel-bridge-2027/",
+    video: "assets/img/steel-bridge-demo.mp4",
   },
 ];
 

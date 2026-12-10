@@ -537,7 +537,8 @@ function personJsonLd() {
 
 
 /* ---- Page shell ------------------------------------------- */
-function page({ title, description, canonical, body, base, jsonLd, ogType }) {
+function page({ title, description, canonical, body, base, jsonLd, ogType, ogImage }) {
+  const ogImg = ogImage ? `${SITE_URL}/${ogImage}` : `${SITE_URL}/${D.profile.image}`;
   return `<!doctype html>
 <html lang="en" data-theme="dark">
   <head>
@@ -564,11 +565,13 @@ ${
     <meta property="og:title" content="${attr(title)}" />
     <meta property="og:description" content="${attr(description)}" />
     <meta property="og:url" content="${canonical}" />
-    <meta property="og:image" content="${SITE_URL}/${D.profile.image}" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="${ogImg}" />${ogImage ? `
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />` : ""}
+    <meta name="twitter:card" content="${ogImage ? "summary_large_image" : "summary"}" />
     <meta name="twitter:title" content="${attr(title)}" />
     <meta name="twitter:description" content="${attr(description)}" />
-    <meta name="twitter:image" content="${SITE_URL}/${D.profile.image}" />
+    <meta name="twitter:image" content="${ogImg}" />
 
     <link rel="icon" type="image/png" sizes="192x192" href="${base}assets/favicon.png?v=${ICON_V}" />
     <link rel="apple-touch-icon" href="${base}assets/favicon.png?v=${ICON_V}" />
@@ -643,8 +646,9 @@ fs.writeFileSync(
   path.join(projectsDir, "index.html"),
   page({
     title: `Projects | ${D.profile.name}`,
-    description: `Research projects and open-source tools by ${D.profile.name}: trajectory prediction from LiDAR, bike-share demand forecasting, urban wind simulation, and an interactive structural analysis solver.`,
+    description: `Research projects and open-source tools by ${D.profile.name}: trajectory prediction from LiDAR, bike-share demand forecasting, urban wind simulation, an interactive structural analysis solver, and the FAU Steel Bridge 2027 team site.`,
     canonical: SITE_URL + "/projects/",
+    ogImage: "assets/img/og-projects.jpg",
     base: "../",
     jsonLd: personJsonLd(),
     body: (() => {

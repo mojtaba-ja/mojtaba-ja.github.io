@@ -96,8 +96,9 @@ python -c "from PIL import Image; im=Image.open(rSOURCE.png).convert(RGB); w,h=i
 ## Add a project card (thumbnail grid)
 
 Every project also gets a card in `showcase` in `assets/data.js`. The same cards
-show at the foot of the home page and at the top of `/projects/`, in the order
-written (importance, not date).
+show at the foot of the home page and at the top of `/projects/`. Keep them in
+the order the Projects page lists the entries (research, then code), with outside
+sites such as the steel bridge team site last.
 
 ```js
 {
@@ -107,7 +108,7 @@ written (importance, not date).
   text: "One plain line, at most one number.",
   thumb: "assets/img/thumbs/name.jpg",  // 800x500 crop, JPEG
   href: "#entry-id",                    // the research `id` or the repo name; or a full URL (new tab)
-  video: "assets/img/demo.mp4",         // optional, plays only on hover or focus
+  video: "assets/img/demo.mp4",         // optional: real footage only, 800x500, about 10 s, under 1 MB; plays on hover or focus
 },
 ```
 
