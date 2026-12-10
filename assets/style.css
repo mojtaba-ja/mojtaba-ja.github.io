@@ -507,6 +507,82 @@ p.cta {
   font-size: 1rem;
 }
 
+/* ---------- Project cards ----------
+   One picture per project, three across on a laptop, two on a tablet, one on a
+   phone. The picture keeps one shape (16:10) so the row reads as a set; the
+   text below takes what it needs and the cards in a row share a height. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1.1rem;
+  margin: 1rem 0 1.4rem;
+}
+a.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--card);
+  color: var(--text);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+a.card:hover,
+a.card:focus-visible {
+  text-decoration: none;
+  transform: translateY(-3px);
+  border-color: var(--link);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .18);
+}
+a.card:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+:root[data-theme="dark"] a.card:hover,
+:root[data-theme="dark"] a.card:focus-visible { box-shadow: 0 10px 26px rgba(0, 0, 0, .45); }
+.card-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--rule);
+  background: #fff;
+}
+.card-media img,
+.card-media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s ease, opacity .25s ease;
+}
+.card-media video { opacity: 0; background: #fff; }
+a.card.playing .card-media video { opacity: 1; }
+a.card:hover .card-media img { transform: scale(1.03); }
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  padding: .75rem .9rem .95rem;
+}
+.card-kind {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .1rem .5rem;
+  color: var(--muted);
+  font-size: .72rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.card-kind .badge { margin-left: 0; }
+.card-title { font-size: 1rem; font-weight: 600; line-height: 1.3; }
+.card-text { color: var(--muted); font-size: .88rem; line-height: 1.45; }
+#projects p.cta { margin-top: .4rem; padding-top: 0; border-top: 0; }
+@media (prefers-reduced-motion: reduce) {
+  a.card, .card-media img, .card-media video { transition: none; }
+  a.card:hover, a.card:focus-visible { transform: none; }
+  a.card:hover .card-media img { transform: none; }
+}
+
 /* In the jump nav, the only link that leaves the page is the only coloured one. */
 .sectionnav .navcv { color: var(--link); }
 

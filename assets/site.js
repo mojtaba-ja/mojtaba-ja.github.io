@@ -54,3 +54,33 @@
     }
   } catch (e) {}
 })();
+
+/* Project cards: a card with a demo video plays it while the pointer is over
+   it or it has keyboard focus, and goes back to the still picture after.
+   preload="none" in the HTML means the video downloads only on first hover.
+   Skipped for visitors who asked for reduced motion. */
+(function () {
+  try {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var cards = document.querySelectorAll("a.card");
+    for (var i = 0; i < cards.length; i++) {
+      (function (card) {
+        var v = card.querySelector("video.card-video");
+        if (!v) return;
+        function on() {
+          var p = v.play();
+          card.classList.add("playing");
+          if (p && p.catch) p.catch(function () { card.classList.remove("playing"); });
+        }
+        function off() {
+          card.classList.remove("playing");
+          v.pause();
+        }
+        card.addEventListener("mouseenter", on);
+        card.addEventListener("mouseleave", off);
+        card.addEventListener("focus", on);
+        card.addEventListener("blur", off);
+      })(cards[i]);
+    }
+  } catch (e) {}
+})();

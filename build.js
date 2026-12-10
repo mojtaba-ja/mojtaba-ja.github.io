@@ -54,7 +54,7 @@ const src = fs.readFileSync(path.join(__dirname, "assets", "data.js"), "utf8");
 const load = new Function(
   src +
     "\nreturn {profile,links,interests,publications,pubSections,presentations,talkSections," +
-    "research,code,news,experience,teaching,education,awards,funding,mentoring," +
+    "research,code,showcase,news,experience,teaching,education,awards,funding,mentoring," +
     "affiliations,skills};"
 );
 const D = load();
@@ -343,7 +343,7 @@ const researchList = (base) =>
         </figure>`
         : "";
       return `
-      <article class="project">
+      <article class="project" id="${r.id}">
         <h3>${r.title}${badge(r.status)}</h3>
         <p class="hook">${tidy(r.hook)}</p>
         <ul class="points">${(r.points || [])
@@ -358,10 +358,10 @@ const researchList = (base) =>
 
 /* Public repositories. One may carry a demo and lead the section; the rest stay
    terse — a name, what it is, what it is written in. */
-const featuredTool = (f, base) => {
+const featuredTool = (f, base, id) => {
   const v = f.video;
   return `
-      <article class="tool">
+      <article class="tool" id="${id}">
         <h3>${f.title}</h3>
         <p class="hook">${tidy(f.hook)}</p>
         ${f.note ? `<div class="tool-note">${tidy(f.note)}</div>` : ""}
@@ -384,7 +384,7 @@ const codeList = (base) => {
   const lead = D.code.filter((c) => c.featured);
   const rest = D.code.filter((c) => !c.featured);
   return (
-    lead.map((c) => featuredTool(c.featured, base)).join("") +
+    lead.map((c) => featuredTool(c.featured, base, c.name)).join("") +
     `<ul class="repos">${rest
       .map(
         (c) => `
@@ -397,6 +397,34 @@ const codeList = (base) => {
       .join("")}</ul>`
   );
 };
+
+/* Thumbnail cards. The whole card is one link (a bigger target than a title,
+   and one tab stop per project). `page` is "" on /projects/ and "projects/" on
+   the home page, so an in-page anchor like #bike-od becomes projects/#bike-od.
+   A card with a video plays it on hover or focus and shows the still otherwise:
+   motion the visitor asked for, and nothing downloads until then. */
+const cardGrid = (base, page) =>
+  `<div class="cards">${D.showcase
+    .map((c) => {
+      const external = /^https?:/.test(c.href);
+      const href = external ? c.href : page + c.href;
+      const attrs = external ? ` target="_blank" rel="noopener noreferrer"` : "";
+      const vid = c.video
+        ? `<video class="card-video" src="${base}${c.video}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>`
+        : "";
+      return `
+      <a class="card" href="${href}"${attrs}>
+        <span class="card-media">
+          <img src="${base}${c.thumb}" alt="" width="800" height="500" loading="lazy" decoding="async">${vid}
+        </span>
+        <span class="card-body">
+          <span class="card-kind">${c.kind}${external ? " &#8599;" : ""}${badge(c.status)}</span>
+          <span class="card-title">${c.title}</span>
+          <span class="card-text">${tidy(c.text)}</span>
+        </span>
+      </a>`;
+    })
+    .join("")}</div>`;
 
 /* ---- The page, as one ordered list of sections -------------
    Ordered for a stranger arriving from a search, not for a CV reader: what is
@@ -591,8 +619,8 @@ fs.writeFileSync(
     body: (() => {
       const sections = homeSections("");
       const cta = `
-    <p class="cta"><a href="projects/">Projects: selected research and
-      open-source tools &rarr;</a></p>`;
+    <section id="projects"><h2>Projects</h2>${cardGrid("", "projects/")}
+    <p class="cta"><a href="projects/">All projects, figures and code &rarr;</a></p></section>`;
       return [
         masthead(""),
         sectionNav(sections, ['<a class="navcv" href="projects/">Projects &rarr;</a>']),
@@ -628,7 +656,7 @@ fs.writeFileSync(
       <p class="muted">Deep learning for transportation, urban wind simulation,
         and open-source engineering tools.</p>
     </header>`;
-      return [head, sectionNav(sections), ...sections.map(sectionHtml), footer()].join("\n");
+      return [head, cardGrid("../", ""), sectionNav(sections), ...sections.map(sectionHtml), footer()].join("\n");
     })(),
   })
 );

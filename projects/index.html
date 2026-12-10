@@ -26,7 +26,7 @@
 
     <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon.png?v=98e14004" />
     <link rel="apple-touch-icon" href="../assets/favicon.png?v=98e14004" />
-    <link rel="stylesheet" href="../assets/style.css?v=48127b33" />
+    <link rel="stylesheet" href="../assets/style.css?v=4069e0cd" />
 
     <script type="application/ld+json">
 {
@@ -104,9 +104,60 @@
       <p class="muted">Deep learning for transportation, urban wind simulation,
         and open-source engineering tools.</p>
     </header>
+<div class="cards">
+      <a class="card" href="#lidar-transformer">
+        <span class="card-media">
+          <img src="../assets/img/thumbs/lidar-trajectory-prediction.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
+        </span>
+        <span class="card-body">
+          <span class="card-kind">Research<span class="badge badge-published">Published</span></span>
+          <span class="card-title">Predicting where people and cars go next, from raw LiDAR</span>
+          <span class="card-text">A Transformer forecasts every road user's path at a West Palm Beach intersection, with 15.24% lower error than an LSTM.</span>
+        </span>
+      </a>
+      <a class="card" href="#bike-od">
+        <span class="card-media">
+          <img src="../assets/img/thumbs/bikeshare-od-flows.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
+        </span>
+        <span class="card-body">
+          <span class="card-kind">Research<span class="badge badge-preprint">Preprint</span></span>
+          <span class="card-title">Long-term origin-destination demand forecasting</span>
+          <span class="card-text">A spatial graph network forecasts bike-share demand between every station pair, from public data only.</span>
+        </span>
+      </a>
+      <a class="card" href="#fluidx3d-wind-simulation-guide">
+        <span class="card-media">
+          <img src="../assets/img/thumbs/urban-wind.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"><video class="card-video" src="../assets/img/urban-wind-demo.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        </span>
+        <span class="card-body">
+          <span class="card-kind">Guide</span>
+          <span class="card-title">FluidX3D Urban Wind Simulation Guide</span>
+          <span class="card-text">GPU lattice-Boltzmann wind flow over real city geometry, from setup to ParaView.</span>
+        </span>
+      </a>
+      <a class="card" href="#interactive-2d-beam-solver">
+        <span class="card-media">
+          <img src="../assets/img/thumbs/beam-solver.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"><video class="card-video" src="../assets/img/beam-solver-demo.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        </span>
+        <span class="card-body">
+          <span class="card-kind">Tool</span>
+          <span class="card-title">Interactive 2D Beam Solver</span>
+          <span class="card-text">Drag supports and loads onto a beam. Shear, moment and deflection update live.</span>
+        </span>
+      </a>
+      <a class="card" href="https://mojtaba-ja.github.io/steel-bridge-2027/" target="_blank" rel="noopener noreferrer">
+        <span class="card-media">
+          <img src="../assets/img/thumbs/steel-bridge-2027.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
+        </span>
+        <span class="card-body">
+          <span class="card-kind">Team website &#8599;</span>
+          <span class="card-title">FAU Steel Bridge 2027</span>
+          <span class="card-text">The team's bridge in interactive 3D: every tube at true size, the bridge under load, and the connections.</span>
+        </span>
+      </a></div>
 <nav class="sectionnav" aria-label="Sections"><a href="#research">Research</a><span class="sep"> &middot; </span><a href="#code">Code</a></nav>
 <section id="research"><h2>Selected Research</h2>
-      <article class="project">
+      <article class="project" id="lidar-transformer">
         <h3>Predicting where people and cars go next, from raw LiDAR<span class="badge badge-published">Published</span></h3>
         <p class="hook">A Transformer trained on roadside LiDAR forecasts the next few seconds of movement for every road user at an intersection.</p>
         <ul class="points"><li>12,390+ trajectories of vehicles, pedestrians and cyclists, from one Ouster OS1 LiDAR at a West Palm Beach intersection.</li><li><strong>15.24% lower displacement error</strong> than an LSTM baseline, and it converges faster.</li><li>One pipeline from raw point cloud to object detection, curation and geo-referenced prediction.</li></ul>
@@ -119,7 +170,7 @@
         </figure>
         <div class="pub-links"><a href="https://doi.org/10.1109/OJITS.2025.3640002" target="_blank" rel="noopener noreferrer">Paper</a><span class="sep"> &middot; </span><a href="https://github.com/mojtaba-ja/transformer-eth-wpbl" target="_blank" rel="noopener noreferrer">Code</a></div>
       </article>
-      <article class="project">
+      <article class="project" id="bike-od">
         <h3>Long-term origin-destination demand forecasting<span class="badge badge-preprint">Preprint</span></h3>
         <p class="hook">Agencies plan infrastructure on multi-year capital cycles, yet origin-destination matrices come from costly, temporally coarse surveys. A spatial graph network forecasts station-to-station demand from public data.</p>
         <ul class="points"><li>Forecasts <strong>origin-destination flows</strong> between every station pair with a spatial graph convolutional network.</li><li>Public data only (trip records, census, OpenStreetMap), so an agency with no data budget can run it.</li><li>Morning-peak flows mapped by land-use zone in GIS for the Jersey City Citi Bike network.</li></ul>
@@ -132,7 +183,7 @@
         <div class="pub-links"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5801889" target="_blank" rel="noopener noreferrer">SSRN preprint</a></div>
       </article></section>
 <section id="code"><h2>Code</h2>
-      <article class="tool">
+      <article class="tool" id="interactive-2d-beam-solver">
         <h3>Interactive 2D Beam Solver</h3>
         <p class="hook">Drag supports and loads onto a beam. Shear, moment and deflection update live.</p>
         <div class="tool-note">A teaching tool for structural analysis: indeterminate beams, 7 support types, 14 worked examples.</div>
@@ -144,7 +195,7 @@
         </figure>
         <div class="pub-links"><a href="https://mojtaba-ja.github.io/interactive-2d-beam-solver/" target="_blank" rel="noopener noreferrer">Try it</a><span class="sep"> &middot; </span><a href="https://github.com/mojtaba-ja/interactive-2d-beam-solver" target="_blank" rel="noopener noreferrer">GitHub</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" id="fluidx3d-wind-simulation-guide">
         <h3>FluidX3D Urban Wind Simulation Guide</h3>
         <p class="hook">GPU lattice-Boltzmann wind flow over real city geometry, start to finish.</p>
         <div class="tool-note">Written so the next person can reproduce the run: setup, physics defines, ParaView.</div>
@@ -168,6 +219,6 @@
         </li></ul></section>
 <footer>&copy; 2026 Mojtaba Jafarian Abyaneh</footer>
     </main>
-    <script src="../assets/site.js?v=4e490b9c"></script>
+    <script src="../assets/site.js?v=a8680707"></script>
   </body>
 </html>

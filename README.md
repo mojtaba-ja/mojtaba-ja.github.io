@@ -93,6 +93,28 @@ Prepare a figure for the web before adding it (roughly 1200px wide, JPEG):
 python -c "from PIL import Image; im=Image.open(rSOURCE.png).convert(RGB); w,h=im.size; im=im.resize((1200,round(h*1200/w))); im.save(assets/img/NAME.jpg,JPEG,quality=86,optimize=True,progressive=True)"
 ```
 
+## Add a project card (thumbnail grid)
+
+Every project also gets a card in `showcase` in `assets/data.js`. The same cards
+show at the foot of the home page and at the top of `/projects/`, in the order
+written (importance, not date).
+
+```js
+{
+  title: "Project title",
+  kind: "Research",                     // Research | Guide | Tool | Team website ...
+  status: "published",                  // optional, shows the same badge as the entry
+  text: "One plain line, at most one number.",
+  thumb: "assets/img/thumbs/name.jpg",  // 800x500 crop, JPEG
+  href: "#entry-id",                    // the research `id` or the repo name; or a full URL (new tab)
+  video: "assets/img/demo.mp4",         // optional, plays only on hover or focus
+},
+```
+
+Crop thumbnails to 800x500 with no half-cut legends or labels. The card picture
+has an empty alt on purpose: the card title names the link. A hidden research
+entry gets its card only when the work is public, under the figure rule above.
+
 ## Add a talk or poster
 
 Talks live in their own `presentations` list, kept out of the paper list:

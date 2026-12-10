@@ -547,6 +547,56 @@ const code = [
   },
 ];
 
+/* Thumbnail cards: one picture per project, so a visitor sees the body of work
+   at a glance (home page, foot; projects page, top). Order is importance, not
+   date. `href` starting with "#" points at the full entry on /projects/ (an
+   `id` on the research entry or the featured tool); a full URL opens in a new
+   tab. `video` (optional) plays on hover or keyboard focus only, never on its
+   own. Thumbnails are 800x500 crops in assets/img/thumbs/. The picture is
+   decorative (empty alt): the card's title names the link, and the full figure
+   with its description is on /projects/. */
+const showcase = [
+  {
+    title: "Predicting where people and cars go next, from raw LiDAR",
+    kind: "Research",
+    status: "published",
+    text: "A Transformer forecasts every road user's path at a West Palm Beach intersection, with 15.24% lower error than an LSTM.",
+    thumb: "assets/img/thumbs/lidar-trajectory-prediction.jpg",
+    href: "#lidar-transformer",
+  },
+  {
+    title: "Long-term origin-destination demand forecasting",
+    kind: "Research",
+    status: "preprint",
+    text: "A spatial graph network forecasts bike-share demand between every station pair, from public data only.",
+    thumb: "assets/img/thumbs/bikeshare-od-flows.jpg",
+    href: "#bike-od",
+  },
+  {
+    title: "FluidX3D Urban Wind Simulation Guide",
+    kind: "Guide",
+    text: "GPU lattice-Boltzmann wind flow over real city geometry, from setup to ParaView.",
+    thumb: "assets/img/thumbs/urban-wind.jpg",
+    href: "#fluidx3d-wind-simulation-guide",
+    video: "assets/img/urban-wind-demo.mp4",
+  },
+  {
+    title: "Interactive 2D Beam Solver",
+    kind: "Tool",
+    text: "Drag supports and loads onto a beam. Shear, moment and deflection update live.",
+    thumb: "assets/img/thumbs/beam-solver.jpg",
+    href: "#interactive-2d-beam-solver",
+    video: "assets/img/beam-solver-demo.mp4",
+  },
+  {
+    title: "FAU Steel Bridge 2027",
+    kind: "Team website",
+    text: "The team's bridge in interactive 3D: every tube at true size, the bridge under load, and the connections.",
+    thumb: "assets/img/thumbs/steel-bridge-2027.jpg",
+    href: "https://mojtaba-ja.github.io/steel-bridge-2027/",
+  },
+];
+
 const experience = [
   {
     role: "Doctoral Research Assistant",
