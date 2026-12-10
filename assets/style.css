@@ -577,14 +577,19 @@ a.card:hover .card-media img { transform: scale(1.03); }
 .card-title { font-size: 1rem; font-weight: 600; line-height: 1.3; }
 .card-text { color: var(--muted); font-size: .88rem; line-height: 1.45; }
 #projects p.cta { margin-top: .4rem; padding-top: 0; border-top: 0; }
+/* Phones: the cards become one row that swipes sideways (one card's height,
+   with the next card peeking in), so the sections after them stay close. */
+@media (max-width: 640px) {
+  .cards { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: .8rem;
+    padding: 2px 2px .6rem; margin: 0 -2px; scrollbar-width: thin; overscroll-behavior-x: contain; }
+  .cards a.card { flex: 0 0 82%; scroll-snap-align: start; }
+  .cards a.card:hover, .cards a.card:focus-visible { transform: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   a.card, .card-media img, .card-media video { transition: none; }
   a.card:hover, a.card:focus-visible { transform: none; }
   a.card:hover .card-media img { transform: none; }
 }
-
-/* In the jump nav, the only link that leaves the page is the only coloured one. */
-.sectionnav .navcv { color: var(--link); }
 
 /* ---------- Footer ---------- */
 footer {

@@ -452,11 +452,11 @@ function collect(fn) {
    see roles, degrees, and tools early, followed by papers, presentations,
    teaching, awards, funding, and mentoring.
 
-   The work with pictures in it is NOT here. Figures and 27-second animations
-   below a biography make a page that scrolls forever and buries the record
-   under decoration; they live on /projects/, which is linked from the nav and
-   from the foot of this page, and which has room to grow as projects are
-   added. */
+   Projects (his choice, Dec. 10, 2026) sit right after Research Interests as
+   one grid of small picture cards: a visitor sees the work on the first
+   screens. The figures, write-ups and full demos stay on /projects/, which
+   each card and the link under the grid open. On phones the grid is one row
+   that swipes sideways, so it takes one card's height. */
 const homeSections = (base) =>
   collect((add) => {
     add("interests", "Research Interests", interests(), "Interests");
@@ -621,14 +621,15 @@ fs.writeFileSync(
     jsonLd: personJsonLd(),
     body: (() => {
       const sections = homeSections("");
-      const cta = `
-    <section id="projects"><h2>Projects</h2>${cardGrid("", "projects/")}
-    <p class="cta"><a href="projects/">All projects, figures and code &rarr;</a></p></section>`;
+      sections.splice(sections.findIndex((x) => x.id === "interests") + 1, 0, {
+        id: "projects", title: "Projects", short: "Projects",
+        inner: `${cardGrid("", "projects/")}
+    <p class="cta"><a href="projects/">All projects, figures and code &rarr;</a></p>`,
+      });
       return [
         masthead(""),
-        sectionNav(sections, ['<a class="navcv" href="projects/">Projects &rarr;</a>']),
+        sectionNav(sections),
         ...sections.map(sectionHtml),
-        cta,
         footer(),
       ].join("\n");
     })(),
