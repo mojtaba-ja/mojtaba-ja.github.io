@@ -215,6 +215,7 @@ copy helps nobody. `publish.sh` carries the note on how to undo this.
 |---|---|
 | `python -m http.server 8765` | Preview at localhost:8765 before pushing |
 | `node check-links.js` | Test every link on the site |
+| `device_check.js` in the `device-friendly-pages` skill | Check both pages at phone, tablet and computer sizes before publishing a layout change |
 | `node submit-indexnow.js` | Tell Bing and Yandex about new pages |
 
 ---

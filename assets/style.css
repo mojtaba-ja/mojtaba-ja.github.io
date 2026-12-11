@@ -332,7 +332,7 @@ ol.pubs > li::marker { color: var(--muted); font-size: .92rem; }
 
 .badge {
   display: inline-block;
-  font-size: .72rem;
+  font-size: .75rem;
   font-weight: 600;
   letter-spacing: .02em;
   text-transform: uppercase;
@@ -577,7 +577,7 @@ a.card:hover .card-media img { transform: scale(1.03); }
   flex-wrap: wrap;
   gap: .1rem .5rem;
   color: var(--muted);
-  font-size: .72rem;
+  font-size: .75rem;
   letter-spacing: .06em;
   text-transform: uppercase;
 }
@@ -617,6 +617,14 @@ footer {
   ul.news li { flex-direction: column; gap: .1rem; }
   ul.news .when { flex: none; }
   .entry-head { gap: .2rem; }
+  /* The place goes on its own line, so no dot is left at the end of the title. */
+  .subtitle .sep { display: block; height: 0; overflow: hidden; }
+}
+
+/* Fingers need a taller target than the text of a link. */
+@media (pointer: coarse) {
+  .linkrow a, .sectionnav a { padding: .3rem 0; }
+  .sectionnav { line-height: 1.5; }
 }
 
 /* ---------- Print: give them a clean paper version ---------- */
