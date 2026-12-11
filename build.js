@@ -93,7 +93,10 @@ const badge = (status) =>
 const fmtDate = (iso) => {
   const d = new Date(iso);
   if (isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+  // US style abbreviates months with a period; May is a full word, so no dot.
+  return d
+    .toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })
+    .replace(/^(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec) /, "$1. ");
 };
 
 const paragraphs = (text) =>
@@ -120,7 +123,7 @@ const ICONS = {
 /* ---- Section renderers ------------------------------------ */
 function masthead(base) {
   const linkHtml = D.links
-    .map((l, i) => {
+    .map((l) => {
       const absolute = /^https?:/.test(l.url);
       const mail = l.url.startsWith("mailto:");
       const file = /\.(pdf|docx?)$/i.test(l.url);
@@ -131,11 +134,9 @@ function masthead(base) {
       // is exactly that.
       const attrs =
         absolute || file ? ` target="_blank" rel="noopener noreferrer"` : "";
-      // No spaces inside the separator: .linkrow is a flex row, so its gap sets
-      // the spacing on BOTH sides of each dot. Literal spaces here would add to
-      // one side only and the rhythm would come out lopsided.
-      const sep = i < D.links.length - 1 ? `<span class="sep">&middot;</span>` : "";
-      return `<a href="${url}"${attrs}>${ICONS[l.name] || ""}${l.name}</a>${sep}`;
+      // No dots between the links: the row wraps on phones, and a dot left at
+      // the end of a line points at nothing. The gap in .linkrow separates them.
+      return `<a href="${url}"${attrs}>${ICONS[l.name] || ""}${l.name}</a>`;
     })
     .join("");
 
@@ -241,6 +242,13 @@ const news = () => {
 /* Dated role blocks — Experience and Teaching are the same shape.
    compact: heading line only. The homepage wants the trajectory at a glance;
    the CV page wants the bullets. */
+/* The city is shown once: skipped when the organization's name already has it. */
+const orgPlace = (e) => {
+  if (!e.location) return "";
+  const city = e.location.split(",")[0].trim();
+  return city && e.org.includes(city) ? "" : ` &middot; ${e.location}`;
+};
+
 const roles = (items, compact) =>
   items
     .map(
@@ -250,7 +258,7 @@ const roles = (items, compact) =>
           <span class="entry-role">${e.role}</span>
           <span class="entry-when">${e.dates}</span>
         </div>
-        <div class="entry-org">${e.org} &middot; ${e.location}</div>
+        <div class="entry-org">${e.org}${orgPlace(e)}</div>
         ${compact ? "" : `<ul>${e.points.map((p) => `<li>${p}</li>`).join("")}</ul>`}
       </div>`
     )
@@ -488,7 +496,7 @@ const sectionNav = (sections, extra) =>
   `<nav class="sectionnav" aria-label="Sections">${[
     ...sections.map((x) => `<a href="#${x.id}">${x.short}</a>`),
     ...(extra || []),
-  ].join(`<span class="sep"> &middot; </span>`)}</nav>`;
+  ].join(" ")}</nav>`;
 
 const sectionHtml = (x) =>
   `<section id="${x.id}"><h2>${x.title}</h2>${x.inner}</section>`;
@@ -617,6 +625,7 @@ fs.writeFileSync(
     title: `${D.profile.name} | ${D.profile.title}`,
     description: homeDescription,
     canonical: SITE_URL + "/",
+    ogImage: D.profile.shareImage,
     base: "",
     jsonLd: personJsonLd(),
     body: (() => {

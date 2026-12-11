@@ -11,6 +11,10 @@ const profile = {
   // search result wants to know where you are before almost anything else.
   location: "Boca Raton, Florida",
   image: "assets/profile.jpg",
+  // The picture apps show when someone shares the home page link. Apps crop it
+  // wide or square, and the card keeps the whole face and the name in both.
+  // It prints the title, so remake it when the title changes (see README).
+  shareImage: "assets/img/og-home.jpg",
   // No expected graduation date. A range ("2028–2029") reads as uncertainty
   // about your own plan, and it is a forecast sitting in a paragraph that is
   // otherwise all fact. Anyone who needs it asks; the Education entry carries

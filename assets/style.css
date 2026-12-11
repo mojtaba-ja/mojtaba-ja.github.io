@@ -190,20 +190,17 @@ header.masthead h1 {
   border-bottom: 1px solid var(--rule);
 }
 
-/* A flex row so the space on each side of every dot is identical — the links
-   were reading as one run-on string because the gap between them was barely
-   wider than the gap between an icon and its own label. The horizontal gap is
-   .62rem against the .35em inside each link, so each icon now clearly belongs
-   to the word beside it. */
+/* The gap alone separates the links, with no dots: the row wraps on narrow
+   screens, and a dot at the end of a line points at nothing. It is much wider
+   than the gap inside each link, so each icon clearly belongs to its word. */
 .linkrow {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .3rem .62rem;
+  gap: .35rem 1.1rem;
   margin-top: .9rem;
   font-size: .95rem;
 }
-.linkrow .sep { color: var(--sep); }
 
 /* Icon beside its label, never instead of it. The icon gives the row shape at a
    glance; the word is what tells someone what they are clicking, which matters
@@ -226,8 +223,11 @@ header.masthead h1 {
 /* ---------- Section jump nav ----------
    Deliberately muted: this row is a map of the page, not part of the content.
    The masthead's links sit directly above it in the accent color, so two rows
-   of dot-separated links never read as the same kind of thing. */
+   of links never read as the same kind of thing. */
 .sectionnav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.1rem;
   margin-top: 1.75rem;
   padding: .55rem 0;
   border-top: 1px solid var(--rule);
@@ -237,7 +237,6 @@ header.masthead h1 {
 }
 .sectionnav a { color: var(--muted); }
 .sectionnav a:hover { color: var(--link); }
-.sectionnav .sep { color: var(--sep); }
 
 /* Jumping to a section should not park its heading flush against the edge. */
 section[id] { scroll-margin-top: 1rem; }
@@ -269,6 +268,15 @@ html { scroll-behavior: smooth; }
   white-space: nowrap;
   cursor: pointer;
   transition: color .15s ease, border-color .15s ease, background-color .15s ease;
+}
+/* Pinned, the button floats over the text on any screen narrower than the page
+   column plus the button. There it sits at the top of the page and scrolls away. */
+@media (max-width: 1270px) {
+  #theme-toggle { position: absolute; }
+}
+/* Widths where the button would sit on the name: the page starts below it. */
+@media (min-width: 540px) and (max-width: 830px), (max-width: 359px) {
+  main.container { padding-top: 3.6rem; }
 }
 #theme-toggle:hover { color: var(--text); border-color: var(--sep); }
 #theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }

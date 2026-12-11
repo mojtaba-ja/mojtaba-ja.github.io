@@ -116,6 +116,15 @@ Crop thumbnails to 800x500 with no half-cut legends or labels. The card picture
 has an empty alt on purpose: the card title names the link. A hidden research
 entry gets its card only when the work is public, under the figure rule above.
 
+## Link-preview picture
+
+Apps show `assets/img/og-home.jpg` when someone shares the home page link (the
+Projects page has its own, `og-projects.jpg`). It is a card with the photo, name
+and title, laid out so wide and square crops both keep it whole. When the photo or
+the title changes (for example "Ph.D. Candidate" to "Ph.D."), edit
+`tools/share-card.html`, run `python tools/share-card.py`, then publish. LinkedIn
+keeps the old picture until the link goes through its Post Inspector.
+
 ## Add a talk or poster
 
 Talks live in their own `presentations` list, kept out of the paper list:
