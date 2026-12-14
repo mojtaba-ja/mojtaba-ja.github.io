@@ -21,7 +21,7 @@ const profile = {
   // the start date, which is what a reader actually scans for.
   bio: `I am a Ph.D. candidate and Graduate Research Assistant at
         <strong>Florida Atlantic University</strong>, working in the
-        <a href="https://www.fau.edu/research/smart/" target="_blank" rel="noopener">I-SENSE Lab</a>
+        <a href="https://www.fau.edu/research/smart/" target="_blank" rel="noopener">Institute for Smarter Cities, Spaces, and Health (I-SMART)</a>
         with Dr. Jinwoo Jang. My work is funded by the <strong>NSF</strong> and
         the <strong>NIH</strong>.`,
   // A paragraph here restated the Research Interests tags further down in
@@ -387,7 +387,7 @@ const news = [
   { date: "2026-01-15", text: `Began mentoring 11 undergraduates across two groups in FAU's <strong>Vertically Integrated Projects</strong> program.` },
   { date: "2026-01-10", text: `Presented bike-share demand forecasting at the <strong>TRB 105th Annual Meeting</strong>, Washington, DC.` },
   { date: "2025-12-01", text: `Paper <em>Transformer-Based Trajectory Prediction Using LiDAR Data</em> published in <strong>IEEE OJ-ITS</strong>.` },
-  { date: "2024-08-01", text: `Started my Ph.D. at <strong>Florida Atlantic University</strong> in the I-SENSE Lab.` },
+  { date: "2024-08-01", text: `Started my Ph.D. at <strong>Florida Atlantic University</strong> in I-SMART (formerly I-SENSE).` },
 ];
 
 /* ---- Selected research -------------------------------------------------
@@ -605,7 +605,7 @@ const showcase = [
 const experience = [
   {
     role: "Doctoral Research Assistant",
-    org: "Florida Atlantic University (I-SENSE Lab)",
+    org: "Florida Atlantic University (Institute for Smarter Cities, Spaces, and Health, I-SMART)",
     location: "Boca Raton, FL",
     dates: "Aug. 2024 – Present",
     points: [
