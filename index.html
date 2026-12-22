@@ -28,7 +28,7 @@
 
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png?v=98e14004" />
     <link rel="apple-touch-icon" href="assets/favicon.png?v=98e14004" />
-    <link rel="stylesheet" href="assets/style.css?v=02bdde69" />
+    <link rel="stylesheet" href="assets/style.css?v=257af1a2" />
 
     <script type="application/ld+json">
 {
@@ -93,11 +93,20 @@
     </script>
   </head>
 
-  <body>
-    <button id="theme-toggle" type="button">
-      <span class="when-dark">&#9728;&#65038; Light Mode</span>
-      <span class="when-light">&#9789; Dark Mode</span>
-    </button>
+  <body id="top" class="home">
+    <div class="topbar"><div class="topbar-in">
+      <a class="brand" href="#top">Mojtaba Jafarian Abyaneh</a>
+      <nav class="topnav" aria-label="Main">
+        <a href="projects/">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#publications">Publications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button id="theme-toggle" type="button">
+        <span class="when-dark">&#9728;&#65038;<span class="tw"> Light Mode</span></span>
+        <span class="when-light">&#9789;<span class="tw"> Dark Mode</span></span>
+      </button>
+    </div></div>
     <main class="container">
 
     <header class="masthead">
@@ -105,18 +114,19 @@
       <div class="identity">
         <h1>Mojtaba Jafarian Abyaneh</h1>
         <div class="subtitle">Ph.D. Candidate, Transportation Engineering <span class="sep">&middot;</span> Boca Raton, Florida</div>
-        <p>I am a Ph.D. candidate and Graduate Research Assistant at
-        <strong>Florida Atlantic University</strong>, working in the
-        <a href="https://www.fau.edu/research/smart/" target="_blank" rel="noopener">Institute for Smarter Cities, Spaces, and Health (I-SMART)</a>
-        with Dr. Jinwoo Jang. My work is funded by the <strong>NSF</strong> and
-        the <strong>NIH</strong>.</p>
+        <p class="statement">My research develops AI models and digital twins for safer, more resilient city streets.</p>
+        <p>I work with Dr. Jinwoo Jang in the
+        <a href="https://www.fau.edu/research/smart/" target="_blank" rel="noopener">Institute for Smarter Cities, Spaces, and Health <span class="nw">(I-SMART)</span></a>
+        at <strong>Florida Atlantic University</strong>, as part of the
+        <strong>NSF Engineering Research Center for Smart Streetscapes (CS3)</strong>.
+        My work is also funded by the <strong>NIH</strong>.</p>
         
         <div class="lede-title">Current research</div>
-        <ul class="lede-points"><li><strong>Trajectory prediction:</strong> Transformer models for interacting road users, from LiDAR</li><li><strong>Travel demand:</strong> long-term origin-destination forecasting with graph networks</li><li><strong>Urban digital twins:</strong> CFD-ready city models for pedestrian wind hazard</li></ul>
-        <div class="linkrow"><a href="mailto:mjafarianaby2023@fau.edu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>Email</a><a href="https://scholar.google.com/citations?user=VOvMEmIAAAAJ&hl=en" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5-10-5Z"/><path d="M6 11.5V17c0 1.3 2.7 2.5 6 2.5s6-1.2 6-2.5v-5.5"/></svg>Scholar</a><a href="https://github.com/mojtaba-ja" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://linkedin.com/in/mojtaba-ja" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.22 8.98h4.56V24H.22V8.98Zm7.9 0h4.37v2.05h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.47 3.04 5.47 7V24h-4.56v-7.38c0-1.76-.03-4.02-2.45-4.02-2.45 0-2.83 1.92-2.83 3.9V24H8.12V8.98Z"/></svg>LinkedIn</a><a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg>CV</a></div>
+        <dl class="spec"><dt>Trajectory prediction</dt><dd>Transformer models for interacting road users, from LiDAR</dd><dt>Travel demand</dt><dd>long-term origin-destination forecasting with graph networks</dd><dt>Urban digital twins</dt><dd>CFD-ready city models for hurricane wind hazard</dd></dl>
+        <div class="actions"><a class="btn btn-main" href="assets/cv.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg>View CV</a><a class="btn" href="#projects">See projects</a></div>
+        <div class="linkrow"><a href="mailto:mjafarianaby2023@fau.edu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>Email</a><a href="https://scholar.google.com/citations?user=VOvMEmIAAAAJ&hl=en" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5-10-5Z"/><path d="M6 11.5V17c0 1.3 2.7 2.5 6 2.5s6-1.2 6-2.5v-5.5"/></svg>Scholar</a><a href="https://github.com/mojtaba-ja" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a><a href="https://linkedin.com/in/mojtaba-ja" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.22 8.98h4.56V24H.22V8.98Zm7.9 0h4.37v2.05h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.47 3.04 5.47 7V24h-4.56v-7.38c0-1.76-.03-4.02-2.45-4.02-2.45 0-2.83 1.92-2.83 3.9V24H8.12V8.98Z"/></svg>LinkedIn</a></div>
       </div>
     </header>
-<nav class="sectionnav" aria-label="Sections"><a href="#interests">Interests</a> <a href="#projects">Projects</a> <a href="#news">News</a> <a href="#experience">Experience</a> <a href="#education">Education</a> <a href="#skills">Skills</a> <a href="#publications">Publications</a> <a href="#working-papers">Working Papers</a> <a href="#conference">Conference</a> <a href="#workshop">Workshop</a> <a href="#teaching">Teaching</a> <a href="#awards">Awards</a> <a href="#funding">Funding</a> <a href="#mentoring">Mentoring</a></nav>
 <section id="interests"><h2>Research Interests</h2><div class="tags"><span class="tag">Deep Learning for Intelligent Transportation Systems</span><span class="tag">Multi-Agent Trajectory Prediction</span><span class="tag">Spatial Graph Neural Networks</span><span class="tag">Computer Vision &amp; LiDAR Processing</span><span class="tag">Urban Transportation Safety Modeling</span><span class="tag">Spatiotemporal Flow Prediction</span><span class="tag">Urban Digital Twins &amp; Computational Fluid Dynamics (CFD)</span></div></section>
 <section id="projects"><h2>Projects</h2><div class="cards">
       <a class="card" href="projects/#lidar-transformer">
@@ -255,25 +265,59 @@
           <div class="pub-title"><a href="https://doi.org/10.1109/OJITS.2025.3640002" target="_blank" rel="noopener noreferrer">Transformer-Based Trajectory Prediction Using LiDAR Data for Situational Awareness in Complex Urban Environments</a></div>
           <div class="pub-authors"><strong>M. Jafarian Abyaneh</strong>, J. Jang</div>
           <div class="pub-venue">IEEE Open Journal of Intelligent Transportation Systems, Vol. 7, pp. 16–28, 2026</div>
-          <div class="pub-links"><a href="https://doi.org/10.1109/OJITS.2025.3640002" target="_blank" rel="noopener noreferrer">DOI</a><span class="sep"> &middot; </span><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VOvMEmIAAAAJ&citation_for_view=VOvMEmIAAAAJ:Tyk-4Ss8FVUC" target="_blank" rel="noopener noreferrer">Scholar</a></div>
+          <div class="pub-links"><a href="https://doi.org/10.1109/OJITS.2025.3640002" target="_blank" rel="noopener noreferrer">DOI</a><span class="sep"> &middot; </span><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VOvMEmIAAAAJ&citation_for_view=VOvMEmIAAAAJ:Tyk-4Ss8FVUC" target="_blank" rel="noopener noreferrer">Scholar</a><span class="sep"> &middot; </span><button type="button" class="cite" data-cite="@article{jafarianabyaneh2026transformer,
+  author  = {Jafarian Abyaneh, Mojtaba and Jang, Jinwoo},
+  title   = {{Transformer-Based Trajectory Prediction Using LiDAR Data for Situational Awareness in Complex Urban Environments}},
+  journal = {IEEE Open Journal of Intelligent Transportation Systems},
+  volume  = {7},
+  pages   = {16--28},
+  year    = {2026},
+  doi     = {10.1109/OJITS.2025.3640002}
+}">Cite</button></div>
         </li>
         <li>
           <div class="pub-title"><a href="https://doi.org/10.1080/0305215X.2019.1593400" target="_blank" rel="noopener noreferrer">Baseline updating method for structural damage identification using modal residual force and grey wolf optimization</a></div>
           <div class="pub-authors">A. Zare Hosseinzadeh, G. Ghodrati Amiri, <strong>M. Jafarian Abyaneh</strong>, S. A. Seyed Razzaghi, A. Ghadimi Hamzehkolaei</div>
           <div class="pub-venue">Engineering Optimization, Vol. 52, No. 4, pp. 549–566, 2020</div>
-          <div class="pub-links"><a href="https://doi.org/10.1080/0305215X.2019.1593400" target="_blank" rel="noopener noreferrer">DOI</a><span class="sep"> &middot; </span><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VOvMEmIAAAAJ&citation_for_view=VOvMEmIAAAAJ:u-x6o8ySG0sC" target="_blank" rel="noopener noreferrer">Scholar</a></div>
+          <div class="pub-links"><a href="https://doi.org/10.1080/0305215X.2019.1593400" target="_blank" rel="noopener noreferrer">DOI</a><span class="sep"> &middot; </span><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VOvMEmIAAAAJ&citation_for_view=VOvMEmIAAAAJ:u-x6o8ySG0sC" target="_blank" rel="noopener noreferrer">Scholar</a><span class="sep"> &middot; </span><button type="button" class="cite" data-cite="@article{zarehosseinzadeh2020baseline,
+  author  = {Zare Hosseinzadeh, Ali and Ghodrati Amiri, Gholamreza and Jafarian Abyaneh, Mojtaba and Seyed Razzaghi, Seyed Ali and Ghadimi Hamzehkolaei, Azadeh},
+  title   = {{Baseline updating method for structural damage identification using modal residual force and grey wolf optimization}},
+  journal = {Engineering Optimization},
+  volume  = {52},
+  number  = {4},
+  pages   = {549--566},
+  year    = {2020},
+  doi     = {10.1080/0305215X.2019.1593400}
+}">Cite</button></div>
         </li>
         <li>
           <div class="pub-title"><a href="https://doi.org/10.5281/zenodo.1125800" target="_blank" rel="noopener noreferrer">Model Updating-Based Approach for Damage Prognosis in Frames via Modal Residual Force</a></div>
           <div class="pub-authors">G. Ghodrati Amiri, <strong>M. Jafarian Abyaneh</strong>, A. Zare Hosseinzadeh</div>
           <div class="pub-venue">Int. J. of Civil, Environmental, Structural, Construction and Architectural Engineering, Vol. 10, No. 8, 2016</div>
-          <div class="pub-links"><a href="https://doi.org/10.5281/zenodo.1125800" target="_blank" rel="noopener noreferrer">DOI</a><span class="sep"> &middot; </span><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VOvMEmIAAAAJ&citation_for_view=VOvMEmIAAAAJ:u5HHmVD_uO8C" target="_blank" rel="noopener noreferrer">Scholar</a></div>
+          <div class="pub-links"><a href="https://doi.org/10.5281/zenodo.1125800" target="_blank" rel="noopener noreferrer">DOI</a><span class="sep"> &middot; </span><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VOvMEmIAAAAJ&citation_for_view=VOvMEmIAAAAJ:u5HHmVD_uO8C" target="_blank" rel="noopener noreferrer">Scholar</a><span class="sep"> &middot; </span><button type="button" class="cite" data-cite="@article{ghodratiamiri2016model,
+  author  = {Ghodrati Amiri, Gholamreza and Jafarian Abyaneh, Mojtaba and Zare Hosseinzadeh, Ali},
+  title   = {{Model Updating-Based Approach for Damage Prognosis in Frames via Modal Residual Force}},
+  journal = {International Journal of Civil, Environmental, Structural, Construction and Architectural Engineering},
+  volume  = {10},
+  number  = {8},
+  year    = {2016},
+  doi     = {10.5281/zenodo.1125800}
+}">Cite</button></div>
         </li>
         <li>
           <div class="pub-title"><a href="https://doi.org/10.22075/jrce.2016.369" target="_blank" rel="noopener noreferrer">A new two-stage method for damage identification in linear-shaped structures via Grey System Theory and optimization algorithm</a></div>
           <div class="pub-authors">G. Ghodrati Amiri, A. Zare Hosseinzadeh, <strong>M. Jafarian Abyaneh</strong></div>
           <div class="pub-venue">Journal of Rehabilitation in Civil Engineering, Vol. 3, No. 2, pp. 45–58, 2015</div>
-          <div class="pub-links"><a href="https://doi.org/10.22075/jrce.2016.369" target="_blank" rel="noopener noreferrer">DOI</a><span class="sep"> &middot; </span><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VOvMEmIAAAAJ&citation_for_view=VOvMEmIAAAAJ:d1gkVwhDpl0C" target="_blank" rel="noopener noreferrer">Scholar</a></div>
+          <div class="pub-links"><a href="https://doi.org/10.22075/jrce.2016.369" target="_blank" rel="noopener noreferrer">DOI</a><span class="sep"> &middot; </span><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VOvMEmIAAAAJ&citation_for_view=VOvMEmIAAAAJ:d1gkVwhDpl0C" target="_blank" rel="noopener noreferrer">Scholar</a><span class="sep"> &middot; </span><button type="button" class="cite" data-cite="@article{ghodratiamiri2015new,
+  author  = {Ghodrati Amiri, Gholamreza and Zare Hosseinzadeh, Ali and Jafarian Abyaneh, Mojtaba},
+  title   = {{A new two-stage method for damage identification in linear-shaped structures via Grey System Theory and optimization algorithm}},
+  journal = {Journal of Rehabilitation in Civil Engineering},
+  volume  = {3},
+  number  = {2},
+  pages   = {45--58},
+  year    = {2015},
+  doi     = {10.22075/jrce.2016.369}
+}">Cite</button></div>
         </li></ol></section>
 <section id="working-papers"><h2>Working Papers &amp; Under Review</h2><ol class="pubs">
         <li>
@@ -286,7 +330,13 @@
           <div class="pub-title"><a href="https://doi.org/10.2139/ssrn.5801889" target="_blank" rel="noopener noreferrer">Spatial Graph Convolutional Network for Predicting Bike-Sharing Origin–Destination Spatiotemporal Flows</a><span class="badge badge-preprint">Preprint</span></div>
           <div class="pub-authors"><strong>M. Jafarian Abyaneh</strong>, J. Jang, E. I. Kaisar</div>
           <div class="pub-venue">SSRN Working Paper No. 5801889, 2025</div>
-          <div class="pub-links"><a href="https://doi.org/10.2139/ssrn.5801889" target="_blank" rel="noopener noreferrer">DOI</a><span class="sep"> &middot; </span><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VOvMEmIAAAAJ&citation_for_view=VOvMEmIAAAAJ:IjCSPb-OGe4C" target="_blank" rel="noopener noreferrer">Scholar</a></div>
+          <div class="pub-links"><a href="https://doi.org/10.2139/ssrn.5801889" target="_blank" rel="noopener noreferrer">DOI</a><span class="sep"> &middot; </span><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VOvMEmIAAAAJ&citation_for_view=VOvMEmIAAAAJ:IjCSPb-OGe4C" target="_blank" rel="noopener noreferrer">Scholar</a><span class="sep"> &middot; </span><button type="button" class="cite" data-cite="@misc{jafarianabyaneh2025spatial,
+  author       = {Jafarian Abyaneh, Mojtaba and Jang, Jinwoo and Kaisar, Evangelos I.},
+  title        = {{Spatial Graph Convolutional Network for Predicting Bike-Sharing Origin-Destination Spatiotemporal Flows}},
+  howpublished = {SSRN Working Paper No. 5801889},
+  year         = {2025},
+  doi          = {10.2139/ssrn.5801889}
+}">Cite</button></div>
         </li>
         <li>
           <div class="pub-title">Effect of City-Model Level of Detail on Pedestrian Wind Hazard from Everyday to Hurricane Wind Speeds<span class="badge badge-prep">In Prep</span></div>
@@ -382,8 +432,10 @@
         </div>
         <ul class="roster"><li><strong>Team</strong> &middot; Ruth Alvarenga, Grace Cavin, Shawn Clarke, Adriana Daroch, Fox Turso, Daniel Zelaya (FAU)</li></ul>
       </div></section>
-<footer>&copy; 2026 Mojtaba Jafarian Abyaneh</footer>
+<section id="contact"><h2>Contact</h2><p>I am looking for a Summer 2027 internship in transportation engineering. Email is the best way to reach me.</p>
+    <div class="actions"><a class="btn btn-main" href="mailto:mjafarianaby2023@fau.edu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>mjafarianaby2023@fau.edu</a><a class="btn" href="https://linkedin.com/in/mojtaba-ja" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.22 8.98h4.56V24H.22V8.98Zm7.9 0h4.37v2.05h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.47 3.04 5.47 7V24h-4.56v-7.38c0-1.76-.03-4.02-2.45-4.02-2.45 0-2.83 1.92-2.83 3.9V24H8.12V8.98Z"/></svg>LinkedIn</a><a class="btn" href="assets/cv.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg>CV</a></div></section>
+<footer>&copy; 2026 Mojtaba Jafarian Abyaneh<span>Updated December 2026</span></footer>
     </main>
-    <script src="assets/site.js?v=a8680707"></script>
+    <script src="assets/site.js?v=7b4c88d0"></script>
   </body>
 </html>

@@ -15,15 +15,23 @@ const profile = {
   // wide or square, and the card keeps the whole face and the name in both.
   // It prints the title, so remake it when the title changes (see README).
   shareImage: "assets/img/og-home.jpg",
+  // The first sentence under the name: what the research builds and why, for all
+  // three lines (author, 2026-12-21). Keep it short enough for one desktop line.
+  statement: `My research develops AI models and digital twins for safer, more resilient city streets.`,
+  // Shown in the Contact section. Change it when the internship is settled.
+  contact: `I am looking for a Summer 2027 internship in transportation engineering. Email is the best way to reach me.`,
   // No expected graduation date. A range ("2028–2029") reads as uncertainty
   // about your own plan, and it is a forecast sitting in a paragraph that is
   // otherwise all fact. Anyone who needs it asks; the Education entry carries
   // the start date, which is what a reader actually scans for.
-  bio: `I am a Ph.D. candidate and Graduate Research Assistant at
-        <strong>Florida Atlantic University</strong>, working in the
-        <a href="https://www.fau.edu/research/smart/" target="_blank" rel="noopener">Institute for Smarter Cities, Spaces, and Health (I-SMART)</a>
-        with Dr. Jinwoo Jang. My work is funded by the <strong>NSF</strong> and
-        the <strong>NIH</strong>.`,
+  bio: `I work with Dr. Jinwoo Jang in the
+        <a href="https://www.fau.edu/research/smart/" target="_blank" rel="noopener">Institute for Smarter Cities, Spaces, and Health <span class="nw">(I-SMART)</span></a>
+        at <strong>Florida Atlantic University</strong>, as part of the
+        <strong>NSF Engineering Research Center for Smart Streetscapes (CS3)</strong>.
+        My work is also funded by the <strong>NIH</strong>.`,
+  // The text under the name in link previews and search results. It stands alone
+  // there, so it says who he is; the page itself says that in the title line.
+  description: `I am a Ph.D. candidate and Graduate Research Assistant at Florida Atlantic University, working in the Institute for Smarter Cities, Spaces, and Health (I-SMART) with Dr. Jinwoo Jang. My work is funded by the NSF and the NIH.`,
   // A paragraph here restated the Research Interests tags further down in
   // longer words. Three labelled bullets do the same job in a third of the
   // reading time: the label carries the activity, the text after the colon
@@ -34,7 +42,7 @@ const profile = {
   researchPoints: [
     `<strong>Trajectory prediction:</strong> Transformer models for interacting road users, from LiDAR`,
     `<strong>Travel demand:</strong> long-term origin-destination forecasting with graph networks`,
-    `<strong>Urban digital twins:</strong> CFD-ready city models for pedestrian wind hazard`,
+    `<strong>Urban digital twins:</strong> CFD-ready city models for hurricane wind hazard`,
   ],
 };
 
@@ -114,6 +122,15 @@ const publications = [
     // Do NOT edit the year in your Scholar profile to match — Scholar disables
     // automatic citation updates for any article you manually edit.
     venues: ["IEEE Open Journal of Intelligent Transportation Systems, Vol. 7, pp. 16–28, 2026"],
+    bibtex: `@article{jafarianabyaneh2026transformer,
+  author  = {Jafarian Abyaneh, Mojtaba and Jang, Jinwoo},
+  title   = {{Transformer-Based Trajectory Prediction Using LiDAR Data for Situational Awareness in Complex Urban Environments}},
+  journal = {IEEE Open Journal of Intelligent Transportation Systems},
+  volume  = {7},
+  pages   = {16--28},
+  year    = {2026},
+  doi     = {10.1109/OJITS.2025.3640002}
+}`,
     status: "published",
     // The journal's impact factor deliberately does NOT appear here. On a CV it
     // is normal; on a personal site it reads as selling, and the people who
@@ -154,6 +171,16 @@ const publications = [
     title: "Baseline updating method for structural damage identification using modal residual force and grey wolf optimization",
     authors: "A. Zare Hosseinzadeh, G. Ghodrati Amiri, <strong>M. Jafarian Abyaneh</strong>, S. A. Seyed Razzaghi, A. Ghadimi Hamzehkolaei",
     venues: ["Engineering Optimization, Vol. 52, No. 4, pp. 549–566, 2020"],
+    bibtex: `@article{zarehosseinzadeh2020baseline,
+  author  = {Zare Hosseinzadeh, Ali and Ghodrati Amiri, Gholamreza and Jafarian Abyaneh, Mojtaba and Seyed Razzaghi, Seyed Ali and Ghadimi Hamzehkolaei, Azadeh},
+  title   = {{Baseline updating method for structural damage identification using modal residual force and grey wolf optimization}},
+  journal = {Engineering Optimization},
+  volume  = {52},
+  number  = {4},
+  pages   = {549--566},
+  year    = {2020},
+  doi     = {10.1080/0305215X.2019.1593400}
+}`,
     status: "published",
     links: [
       { label: "DOI", url: "https://doi.org/10.1080/0305215X.2019.1593400" },
@@ -184,6 +211,15 @@ const publications = [
     title: "Model Updating-Based Approach for Damage Prognosis in Frames via Modal Residual Force",
     authors: "G. Ghodrati Amiri, <strong>M. Jafarian Abyaneh</strong>, A. Zare Hosseinzadeh",
     venues: ["Int. J. of Civil, Environmental, Structural, Construction and Architectural Engineering, Vol. 10, No. 8, 2016"],
+    bibtex: `@article{ghodratiamiri2016model,
+  author  = {Ghodrati Amiri, Gholamreza and Jafarian Abyaneh, Mojtaba and Zare Hosseinzadeh, Ali},
+  title   = {{Model Updating-Based Approach for Damage Prognosis in Frames via Modal Residual Force}},
+  journal = {International Journal of Civil, Environmental, Structural, Construction and Architectural Engineering},
+  volume  = {10},
+  number  = {8},
+  year    = {2016},
+  doi     = {10.5281/zenodo.1125800}
+}`,
     status: "published",
     links: [
       { label: "DOI", url: "https://doi.org/10.5281/zenodo.1125800" },
@@ -212,6 +248,16 @@ const publications = [
     title: "A new two-stage method for damage identification in linear-shaped structures via Grey System Theory and optimization algorithm",
     authors: "G. Ghodrati Amiri, A. Zare Hosseinzadeh, <strong>M. Jafarian Abyaneh</strong>",
     venues: ["Journal of Rehabilitation in Civil Engineering, Vol. 3, No. 2, pp. 45–58, 2015"],
+    bibtex: `@article{ghodratiamiri2015new,
+  author  = {Ghodrati Amiri, Gholamreza and Zare Hosseinzadeh, Ali and Jafarian Abyaneh, Mojtaba},
+  title   = {{A new two-stage method for damage identification in linear-shaped structures via Grey System Theory and optimization algorithm}},
+  journal = {Journal of Rehabilitation in Civil Engineering},
+  volume  = {3},
+  number  = {2},
+  pages   = {45--58},
+  year    = {2015},
+  doi     = {10.22075/jrce.2016.369}
+}`,
     status: "published",
     // The journal server was offline when this entry was written, so DOAJ stood
     // in. Rechecked 2026-09-10: the DOI resolves again, to the journal's own
@@ -263,6 +309,13 @@ const publications = [
     title: "Spatial Graph Convolutional Network for Predicting Bike-Sharing Origin–Destination Spatiotemporal Flows",
     authors: "<strong>M. Jafarian Abyaneh</strong>, J. Jang, E. I. Kaisar",
     venues: ["SSRN Working Paper No. 5801889, 2025"],
+    bibtex: `@misc{jafarianabyaneh2025spatial,
+  author       = {Jafarian Abyaneh, Mojtaba and Jang, Jinwoo and Kaisar, Evangelos I.},
+  title        = {{Spatial Graph Convolutional Network for Predicting Bike-Sharing Origin-Destination Spatiotemporal Flows}},
+  howpublished = {SSRN Working Paper No. 5801889},
+  year         = {2025},
+  doi          = {10.2139/ssrn.5801889}
+}`,
     status: "preprint",
     links: [
       { label: "DOI", url: "https://doi.org/10.2139/ssrn.5801889" },

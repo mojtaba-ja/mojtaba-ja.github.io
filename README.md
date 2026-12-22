@@ -35,6 +35,7 @@ group:
   venues: ["Journal Name — 2026"],
   status: "published",                   // published | review | preprint | prep
   links: [{ label: "DOI", url: "https://doi.org/..." }],
+  bibtex: `@article{...}`,               // optional: adds a "Cite" button that copies it
   abstract: `Paste the real published abstract here, or leave it null.`,
 },
 ```
@@ -151,20 +152,38 @@ Talks live in their own `presentations` list, kept out of the paper list:
 
 (`/cv/` still redirects to `/` so old links never 404.)
 
-Homepage order: masthead → Research Interests → News → Experience → Education →
-Technical Skills → Publications → Working Papers → Conference Presentations →
-Workshop Presentations → Teaching → Awards → Research Funding → Mentoring → a link to
-`/projects/`. Putting `Experience`, `Education`, and `Skills` before the papers
+Homepage order: masthead → Research Interests → Projects → News → Experience →
+Education → Technical Skills → Publications → Working Papers → Conference
+Presentations → Workshop Presentations → Teaching → Awards → Research Funding →
+Mentoring → Contact. Putting `Experience`, `Education`, and `Skills` before the papers
 helps both consulting recruiters and faculty readers.
 
-## Page order and the jump nav
+`404.html` (what an old or mistyped link shows) is generated too.
+
+## The text under the name
+
+All in `profile` in `assets/data.js`:
+
+- `statement`: the first sentence, what the research builds and why, in words any
+  reader understands.
+- `bio`: with whom, where, and the funding.
+- `researchPoints`: the research table, one line per topic, as
+  `<strong>Label:</strong> text`.
+- `description`: the text apps and search engines show under the link. It stands
+  alone there, so it is separate from `bio`.
+- `contact`: the Contact section. Change it when the internship is settled.
+
+## Page order and the menus
 
 `homeSections()` and `projectSections()` in `build.js` define the two pages:
-one line per section, in the order they appear. The row of jump links under the
-photo is generated from that same list, so a section can never be missing from
-the nav, and an empty section (no data) prints neither a heading nor a link. To
-move a section, move its line; to rename it, change the title there; the anchor
-(`#working-papers`) follows the short nav label automatically.
+one line per section, in the order they appear. An empty section (no data) prints
+no heading. To move a section, move its line; to rename it, change the title
+there; the anchor (`#working-papers`) follows the short nav label automatically.
+
+The menu at the top of every page is `topbar()` in `build.js`: only the four
+places a visitor looks for (Projects, Experience, Publications, Contact) and the
+theme button. The Projects page also keeps its row of jump links, generated from
+its own section list.
 
 ## Add a news item
 
@@ -223,6 +242,6 @@ copy helps nobody. `publish.sh` carries the note on how to undo this.
 ## Notes
 
 - Repo is public because GitHub Pages only serves public repos on the free plan.
-- `index.html`, `projects/`, `cv/`, `sitemap.xml` and `robots.txt` are generated.
+- `index.html`, `404.html`, `projects/`, `cv/`, `sitemap.xml` and `robots.txt` are generated.
   Don't hand-edit them; `node build.js` overwrites them.
 - Dark mode (`al-folio` Dark) is the default, with light mode as a toggle top-right (a visitor's choice is remembered) (the colors live in `assets/style.css` only); `assets/favicon.png` is the circular headshot icon from `assets/profile.jpg`.

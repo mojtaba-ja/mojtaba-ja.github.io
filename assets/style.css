@@ -239,7 +239,7 @@ header.masthead h1 {
 .sectionnav a:hover { color: var(--link); }
 
 /* Jumping to a section should not park its heading flush against the edge. */
-section[id] { scroll-margin-top: 1rem; }
+section[id], .project[id], .tool[id] { scroll-margin-top: 4.5rem; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
@@ -249,14 +249,8 @@ html { scroll-behavior: smooth; }
    so the label can never flash the wrong state. The text names what you will
    GET if you click, not what you are looking at now. */
 #theme-toggle {
-  position: fixed;
-  top: 1rem;
-  right: 1rem;
-  z-index: 10;
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  padding: .4rem .75rem;
+  flex: none;
+  padding: .45rem .75rem;
   border: 1px solid var(--rule);
   border-radius: 999px;
   background: var(--card);
@@ -267,18 +261,7 @@ html { scroll-behavior: smooth; }
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  transition: color .15s ease, border-color .15s ease, background-color .15s ease;
-}
-/* Pinned, the button floats over the text on any screen narrower than the page
-   column plus the button. There it sits at the top of the page and scrolls away. */
-@media (max-width: 1270px) {
-  #theme-toggle { position: absolute; }
-}
-/* Widths where the button would sit on the name: the page starts below it. From about
-   527 px the name sits beside the photo and reaches under the button, so the range
-   starts at 520. */
-@media (min-width: 520px) and (max-width: 830px), (max-width: 359px) {
-  main.container { padding-top: 3.6rem; }
+  transition: color .15s ease, border-color .15s ease;
 }
 #theme-toggle:hover { color: var(--text); border-color: var(--sep); }
 #theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
@@ -636,7 +619,138 @@ footer {
 
 /* ---------- Print: give them a clean paper version ---------- */
 @media print {
-  #theme-toggle { display: none; }
+  .topbar, .actions, .cite { display: none; }
   body { background: #fff; color: #000; }
   a { color: #000; }
 }
+
+/* ---------- Top bar ----------
+   Stays in view on screens tall and wide enough to spare the height. */
+.topbar {
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+}
+@media (min-width: 700px) and (min-height: 500px) { .topbar { position: sticky; top: 0; } }
+.topbar-in {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: .55rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .2rem 1.25rem;
+}
+.brand { color: var(--text); font-weight: 700; margin-right: auto; padding: .3rem 0; }
+.brand:hover { color: var(--link); text-decoration: none; }
+.topnav { display: flex; gap: .2rem 1.25rem; font-size: .92rem; }
+.topnav a { color: var(--muted); padding: .35rem 0; border-bottom: 2px solid transparent; }
+.topnav a:hover { color: var(--text); text-decoration: none; }
+.topnav a[aria-current] { color: var(--text); border-bottom-color: var(--link); }
+@media (max-width: 760px) {
+  .topbar-in { padding: .5rem 1.15rem .35rem; }
+  .topnav { order: 3; flex: 1 0 100%; justify-content: space-between; }
+  #theme-toggle .tw { display: none; }
+  #theme-toggle { min-width: 2.75rem; min-height: 2.25rem; font-size: 1rem; }
+}
+
+/* ---------- Statement, buttons, contact ---------- */
+header.masthead .identity p.statement {
+  margin: 1.1rem 0 .9rem;
+  font-size: 1.22rem;
+  font-weight: 600;
+  line-height: 1.42;
+}
+header.masthead .identity p.statement + p { margin-top: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.2rem 0 .9rem; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  padding: .55rem 1.05rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font-size: .95rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.btn:hover { border-color: var(--link); text-decoration: none; }
+.btn:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.btn svg { width: 1.05em; height: 1.05em; flex: none; }
+.btn-main { background: var(--link); border-color: var(--link); color: #fff; }
+:root[data-theme="dark"] .btn-main { color: #0d1a1f; }
+.btn-main:hover { filter: brightness(1.08); }
+
+/* ---------- Cite ---------- */
+.cite {
+  font: inherit;
+  color: var(--link);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.cite:hover { text-decoration: underline; }
+@media (pointer: coarse) { .cite { padding: .3rem 0; } }
+
+/* ---------- Enlarge a figure ---------- */
+.zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.zoom:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+dialog.lightbox { border: 0; padding: 0; background: none; max-width: 96vw; max-height: 96vh; cursor: zoom-out; }
+dialog.lightbox::backdrop { background: rgba(10, 10, 12, .88); }
+dialog.lightbox img { display: block; max-width: 96vw; max-height: 94vh; width: auto; height: auto; border-radius: 6px; }
+
+/* ---------- firm corners, everywhere ---------- */
+.btn, #theme-toggle { border-radius: 4px; }
+.tag { border-radius: 3px; }
+a.card, header.masthead img.avatar, figure.fig img, video.demo { border-radius: 4px; }
+.btn { padding: .6rem 1.15rem; }
+
+/* the name is right below on the home page */
+.home .brand { display: none; }
+.home .topnav { margin-right: auto; }
+
+.container, .topbar-in { max-width: 1120px; }
+header.masthead { gap: 2.5rem; }
+header.masthead img.avatar { width: 220px; height: 330px; }
+header.masthead h1 { font-size: 2.3rem; letter-spacing: -.02em; }
+dl.spec { margin: 0 0 1.4rem; border-top: 1px solid var(--rule); max-width: 46rem; }
+dl.spec dt, dl.spec dd { margin: 0; padding: .55rem 0; border-bottom: 1px solid var(--rule); }
+dl.spec { display: grid; grid-template-columns: 12rem 1fr; }
+dl.spec dt { font-weight: 600; } dl.spec dd { color: var(--muted); }
+@media (min-width: 900px) {
+  .home main > section { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 2.5rem; border-top: 1px solid var(--rule); margin-top: 2.4rem; padding-top: 1.3rem; }
+  .home main > section > * { grid-column: 2; }
+  .home main > section > h2 { grid-column: 1; grid-row: 1 / span 60; align-self: start; position: sticky; top: 4.8rem; margin: 0; padding: 0; border: 0; font-size: 1.15rem; }
+  .home main > section > :nth-child(2) { margin-top: 0; }
+}
+@media (max-width: 560px) { dl.spec { grid-template-columns: 1fr; } dl.spec dt { border: 0; padding-bottom: 0; } dl.spec dd { padding-top: .1rem; } header.masthead img.avatar { width: 130px; height: 195px; } header.masthead h1 { font-size: 1.75rem; } }
+
+/* narrow phones: the four menu links share the row, however wide the font */
+@media (max-width: 420px) { .topnav { gap: .2rem .6rem; font-size: .85rem; } }
+@media (max-width: 345px) { .topnav { flex-wrap: wrap; justify-content: flex-start; } }
+footer span { margin-left: 1.1rem; }
+@media (max-width: 420px) { footer span { display: block; margin: .2rem 0 0; } }
+@media (min-width: 900px) { .home main > section > .entry { margin: 0 0 1.15rem; } }
+dl.spec { max-width: none; }
+
+/* phones: menu and theme button share one row; on the narrowest, the name takes the first row */
+@media (min-width: 371px) and (max-width: 760px) {
+  .home .topbar-in { flex-wrap: nowrap; padding-bottom: .5rem; gap: .9rem; }
+  .home .topnav { order: 0; flex: 1 1 auto; max-width: 26rem; }
+  .home #theme-toggle { margin-left: auto; }
+}
+@media (max-width: 370px) { .home .brand { display: block; } }
+
+@media (max-width: 560px) { header.masthead { gap: 1.25rem; } }
+
+/* the first sentence may use the full column, and wraps evenly when it must */
+header.masthead .identity p.statement { max-width: none; text-wrap: balance; }
+
+/* Keeps a short name such as (I-SMART) from breaking at its hyphen. */
+.nw { white-space: nowrap; }
+#contact p { text-wrap: balance; }

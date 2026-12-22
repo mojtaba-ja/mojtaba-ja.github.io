@@ -121,8 +121,38 @@ const ICONS = {
 };
 
 /* ---- Section renderers ------------------------------------ */
+const cvButton = (base) =>
+  `<a class="btn btn-main" href="${base}assets/cv.pdf" target="_blank" rel="noopener noreferrer">${ICONS.CV}View CV</a>`;
+
+/* The bar at the top of every page: the name, the few sections a visitor looks
+   for, and the theme button. `home` is "" on the home page and the way back to
+   it elsewhere; `here` marks the page the visitor is on. */
+const topbar = (home, projects, here) =>
+  `<div class="topbar"><div class="topbar-in">
+      <a class="brand" href="${home || "#top"}">${D.profile.name}</a>
+      <nav class="topnav" aria-label="Main">
+        <a href="${projects}"${here === "projects" ? ` aria-current="page"` : ""}>Projects</a>
+        <a href="${home}#experience">Experience</a>
+        <a href="${home}#publications">Publications</a>
+        <a href="${home}#contact">Contact</a>
+      </nav>
+      <button id="theme-toggle" type="button">
+        <span class="when-dark">&#9728;&#65038;<span class="tw"> Light Mode</span></span>
+        <span class="when-light">&#9789;<span class="tw"> Dark Mode</span></span>
+      </button>
+    </div></div>`;
+
+/* The last thing on the page: what he is looking for and how to reach him. */
+const contact = (base) => {
+  const mail = D.links.find((l) => l.name === "Email").url;
+  const li = D.links.find((l) => l.name === "LinkedIn").url;
+  return `<p>${D.profile.contact}</p>
+    <div class="actions"><a class="btn btn-main" href="${mail}">${ICONS.Email}${mail.replace("mailto:", "")}</a><a class="btn" href="${li}" target="_blank" rel="noopener noreferrer">${ICONS.LinkedIn}LinkedIn</a><a class="btn" href="${base}assets/cv.pdf" target="_blank" rel="noopener noreferrer">${ICONS.CV}CV</a></div>`;
+};
+
 function masthead(base) {
   const linkHtml = D.links
+    .filter((l) => l.name !== "CV")
     .map((l) => {
       const absolute = /^https?:/.test(l.url);
       const mail = l.url.startsWith("mailto:");
@@ -148,16 +178,18 @@ function masthead(base) {
         <div class="subtitle">${D.profile.title}${
           D.profile.location ? ` <span class="sep">&middot;</span> ${D.profile.location}` : ""
         }</div>
+        ${D.profile.statement ? `<p class="statement">${D.profile.statement}</p>` : ""}
         <p>${D.profile.bio}</p>
         ${D.profile.research ? `<p>${D.profile.research}</p>` : ""}
         ${
           (D.profile.researchPoints || []).length
             ? `<div class="lede-title">${D.profile.researchTitle || "Current research"}</div>
-        <ul class="lede-points">${D.profile.researchPoints
-                .map((p) => `<li>${p}</li>`)
-                .join("")}</ul>`
+        <dl class="spec">${D.profile.researchPoints
+                .map((p) => p.replace(/^<strong>(.*?):<\/strong>\s*/, "<dt>$1</dt><dd>") + "</dd>")
+                .join("")}</dl>`
             : ""
         }
+        <div class="actions">${cvButton(base)}<a class="btn" href="#projects">See projects</a></div>
         <div class="linkrow">${linkHtml}</div>
       </div>
     </header>`;
@@ -179,6 +211,7 @@ function pubItem(p, base) {
   const parts = (p.links || []).map(
     (l) => `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label}</a>`
   );
+  if (p.bibtex) parts.push(`<button type="button" class="cite" data-cite="${p.bibtex.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}">Cite</button>`);
   // Link the title to the paper itself, when there is somewhere to send them.
   const titleHtml =
     p.links && p.links.length
@@ -346,7 +379,7 @@ const researchList = (base) =>
     .map((r) => {
       const fig = r.image
         ? `<figure class="fig">
-          <img src="${base}${r.image.src}" alt="${attr(r.image.alt)}" width="${r.image.width}" height="${r.image.height}" loading="lazy" decoding="async">
+          <button type="button" class="zoom" aria-label="Enlarge figure"><img src="${base}${r.image.src}" alt="${attr(r.image.alt)}" width="${r.image.width}" height="${r.image.height}" loading="lazy" decoding="async"></button>
           <figcaption>${r.image.caption}</figcaption>
         </figure>`
         : "";
@@ -478,6 +511,7 @@ const homeSections = (base) =>
     add("awards", "Awards", list(D.awards));
     add("funding", "Research Funding", list(D.funding), "Funding");
     add("mentoring", "Mentoring", mentoring());
+    add("contact", "Contact", contact(base));
   });
 
 /* The projects page: everything that earns its space by being looked at.
@@ -502,7 +536,7 @@ const sectionHtml = (x) =>
   `<section id="${x.id}"><h2>${x.title}</h2>${x.inner}</section>`;
 
 const footer = () =>
-  `<footer>&copy; ${new Date().getFullYear()} ${D.profile.name}</footer>`;
+  `<footer>&copy; ${new Date().getFullYear()} ${D.profile.name}<span>Updated ${new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" })}</span></footer>`;
 
 /* ---- Structured data: tells Google you are a person -------- */
 function personJsonLd() {
@@ -525,7 +559,7 @@ function personJsonLd() {
       ...(D.profile.location
         ? { homeLocation: { "@type": "Place", name: D.profile.location } }
         : {}),
-      description: collapse(D.profile.bio),
+      description: collapse(D.profile.description),
       affiliation: {
         "@type": "CollegeOrUniversity",
         name: "Florida Atlantic University",
@@ -545,7 +579,7 @@ function personJsonLd() {
 
 
 /* ---- Page shell ------------------------------------------- */
-function page({ title, description, canonical, body, base, jsonLd, ogType, ogImage }) {
+function page({ title, description, canonical, body, base, jsonLd, ogType, ogImage, bar, noindex }) {
   const ogImg = ogImage ? `${SITE_URL}/${ogImage}` : `${SITE_URL}/${D.profile.image}`;
   return `<!doctype html>
 <html lang="en" data-theme="dark">
@@ -556,7 +590,7 @@ function page({ title, description, canonical, body, base, jsonLd, ogType, ogIma
     <title>${attr(title)}</title>
     <meta name="description" content="${attr(description)}" />
     <meta name="author" content="${attr(D.profile.name)}" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="robots" content="${noindex ? "noindex" : "index, follow, max-image-preview:large"}" />
     <link rel="canonical" href="${canonical}" />
 ${
   GOOGLE_SITE_VERIFICATION
@@ -602,11 +636,8 @@ ${jsonLd}
     </script>
   </head>
 
-  <body>
-    <button id="theme-toggle" type="button">
-      <span class="when-dark">&#9728;&#65038; Light Mode</span>
-      <span class="when-light">&#9789; Dark Mode</span>
-    </button>
+  <body id="top"${bar.includes("href=\"#top\"") ? ` class="home"` : ""}>
+    ${bar}
     <main class="container">
 ${body}
     </main>
@@ -617,7 +648,7 @@ ${body}
 }
 
 /* ---- Write the homepage ----------------------------------- */
-const homeDescription = collapse(D.profile.bio).slice(0, 300);
+const homeDescription = collapse(D.profile.description).slice(0, 300);
 
 fs.writeFileSync(
   path.join(__dirname, "index.html"),
@@ -627,6 +658,7 @@ fs.writeFileSync(
     canonical: SITE_URL + "/",
     ogImage: D.profile.shareImage,
     base: "",
+    bar: topbar("", "projects/", "home"),
     jsonLd: personJsonLd(),
     body: (() => {
       const sections = homeSections("");
@@ -637,7 +669,6 @@ fs.writeFileSync(
       });
       return [
         masthead(""),
-        sectionNav(sections),
         ...sections.map(sectionHtml),
         footer(),
       ].join("\n");
@@ -660,12 +691,12 @@ fs.writeFileSync(
     canonical: SITE_URL + "/projects/",
     ogImage: "assets/img/og-projects.jpg",
     base: "../",
+    bar: topbar("../", "./", "projects"),
     jsonLd: personJsonLd(),
     body: (() => {
       const sections = projectSections("../");
       const head = `
     <header class="pagehead">
-      <p class="paper-back"><a href="../">&larr; ${D.profile.name}</a></p>
       <h1>Projects</h1>
       <p class="muted">Deep learning for transportation, urban wind simulation,
         and open-source engineering tools.</p>
@@ -698,6 +729,22 @@ fs.writeFileSync(
   </body>
 </html>
 `
+);
+
+/* ---- 404.html: what a mistyped or old link shows ----------- */
+fs.writeFileSync(
+  path.join(__dirname, "404.html"),
+  page({
+    title: `Page not found | ${D.profile.name}`,
+    description: "This page does not exist.",
+    canonical: SITE_URL + "/",
+    base: "/",
+    noindex: true,
+    bar: topbar("/", "/projects/", ""),
+    jsonLd: personJsonLd(),
+    body: `<header class="pagehead"><h1>Page not found</h1><p class="muted">The link may be old or mistyped.</p></header>
+      <div class="actions"><a class="btn btn-main" href="/">Home page</a><a class="btn" href="/projects/">Projects</a></div>`,
+  })
 );
 
 /* ---- sitemap.xml + robots.txt ------------------------------ */

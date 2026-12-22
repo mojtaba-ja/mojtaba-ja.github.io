@@ -84,3 +84,31 @@
     }
   } catch (e) {}
 })();
+
+/* Cite: copies the BibTeX entry and says so on the button itself. */
+(function () {
+  var b = document.querySelectorAll("button.cite");
+  for (var i = 0; i < b.length; i++) {
+    if (!navigator.clipboard) { b[i].hidden = true; continue; }
+    b[i].addEventListener("click", function () {
+      var el = this;
+      navigator.clipboard.writeText(el.getAttribute("data-cite")).then(
+        function () { el.textContent = "BibTeX copied"; },
+        function () { el.textContent = "Could not copy"; }
+      ).then(function () { setTimeout(function () { el.textContent = "Cite"; }, 1800); });
+    });
+  }
+})();
+
+/* A click on a figure opens it at full size; a click anywhere or Esc closes it. */
+(function () {
+  var z = document.querySelectorAll("button.zoom");
+  if (!z.length || !window.HTMLDialogElement) return;
+  var d = document.createElement("dialog"), im = document.createElement("img");
+  d.className = "lightbox"; d.setAttribute("aria-label", "Enlarged figure"); d.appendChild(im);
+  document.body.appendChild(d);
+  d.addEventListener("click", function () { d.close(); });
+  for (var i = 0; i < z.length; i++) z[i].addEventListener("click", function () {
+    var s = this.querySelector("img"); im.src = s.currentSrc || s.src; im.alt = s.alt; d.showModal();
+  });
+})();
