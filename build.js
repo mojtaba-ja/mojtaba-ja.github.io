@@ -578,16 +578,16 @@ function personJsonLd() {
 
 
 /* ---- Page shell ------------------------------------------- */
-// Line breaks in the wrong place look careless on a phone, so these stay together:
-// hyphenated words ("Multi-Agent", "2026–2027"), short notes in parentheses
-// ("(Graduate Researcher)"), initials with their surname, "Vol. 7", "May 2026", "Boca
-// Raton", and the last two words of a paper title. Very long ones may still wrap, to fit
-// a small phone. Only visible text is touched (between > and <), never an attribute or a script.
-const KEEP = /\([^()]{3,30}\)[.,]?|[A-Za-z0-9]+(?:[-–][A-Za-z0-9]+)+[.,]?/g;
-const GLUE = /\b((?:[A-Z]|Dr|pp|Vol|No|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.|May(?= 2)|Boca|New(?= York)|Jinwoo|Zare|Ghodrati|Seyed|Ghadimi|ACI|IEEE(?= (?:OJ|T)-)) (?=[A-Z0-9])/g;
-// The last word of a paragraph or list item stays with the word before it. Browsers can do this
-// themselves (text-wrap), but not all do: his Android phone left "NIH." alone (Dec. 22, 2026).
-const LAST = /(\S) ((?:<[a-z][^>]*>)*(?![^<\s]*&nbsp;)[^\s<>]{1,22}(?:<\/[a-z]+>)*[^\s<>]{0,3})(?=\s*(?:<\/span>\s*)*<\/(?:p|li|dd|div|figcaption|a)>)/g;
+// Line breaks. Every line fills its width (no balanced lines, which leave a hole at the right
+// on a phone), and only SHORT things are kept on one line: "Multi-Agent", "2026–2027",
+// "(NSF REU)", initials with a surname, "Vol. 7", "May 2026", "Boca Raton", and a short last
+// word with the word before it ("the NIH."). Longer ones ("(Poster presentation)") stay whole
+// only on wide screens (nb-wide): on a phone they would leave a hole too.
+// Only visible text is touched (between > and <), never an attribute or a script.
+const KEEP = /\([^()]{3,30}\)[.,:]?|[A-Za-z0-9]+(?:[-–][A-Za-z0-9]+)+[.,]?/g;
+const GLUE = /\b((?:[A-Z]|Dr|pp|Vol|No(?!\. [\w-]{9})|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.|May(?= 2)|Boca|New(?= York)|Jinwoo|ACI|IEEE(?= (?:OJ|T)-)) (?=[A-Z0-9])/g;
+const LAST = /(\S+) ((?:<[a-z][^>]*>)*[^\s<>]{1,22}(?:<\/[a-z]+>)*[^\s<>]{0,3})(?=\s*(?:<\/span>\s*)*(?:<\/(?:p|li|dd|div|figcaption|a|h2|h3)>|<span class="badge|<\/span>\s*<span class="card-))/g;
+const shown = (t) => t.replace(/<[^>]*>/g, "").replace(/^.*>/, "").replace(/&[a-z]+;/g, " "); // the letters a reader sees
 const keepTogether = (html) =>
   html
     .split(/(<script[\s\S]*?<\/script>)/)
@@ -595,16 +595,19 @@ const keepTogether = (html) =>
       i % 2
         ? part
         : part
-            .replace(/(class="pub-title">(?:<a[^>]*>)?[^<]*\S) (\S+?)(?=\s*<)/g, "$1&nbsp;$2")
             .replace(/>[^<]+/g, (t) =>
               t
                 .replace(GLUE, "$1&nbsp;")
                 .replace("Jafarian Abyaneh", (n, at, all) => (/M\.&nbsp;$/.test(all.slice(0, at)) ? "Jafarian&nbsp;Abyaneh" : n))
                 .replace(/, (?=(?:FL|NY|DC)\b)/g, ",&nbsp;")
+                .replace(/Zare Hosseinzadeh|Ghodrati Amiri|Seyed Razzaghi|Ghadimi Hamzehkolaei/g, '\u0001$&\u0002') // two-word surnames
                 .replace(/ (&middot;|·) /g, "&nbsp;$1 ")
-                .replace(KEEP, (w) => (w.length > 32 ? w : `<span class="nb">${w}</span>`))
+                .replace(KEEP, (w) => `<span class="${shown(w).length > (w[0] === "(" ? 15 : 13) ? "nb-wide" : "nb"}">${w}</span>`)
+                .replace(/\u0001/g, '<span class="nb-wide">').replace(/\u0002/g, "</span>")
             )
-            .replace(LAST, "$1&nbsp;$2").replace(/(>[^<]* [^<]*\S) (\S{1,14})(?=<\/h[23]>)/g, "$1&nbsp;$2")
+            .replace(LAST, (all, before, last) =>
+              shown(last).length <= 5 || shown(before).length + 1 + shown(last).length <= 17 ? `${before}&nbsp;${last}` : all
+            )
     )
     .join("");
 

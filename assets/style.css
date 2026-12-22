@@ -101,7 +101,7 @@ body {
    Anything else, add nothing — the column is the default. */
 .abstract p,
 figure.fig figcaption {
-  max-width: var(--measure);
+  max-width: none;
 }
 
 /* A skills row is NOT prose. It is a labelled, comma-separated list that gets
@@ -452,7 +452,7 @@ ul.news .what { flex: 1; }
 /* ---------- CV page ---------- */
 .pagehead { margin-bottom: 1.25rem; }
 .pagehead h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
-.pagehead .muted { font-size: .95rem; max-width: var(--measure); }
+.pagehead .muted { font-size: .95rem; max-width: none; }
 
 /* The hand-off at the foot of the homepage. It is the one link on the page
    that has to be found, so it gets a rule above it and no company. */
@@ -711,14 +711,12 @@ footer span { margin-left: 1.1rem; }
 
 @media (max-width: 560px) { header.masthead { gap: 1.25rem; } }
 
-/* both paragraphs use the full column: the sentence wraps evenly when it must, and
-   the text under it never leaves one word alone on its last line */
-header.masthead .identity p { text-wrap: pretty; }
-header.masthead .identity p.statement { text-wrap: balance; }
+/* No text-wrap: balance or pretty anywhere. Both end lines early and leave a hole at the right
+   on a phone (his catch, Dec. 22, 2026). keepTogether() in build.js holds short last words. */
 
 /* Keeps a short name such as (I-SMART) from breaking at its hyphen. */
 .nw { white-space: nowrap; }
-#contact p { max-width: none; text-wrap: balance; }
+#contact p { max-width: none; }
 
 /* tablets: tighter boxes, so all five stay on one row beside the photo */
 @media (min-width: 561px) and (max-width: 900px) { .linkrow { gap: .4rem; font-size: .85rem; } .linkrow a { padding: .55rem .6rem; } }
@@ -746,8 +744,7 @@ header.masthead .identity p.statement { text-wrap: balance; }
 @media (min-width: 561px) { #contact .linkrow a { flex: 1 1 0; justify-content: center; } }
 
 /* no text ends with one word alone on its last line; short titles split into even lines */
-main { text-wrap: pretty; }
-h1, main h3, .card-title { text-wrap: balance; }
 /* a long title wraps beside its date, so every date stays at the right edge */
 @media (min-width: 561px) { .entry-head { flex-wrap: nowrap; } }
 .nb { white-space: nowrap; }
+@media (min-width: 700px) { main > section > :not(.cards) .nb-wide { white-space: nowrap; } }
