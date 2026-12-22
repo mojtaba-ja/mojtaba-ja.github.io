@@ -31,7 +31,7 @@ const profile = {
         My work is also funded by the <strong>NIH</strong>.`,
   // The text under the name in link previews and search results. It stands alone
   // there, so it says who he is; the page itself says that in the title line.
-  description: `I am a Ph.D. candidate and Graduate Research Assistant at Florida Atlantic University, working in the Institute for Smarter Cities, Spaces, and Health (I-SMART) with Dr. Jinwoo Jang. My work is funded by the NSF and the NIH.`,
+  description: `AI models and digital twins for safer, more resilient city streets. Research in traffic safety, roadside LiDAR, travel demand and urban wind at Florida Atlantic University, funded by the NSF and the NIH.`,
   // A paragraph here restated the Research Interests tags further down in
   // longer words. Three labelled bullets do the same job in a third of the
   // reading time: the label carries the activity, the text after the colon

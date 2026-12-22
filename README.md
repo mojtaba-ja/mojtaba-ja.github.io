@@ -120,8 +120,9 @@ entry gets its card only when the work is public, under the figure rule above.
 ## Link-preview picture
 
 Apps show `assets/img/og-home.jpg` when someone shares the home page link (the
-Projects page has its own, `og-projects.jpg`). It is a card with the photo, name
-and title, laid out so wide and square crops both keep it whole. When the photo or
+Projects page has its own, `og-projects.jpg`). It is a card with the photo, name,
+title, main sentence and topics. It names no internship, because people forward links
+for months. When the photo, the sentence or
 the title changes (for example "Ph.D. Candidate" to "Ph.D."), edit
 `tools/share-card.html`, run `python tools/share-card.py`, then publish. LinkedIn
 keeps the old picture until the link goes through its Post Inspector.
