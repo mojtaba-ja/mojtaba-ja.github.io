@@ -584,7 +584,10 @@ function personJsonLd() {
 // Raton", and the last two words of a paper title. Very long ones may still wrap, to fit
 // a small phone. Only visible text is touched (between > and <), never an attribute or a script.
 const KEEP = /\([^()]{3,30}\)[.,]?|[A-Za-z0-9]+(?:[-–][A-Za-z0-9]+)+[.,]?/g;
-const GLUE = /\b((?:[A-Z]|Dr|pp|Vol|No|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.|May(?= 2)|Boca|New(?= York)) (?=[A-Z0-9])/g;
+const GLUE = /\b((?:[A-Z]|Dr|pp|Vol|No|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.|May(?= 2)|Boca|New(?= York)|Jinwoo|Zare|Ghodrati|Seyed|Ghadimi|ACI|IEEE(?= (?:OJ|T)-)) (?=[A-Z0-9])/g;
+// The last word of a paragraph or list item stays with the word before it. Browsers can do this
+// themselves (text-wrap), but not all do: his Android phone left "NIH." alone (Dec. 22, 2026).
+const LAST = /(\S) ((?:<[a-z][^>]*>)*(?![^<\s]*&nbsp;)[^\s<>]{1,22}(?:<\/[a-z]+>)*[^\s<>]{0,3})(?=\s*(?:<\/span>\s*)*<\/(?:p|li|dd|div|figcaption|a)>)/g;
 const keepTogether = (html) =>
   html
     .split(/(<script[\s\S]*?<\/script>)/)
@@ -596,8 +599,12 @@ const keepTogether = (html) =>
             .replace(/>[^<]+/g, (t) =>
               t
                 .replace(GLUE, "$1&nbsp;")
+                .replace("Jafarian Abyaneh", (n, at, all) => (/M\.&nbsp;$/.test(all.slice(0, at)) ? "Jafarian&nbsp;Abyaneh" : n))
+                .replace(/, (?=(?:FL|NY|DC)\b)/g, ",&nbsp;")
+                .replace(/ (&middot;|·) /g, "&nbsp;$1 ")
                 .replace(KEEP, (w) => (w.length > 32 ? w : `<span class="nb">${w}</span>`))
             )
+            .replace(LAST, "$1&nbsp;$2").replace(/(>[^<]* [^<]*\S) (\S{1,14})(?=<\/h[23]>)/g, "$1&nbsp;$2")
     )
     .join("");
 
