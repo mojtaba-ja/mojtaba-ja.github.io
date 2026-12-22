@@ -121,9 +121,6 @@ const ICONS = {
 };
 
 /* ---- Section renderers ------------------------------------ */
-const cvButton = (base) =>
-  `<a class="btn btn-main" href="${base}assets/cv.pdf" target="_blank" rel="noopener noreferrer">${ICONS.CV}View CV</a>`;
-
 /* The bar at the top of every page: the name, the few sections a visitor looks
    for, and the theme button. `home` is "" on the home page and the way back to
    it elsewhere; `here` marks the page the visitor is on. */
@@ -147,12 +144,11 @@ const contact = (base) => {
   const mail = D.links.find((l) => l.name === "Email").url;
   const li = D.links.find((l) => l.name === "LinkedIn").url;
   return `<p>${D.profile.contact}</p>
-    <div class="actions"><a class="btn btn-main" href="${mail}">${ICONS.Email}${mail.replace("mailto:", "")}</a><a class="btn" href="${li}" target="_blank" rel="noopener noreferrer">${ICONS.LinkedIn}LinkedIn</a><a class="btn" href="${base}assets/cv.pdf" target="_blank" rel="noopener noreferrer">${ICONS.CV}CV</a></div>`;
+    <div class="linkrow"><a href="${mail}">${ICONS.Email}${mail.replace("mailto:", "")}</a><a href="${li}" target="_blank" rel="noopener noreferrer">${ICONS.LinkedIn}LinkedIn</a><a href="${base}assets/cv.pdf" target="_blank" rel="noopener noreferrer">${ICONS.CV}CV</a></div>`;
 };
 
 function masthead(base) {
   const linkHtml = D.links
-    .filter((l) => l.name !== "CV")
     .map((l) => {
       const absolute = /^https?:/.test(l.url);
       const mail = l.url.startsWith("mailto:");
@@ -189,7 +185,6 @@ function masthead(base) {
                 .join("")}</dl>`
             : ""
         }
-        <div class="actions">${cvButton(base)}<a class="btn" href="#projects">See projects</a></div>
         <div class="linkrow">${linkHtml}</div>
       </div>
     </header>`;

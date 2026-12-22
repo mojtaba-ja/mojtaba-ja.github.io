@@ -16,6 +16,7 @@
   --text:    #141414;
   --muted:   #4c4c4a;
   --rule:    #b0b0ac;
+  --line:    #a0a09c;   /* dividing lines: a step clearer than box borders */
   --link:    #0066cc;
   --sep:     #767673;
   --card:    #f2f2f0;
@@ -37,6 +38,7 @@
   --text:    #e8e8e8;
   --muted:   #9e9ea4;
   --rule:    #424246;
+  --line:    #5c5c62;
   --link:    #29a9cf;
   --sep:     #68686d;
   --card:    #242528;
@@ -113,7 +115,7 @@ h1, h2, h3, h4 { color: var(--text); font-weight: 700; letter-spacing: -.015em; 
 
 h2 {
   font-size: 1.25rem;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--line);
   margin-top: 2.6rem;
   margin-bottom: .5rem;
   padding-bottom: 3px;
@@ -187,7 +189,7 @@ header.masthead h1 {
   color: var(--muted);
   padding-bottom: .75rem;
   margin-bottom: 1.2rem;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--line);
 }
 
 /* The gap alone separates the links, with no dots: the row wraps on narrow
@@ -230,8 +232,8 @@ header.masthead h1 {
   column-gap: 1.1rem;
   margin-top: 1.75rem;
   padding: .55rem 0;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
   font-size: .88rem;
   line-height: 1.9;
 }
@@ -419,7 +421,7 @@ ul.points li {
    spreadsheet — but two projects in a row are long blocks with nothing between
    them but air, and that is where a reader loses the boundary. */
 .project + .project {
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--line);
   padding-top: 1.6rem;
 }
 
@@ -430,7 +432,7 @@ ul.points li {
    boundary, the first one does not. */
 .tool + .tool,
 /* and the plain repo list is a peer block, so it gets the same boundary */
-.tool + ul.repos { border-top: 1px solid var(--rule); padding-top: 1.6rem; }
+.tool + ul.repos { border-top: 1px solid var(--line); padding-top: 1.6rem; }
 .tool .hook { margin: .2rem 0 .15rem; }
 video.demo {
   display: block;
@@ -496,7 +498,7 @@ ul.news .what { flex: 1; }
 p.cta {
   margin-top: 2.5rem;
   padding-top: 1.1rem;
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--line);
   font-size: 1rem;
 }
 
@@ -588,7 +590,7 @@ a.card:hover .card-media img { transform: scale(1.03); }
 footer {
   margin-top: 3rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: .85rem;
 }
@@ -631,7 +633,7 @@ footer {
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--line);
 }
 @media (min-width: 700px) and (min-height: 500px) { .topbar { position: sticky; top: 0; } }
 .topbar-in {
@@ -718,12 +720,12 @@ a.card, header.masthead img.avatar, figure.fig img, video.demo { border-radius: 
 header.masthead { gap: 2.5rem; }
 header.masthead img.avatar { width: 220px; height: 330px; }
 header.masthead h1 { font-size: 2.3rem; letter-spacing: -.02em; }
-dl.spec { margin: 0 0 1.4rem; border-top: 1px solid var(--rule); max-width: 46rem; }
-dl.spec dt, dl.spec dd { margin: 0; padding: .55rem 0; border-bottom: 1px solid var(--rule); }
+dl.spec { margin: 0 0 1.4rem; border-top: 1px solid var(--line); max-width: 46rem; }
+dl.spec dt, dl.spec dd { margin: 0; padding: .55rem 0; border-bottom: 1px solid var(--line); }
 dl.spec { display: grid; grid-template-columns: 12rem 1fr; }
 dl.spec dt { font-weight: 600; } dl.spec dd { color: var(--muted); }
 @media (min-width: 900px) {
-  .home main > section { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 2.5rem; border-top: 1px solid var(--rule); margin-top: 2.4rem; padding-top: 1.3rem; }
+  .home main > section { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 2.5rem; border-top: 1px solid var(--line); margin-top: 2.4rem; padding-top: 1.3rem; }
   .home main > section > * { grid-column: 2; }
   .home main > section > h2 { grid-column: 1; grid-row: 1 / span 60; align-self: start; position: sticky; top: 4.8rem; margin: 0; padding: 0; border: 0; font-size: 1.15rem; }
   .home main > section > :nth-child(2) { margin-top: 0; }
@@ -754,3 +756,7 @@ header.masthead .identity p.statement { max-width: none; text-wrap: balance; }
 /* Keeps a short name such as (I-SMART) from breaking at its hyphen. */
 .nw { white-space: nowrap; }
 #contact p { text-wrap: balance; }
+
+/* narrow screens: the five links under the name stay on one row, so CV is never left alone */
+@media (max-width: 720px) { header.masthead .linkrow { font-size: .87rem; column-gap: .7rem; } }
+@media (max-width: 375px) { header.masthead .linkrow { font-size: .83rem; column-gap: .5rem; } }
