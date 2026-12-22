@@ -735,3 +735,5 @@ header.masthead .identity p.statement { text-wrap: balance; }
   header.masthead .identity p.statement, header.masthead .identity p.statement + p { margin: 1.6rem 0 0; }
   header.masthead .linkrow { margin-top: auto; padding-top: 1.6rem; }
 }
+/* justified only on long lines: on short ones it would open holes between words */
+@media (min-width: 960px) { header.masthead .identity p.statement + p { text-align: justify; } }
