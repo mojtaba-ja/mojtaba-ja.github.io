@@ -19,7 +19,7 @@ const profile = {
   // three lines (author, 2026-12-21). Keep it short enough for one desktop line.
   statement: `My research develops AI models and digital twins for safer, more resilient city streets.`,
   // Shown in the Contact section. Change it when the internship is settled.
-  contact: `I am looking for a Summer 2027 internship in transportation or civil engineering. Email is the best way to reach me.`,
+  contact: `I am looking for a Summer 2027 internship in transportation or civil engineering. Please reach me by email.`,
   // No expected graduation date. A range ("2028–2029") reads as uncertainty
   // about your own plan, and it is a forecast sitting in a paragraph that is
   // otherwise all fact. Anyone who needs it asks; the Education entry carries

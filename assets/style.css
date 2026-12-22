@@ -717,7 +717,7 @@ header.masthead .identity p.statement { text-wrap: balance; }
 
 /* Keeps a short name such as (I-SMART) from breaking at its hyphen. */
 .nw { white-space: nowrap; }
-#contact p { text-wrap: balance; }
+#contact p { max-width: none; text-wrap: balance; }
 
 /* tablets: tighter boxes, so all five stay on one row beside the photo */
 @media (min-width: 561px) and (max-width: 900px) { .linkrow { gap: .4rem; font-size: .85rem; } .linkrow a { padding: .55rem .6rem; } }
@@ -742,3 +742,4 @@ header.masthead .identity p.statement { text-wrap: balance; }
 
 /* one row of five under the name: equal boxes that end where the text ends */
 @media (min-width: 561px) and (max-width: 640px), (min-width: 768px) { header.masthead .linkrow a { flex: 1 1 0; justify-content: center; } }
+@media (min-width: 561px) { #contact .linkrow a { flex: 1 1 0; justify-content: center; } }
