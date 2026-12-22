@@ -28,7 +28,7 @@
 
     <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon.png?v=98e14004" />
     <link rel="apple-touch-icon" href="../assets/favicon.png?v=98e14004" />
-    <link rel="stylesheet" href="../assets/style.css?v=d5e61adb" />
+    <link rel="stylesheet" href="../assets/style.css?v=5297bf9d" />
 
     <script type="application/ld+json">
 {
@@ -115,7 +115,7 @@
     <header class="pagehead">
       <h1>Projects</h1>
       <p class="muted">Deep learning for transportation, urban wind simulation,
-        and open-source engineering tools.</p>
+        and <span class="nb">open-source</span> engineering tools.</p>
     </header>
 <div class="cards">
       <a class="card" href="#lidar-transformer">
@@ -134,8 +134,8 @@
         </span>
         <span class="card-body">
           <span class="card-kind">Research<span class="badge badge-preprint">Preprint</span></span>
-          <span class="card-title">Long-term origin-destination demand forecasting</span>
-          <span class="card-text">A spatial graph network forecasts bike-share demand between every station pair, from public data only.</span>
+          <span class="card-title"><span class="nb">Long-term</span> <span class="nb">origin-destination</span> demand forecasting</span>
+          <span class="card-text">A spatial graph network forecasts <span class="nb">bike-share</span> demand between every station pair, from public data only.</span>
         </span>
       </a>
       <a class="card" href="#fluidx3d-wind-simulation-guide">
@@ -145,7 +145,7 @@
         <span class="card-body">
           <span class="card-kind">Guide</span>
           <span class="card-title">FluidX3D Urban Wind Simulation Guide</span>
-          <span class="card-text">GPU lattice-Boltzmann wind flow over real city geometry, from setup to ParaView.</span>
+          <span class="card-text">GPU <span class="nb">lattice-Boltzmann</span> wind flow over real city geometry, from setup to ParaView.</span>
         </span>
       </a>
       <a class="card" href="https://mojtaba-ja.github.io/steel-bridge-2027/" target="_blank" rel="noopener noreferrer">
@@ -173,32 +173,32 @@
       <article class="project" id="lidar-transformer">
         <h3>Predicting where people and cars go next, from raw LiDAR<span class="badge badge-published">Published</span></h3>
         <p class="hook">A Transformer trained on roadside LiDAR forecasts the next few seconds of movement for every road user at an intersection.</p>
-        <ul class="points"><li>12,390+ trajectories of vehicles, pedestrians and cyclists, from one Ouster OS1 LiDAR at a West Palm Beach intersection.</li><li><strong>15.24% lower displacement error</strong> than an LSTM baseline, and it converges faster.</li><li>One pipeline from raw point cloud to object detection, curation and geo-referenced prediction.</li></ul>
+        <ul class="points"><li>12,390+ trajectories of vehicles, pedestrians and cyclists, from one Ouster OS1 LiDAR at a West Palm Beach intersection.</li><li><strong>15.24% lower displacement error</strong> than an LSTM baseline, and it converges faster.</li><li>One pipeline from raw point cloud to object detection, curation and <span class="nb">geo-referenced</span> prediction.</li></ul>
         
         <figure class="fig">
           <button type="button" class="zoom" aria-label="Enlarge figure"><img src="../assets/img/lidar-trajectory-prediction.jpg" alt="Aerial map of Clematis Street, West Palm Beach, with a pedestrian's observed path, the ground-truth continuation, and the Transformer and LSTM predicted paths drawn as colored tracks." width="1765" height="909" loading="lazy" decoding="async"></button>
           <figcaption>Observed path, ground truth, and Transformer vs. LSTM predictions for one
         pedestrian outside the Mandel Public Library. Figure from the paper, published open
-        access in <em>IEEE OJ-ITS</em> (CC BY).</figcaption>
+        access in <em>IEEE <span class="nb">OJ-ITS</span></em> <span class="nb">(CC BY).</span></figcaption>
         </figure>
         <div class="pub-links"><a href="https://doi.org/10.1109/OJITS.2025.3640002" target="_blank" rel="noopener noreferrer">Paper</a><span class="sep"> &middot; </span><a href="https://github.com/mojtaba-ja/transformer-eth-wpbl" target="_blank" rel="noopener noreferrer">Code</a></div>
       </article>
       <article class="project" id="bike-od">
-        <h3>Long-term origin-destination demand forecasting<span class="badge badge-preprint">Preprint</span></h3>
-        <p class="hook">Agencies plan infrastructure on multi-year capital cycles, yet origin-destination matrices come from costly, temporally coarse surveys. A spatial graph network forecasts station-to-station demand from public data.</p>
-        <ul class="points"><li>Forecasts <strong>origin-destination flows</strong> between every station pair with a spatial graph convolutional network.</li><li>Public data only (trip records, census, OpenStreetMap), so an agency with no data budget can run it.</li><li>Morning-peak flows mapped by land-use zone in GIS for the Jersey City Citi Bike network.</li></ul>
+        <h3><span class="nb">Long-term</span> <span class="nb">origin-destination</span> demand forecasting<span class="badge badge-preprint">Preprint</span></h3>
+        <p class="hook">Agencies plan infrastructure on <span class="nb">multi-year</span> capital cycles, yet <span class="nb">origin-destination</span> matrices come from costly, temporally coarse surveys. A spatial graph network forecasts <span class="nb">station-to-station</span> demand from public data.</p>
+        <ul class="points"><li>Forecasts <strong><span class="nb">origin-destination</span> flows</strong> between every station pair with a spatial graph convolutional network.</li><li>Public data only (trip records, census, OpenStreetMap), so an agency with no data budget can run it.</li><li><span class="nb">Morning-peak</span> flows mapped by <span class="nb">land-use</span> zone in GIS for the Jersey City Citi Bike network.</li></ul>
         
         <figure class="fig">
           <button type="button" class="zoom" aria-label="Enlarge figure"><img src="../assets/img/bikeshare-od-flows.jpg" alt="Map of Jersey City and Hoboken with curved lines between bike-share stations, thickness and color showing the strength of morning-peak origin–destination flows." width="1375" height="978" loading="lazy" decoding="async"></button>
-          <figcaption>Morning-peak origin–destination flows across the Jersey City Citi Bike network,
-        with stations colored by land-use zone.</figcaption>
+          <figcaption><span class="nb">Morning-peak</span> <span class="nb">origin–destination</span> flows across the Jersey City Citi Bike network,
+        with stations colored by <span class="nb">land-use</span> zone.</figcaption>
         </figure>
         <div class="pub-links"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5801889" target="_blank" rel="noopener noreferrer">SSRN preprint</a></div>
       </article></section>
 <section id="code"><h2>Code</h2>
       <article class="tool" id="fluidx3d-wind-simulation-guide">
         <h3>FluidX3D Urban Wind Simulation Guide</h3>
-        <p class="hook">GPU lattice-Boltzmann wind flow over real city geometry, start to finish.</p>
+        <p class="hook">GPU <span class="nb">lattice-Boltzmann</span> wind flow over real city geometry, start to finish.</p>
         <div class="tool-note">Written so the next person can reproduce the run: setup, physics defines, ParaView.</div>
         <div class="pub-venue">Workflow guide + two reference docs &middot; C++/OpenCL &middot; ParaView</div>
         <figure class="fig">
@@ -221,8 +221,8 @@
         <div class="pub-links"><a href="https://mojtaba-ja.github.io/interactive-2d-beam-solver/" target="_blank" rel="noopener noreferrer">Try it</a><span class="sep"> &middot; </span><a href="https://github.com/mojtaba-ja/interactive-2d-beam-solver" target="_blank" rel="noopener noreferrer">GitHub</a></div>
       </article><ul class="repos">
         <li>
-          <div class="pub-title"><a href="https://github.com/mojtaba-ja/transformer-eth-wpbl" target="_blank" rel="noopener noreferrer">transformer-eth-wpbl</a></div>
-          <div class="pub-authors">LSTM vs. Transformer trajectory prediction on LiDAR and ETH/UCY, the code behind the IEEE OJ-ITS paper.</div>
+          <div class="pub-title"><a href="https://github.com/mojtaba-ja/transformer-eth-wpbl" target="_blank" rel="noopener noreferrer"><span class="nb">transformer-eth-wpbl</span></a></div>
+          <div class="pub-authors">LSTM vs. Transformer trajectory prediction on LiDAR and ETH/UCY, the code behind the IEEE <span class="nb">OJ-ITS</span> paper.</div>
           <div class="pub-venue">Python</div>
         </li>
         <li>

@@ -567,12 +567,13 @@ footer {
   .entry-head { gap: .2rem; }
 }
 
-/* Below 800 px the title and the place no longer fit on one line (with Apple's wider
-   system font, up to about 745 px), so the place goes on its own line and no dot is
-   left at the end of the title. Screens only, so the printed page keeps its line. */
-@media screen and (max-width: 800px) {
-  .subtitle .sep { display: block; height: 0; overflow: hidden; }
-}
+/* Title and place: each part carries its dot in the space before it, and that space is cut
+   off at the start of a line. So the dot shows only between two parts on one line, at any
+   width and with any font, and is never left alone at a line end. */
+.subtitle { overflow: hidden; }
+.subtitle .parts { margin-left: -.8em; }
+.subtitle .parts span { display: inline-block; position: relative; padding-left: .8em; }
+.subtitle .parts span::before { content: "\B7"; position: absolute; left: .15em; }
 
 /* Fingers need a taller target than the text of a link. */
 @media (pointer: coarse) {
@@ -743,3 +744,10 @@ header.masthead .identity p.statement { text-wrap: balance; }
 /* one row of five under the name: equal boxes that end where the text ends */
 @media (min-width: 561px) and (max-width: 640px), (min-width: 768px) { header.masthead .linkrow a { flex: 1 1 0; justify-content: center; } }
 @media (min-width: 561px) { #contact .linkrow a { flex: 1 1 0; justify-content: center; } }
+
+/* no text ends with one word alone on its last line; short titles split into even lines */
+main { text-wrap: pretty; }
+h1, main h3, .card-title { text-wrap: balance; }
+/* a long title wraps beside its date, so every date stays at the right edge */
+@media (min-width: 561px) { .entry-head { flex-wrap: nowrap; } }
+.nb { white-space: nowrap; }

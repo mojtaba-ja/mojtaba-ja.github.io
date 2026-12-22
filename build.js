@@ -178,9 +178,9 @@ function masthead(base) {
       <img class="avatar" src="${base}${D.profile.image}" alt="${attr(D.profile.name)}" width="250" height="375">
       <div class="identity">
         <h1>${D.profile.name}</h1>
-        <div class="subtitle">${D.profile.title}${
-          D.profile.location ? ` <span class="sep">&middot;</span> ${D.profile.location}` : ""
-        }</div>
+        <div class="subtitle"><div class="parts"><span>${D.profile.title}</span>${
+          D.profile.location ? ` <span>${D.profile.location}</span>` : ""
+        }</div></div>
         ${D.profile.statement ? `<p class="statement">${D.profile.statement}</p>` : ""}
         <p>${D.profile.bio}</p>
         ${D.profile.research ? `<p>${D.profile.research}</p>` : ""}
@@ -578,6 +578,29 @@ function personJsonLd() {
 
 
 /* ---- Page shell ------------------------------------------- */
+// Line breaks in the wrong place look careless on a phone, so these stay together:
+// hyphenated words ("Multi-Agent", "2026–2027"), short notes in parentheses
+// ("(Graduate Researcher)"), initials with their surname, "Vol. 7", "May 2026", "Boca
+// Raton", and the last two words of a paper title. Very long ones may still wrap, to fit
+// a small phone. Only visible text is touched (between > and <), never an attribute or a script.
+const KEEP = /\([^()]{3,30}\)[.,]?|[A-Za-z0-9]+(?:[-–][A-Za-z0-9]+)+[.,]?/g;
+const GLUE = /\b((?:[A-Z]|Dr|pp|Vol|No|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.|May(?= 2)|Boca|New(?= York)) (?=[A-Z0-9])/g;
+const keepTogether = (html) =>
+  html
+    .split(/(<script[\s\S]*?<\/script>)/)
+    .map((part, i) =>
+      i % 2
+        ? part
+        : part
+            .replace(/(class="pub-title">(?:<a[^>]*>)?[^<]*\S) (\S+?)(?=\s*<)/g, "$1&nbsp;$2")
+            .replace(/>[^<]+/g, (t) =>
+              t
+                .replace(GLUE, "$1&nbsp;")
+                .replace(KEEP, (w) => (w.length > 32 ? w : `<span class="nb">${w}</span>`))
+            )
+    )
+    .join("");
+
 function page({ title, description, canonical, body, base, jsonLd, ogType, ogImage, bar, noindex }) {
   const ogImg = ogImage ? `${SITE_URL}/${ogImage}` : `${SITE_URL}/${D.profile.image}`;
   return `<!doctype html>
@@ -638,7 +661,7 @@ ${jsonLd}
   <body id="top"${bar.includes("href=\"#top\"") ? ` class="home"` : ""}>
     ${bar}
     <main class="container">
-${body}
+${keepTogether(body)}
     </main>
     <script src="${base}assets/site.js?v=${JS_V}"></script>
   </body>
