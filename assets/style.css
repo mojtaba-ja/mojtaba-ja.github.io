@@ -149,7 +149,6 @@ header.masthead .identity { flex: 1 1 340px; }
    — just over it. At the old .4rem the masthead read as one undifferentiated
    mass. Raise the line-height and these must follow. */
 header.masthead .identity p {
-  max-width: 38rem;
   margin: 1.2rem 0 1.75rem;
   line-height: 1.62;
 }
@@ -619,7 +618,7 @@ footer {
 
 /* ---------- Statement, buttons, contact ---------- */
 header.masthead .identity p.statement {
-  margin: 1.1rem 0 .9rem;
+  margin: 1.2rem 0;
   font-size: 1.22rem;
   font-weight: 600;
   line-height: 1.42;
@@ -709,8 +708,10 @@ footer span { margin-left: 1.1rem; }
 
 @media (max-width: 560px) { header.masthead { gap: 1.25rem; } }
 
-/* the first sentence may use the full column, and wraps evenly when it must */
-header.masthead .identity p.statement { max-width: none; text-wrap: balance; }
+/* both paragraphs use the full column: the sentence wraps evenly when it must, and
+   the text under it never leaves one word alone on its last line */
+header.masthead .identity p { text-wrap: pretty; }
+header.masthead .identity p.statement { text-wrap: balance; }
 
 /* Keeps a short name such as (I-SMART) from breaking at its hyphen. */
 .nw { white-space: nowrap; }
@@ -723,9 +724,14 @@ header.masthead .identity p.statement { max-width: none; text-wrap: balance; }
 @media (max-width: 345px) { .linkrow { font-size: .85rem; } .linkrow a { padding: .65rem .4rem; } }
 @media (max-width: 560px) { #contact .linkrow a:first-child { flex-basis: 100%; } }
 @media (max-width: 760px) { .topnav .wide { display: none; } }
+/* the other pages also carry the name in the bar, so the full menu needs more room there */
+@media (max-width: 999px) { body:not(.home) .topnav .wide { display: none; } }
 
-/* wide screens: the boxes end level with the bottom of the photo */
+/* wide screens: the boxes end level with the bottom of the photo, and the gaps above
+   the sentence, the text and the boxes match (margins do not collapse in a flex column) */
 @media (min-width: 900px) {
   header.masthead .identity { align-self: stretch; display: flex; flex-direction: column; }
-  header.masthead .linkrow { margin-top: auto; }
+  header.masthead .subtitle { margin-bottom: 0; }
+  header.masthead .identity p.statement, header.masthead .identity p.statement + p { margin: 1.6rem 0 0; }
+  header.masthead .linkrow { margin-top: auto; padding-top: 1.6rem; }
 }

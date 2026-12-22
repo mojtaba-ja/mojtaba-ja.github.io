@@ -124,9 +124,11 @@ const ICONS = {
 /* The bar at the top of every page: the name, the few sections a visitor looks
    for, in the order they come on the page, and the theme button. Every item jumps
    to its section on the home page. `home` is "" there and the way back to it
-   elsewhere. Items marked `wide` are left out on phones, where they would not fit
-   and come right after Experience anyway. */
+   elsewhere. Items marked `wide` are left out on phones, where they would not fit:
+   Research comes right after the masthead there, Education and Skills right after
+   Experience. */
 const MENU = [
+  ["research", "Research", "wide"],
   ["projects", "Projects"],
   ["experience", "Experience"],
   ["education", "Education", "wide"],
