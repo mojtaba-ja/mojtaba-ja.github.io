@@ -32,17 +32,17 @@ const profile = {
   // The text under the name in link previews and search results. It stands alone
   // there, so it says who he is; the page itself says that in the title line.
   description: `AI models and digital twins for safer, more resilient city streets. Research in traffic safety, roadside LiDAR, travel demand and urban wind at Florida Atlantic University, funded by the NSF and the NIH.`,
-  // A paragraph here restated the Research Interests tags further down in
-  // longer words. Three labelled bullets do the same job in a third of the
-  // reading time: the label carries the activity, the text after the colon
-  // never repeats it. Keep each to ONE line at the 38rem masthead measure
+  // Current Research, the first section under the masthead and the one place on the
+  // page that says what he works on (the Research Interests tags repeated it and were taken
+  // off). Three labeled lines read in a third of the time of a paragraph: the label
+  // carries the activity, the text after the colon never repeats it. Keep each to ONE line in the page's right column
   // (~82 characters) — a bullet that wraps is a sentence wearing a dot.
   research: ``,
-  researchTitle: `Current research`,
+  researchTitle: `Current Research`,
   researchPoints: [
-    `<strong>Trajectory prediction:</strong> Transformer models for interacting road users, from LiDAR`,
-    `<strong>Travel demand:</strong> long-term origin-destination forecasting with graph networks`,
-    `<strong>Urban digital twins:</strong> CFD-ready city models for hurricane wind hazard`,
+    `<strong>Trajectory prediction:</strong> Transformer models for intersection safety, from roadside LiDAR`,
+    `<strong>Travel demand:</strong> Long-term origin-destination forecasting with graph networks`,
+    `<strong>Urban digital twins:</strong> Hurricane wind in 3D city models, with computational fluid dynamics (CFD)`,
   ],
 };
 
@@ -69,6 +69,8 @@ const links = [
   { name: "Scholar",  url: "https://scholar.google.com/citations?user=VOvMEmIAAAAJ&hl=en" },
 ];
 
+/* Not shown on the page: Current Research says it in plainer words.
+   Search engines still read this list as his fields (knowsAbout in build.js). */
 const interests = [
   "Deep Learning for Intelligent Transportation Systems",
   "Multi-Agent Trajectory Prediction",
@@ -542,6 +544,29 @@ const research = [
 /* Public repositories worth a stranger's click. */
 const code = [
   {
+    name: "fluidx3d-wind-simulation-guide",
+    url: "https://github.com/mojtaba-ja/fluidx3d-wind-simulation-guide",
+    lang: "Typst",
+    detail: "A practical guide to running FluidX3D lattice-Boltzmann wind simulations over urban geometry.",
+    featured: {
+      title: "FluidX3D Urban Wind Simulation Guide",
+      hook: "GPU lattice-Boltzmann wind flow over real city geometry, start to finish.",
+      note: "Written so the next person can reproduce the run: setup, physics defines, ParaView.",
+      meta: "Workflow guide + two reference docs &middot; C++/OpenCL &middot; ParaView",
+      // The animation is the one already published in the repo's own README.
+      video: {
+        src: "assets/img/urban-wind-demo.mp4",
+        poster: "assets/img/urban-wind-poster.jpg",
+        width: 904,
+        height: 684,
+        alt: "Simulated wind speed at pedestrian level around a building in West Palm Beach: fast flow at the edges of the domain, a slow wake trailing downwind of the block, with a color bar from 0 to 70 meters per second.",
+      },
+      links: [
+        { label: "GitHub", url: "https://github.com/mojtaba-ja/fluidx3d-wind-simulation-guide" },
+      ],
+    },
+  },
+  {
     name: "interactive-2d-beam-solver",
     url: "https://github.com/mojtaba-ja/interactive-2d-beam-solver",
     lang: "JavaScript",
@@ -568,29 +593,6 @@ const code = [
     },
   },
   {
-    name: "fluidx3d-wind-simulation-guide",
-    url: "https://github.com/mojtaba-ja/fluidx3d-wind-simulation-guide",
-    lang: "Typst",
-    detail: "A practical guide to running FluidX3D lattice-Boltzmann wind simulations over urban geometry.",
-    featured: {
-      title: "FluidX3D Urban Wind Simulation Guide",
-      hook: "GPU lattice-Boltzmann wind flow over real city geometry, start to finish.",
-      note: "Written so the next person can reproduce the run: setup, physics defines, ParaView.",
-      meta: "Workflow guide + two reference docs &middot; C++/OpenCL &middot; ParaView",
-      // The animation is the one already published in the repo's own README.
-      video: {
-        src: "assets/img/urban-wind-demo.mp4",
-        poster: "assets/img/urban-wind-poster.jpg",
-        width: 904,
-        height: 684,
-        alt: "Simulated wind speed at pedestrian level around a building in West Palm Beach: fast flow at the edges of the domain, a slow wake trailing downwind of the block, with a color bar from 0 to 70 meters per second.",
-      },
-      links: [
-        { label: "GitHub", url: "https://github.com/mojtaba-ja/fluidx3d-wind-simulation-guide" },
-      ],
-    },
-  },
-  {
     name: "transformer-eth-wpbl",
     url: "https://github.com/mojtaba-ja/transformer-eth-wpbl",
     lang: "Python",
@@ -605,8 +607,11 @@ const code = [
 ];
 
 /* Thumbnail cards: one picture per project, so a visitor sees the body of work
-   at a glance (home page, foot; projects page, top). Order is importance, not
-   date. `href` starting with "#" points at the full entry on /projects/ (an
+   at a glance (home page, first section; projects page, top). Order follows
+   Current Research (trajectory prediction, travel demand, urban
+   wind), then the team and the tools. When a hidden paper comes out, its card
+   joins its own topic: SIPT goes first, above the LiDAR card; the wind study takes
+   third place and the FluidX3D guide moves down beside the beam solver. `href` starting with "#" points at the full entry on /projects/ (an
    `id` on the research entry or the featured tool); a full URL opens in a new
    tab. `video` (optional) plays on hover or keyboard focus only, never on its
    own. Thumbnails are 800x500 crops in assets/img/thumbs/. The picture is
@@ -630,14 +635,6 @@ const showcase = [
     href: "#bike-od",
   },
   {
-    title: "Interactive 2D Beam Solver",
-    kind: "Tool",
-    text: "Drag supports and loads onto a beam. Shear, moment and deflection update live.",
-    thumb: "assets/img/thumbs/beam-solver.jpg",
-    href: "#interactive-2d-beam-solver",
-    video: "assets/img/beam-solver-demo.mp4",
-  },
-  {
     title: "FluidX3D Urban Wind Simulation Guide",
     kind: "Guide",
     text: "GPU lattice-Boltzmann wind flow over real city geometry, from setup to ParaView.",
@@ -652,6 +649,14 @@ const showcase = [
     thumb: "assets/img/thumbs/steel-bridge-2027.jpg",
     href: "https://mojtaba-ja.github.io/steel-bridge-2027/",
     video: "assets/img/steel-bridge-demo.mp4",
+  },
+  {
+    title: "Interactive 2D Beam Solver",
+    kind: "Tool",
+    text: "Drag supports and loads onto a beam. Shear, moment and deflection update live.",
+    thumb: "assets/img/thumbs/beam-solver.jpg",
+    href: "#interactive-2d-beam-solver",
+    video: "assets/img/beam-solver-demo.mp4",
   },
 ];
 
@@ -807,7 +812,7 @@ const affiliations = [
 ];
 
 /* Tools only. Methods and research areas were removed 2026-09-07 — they are
-   named in Research Interests above and demonstrated in Publications, and
+   named in Current Research and demonstrated in Publications, and
    repeating them here made the actual tools carry less weight. */
 const skills = [
   { group: "Programming &amp; Tools", items: "Python, MATLAB, LaTeX, Typst, Git, Tableau" },

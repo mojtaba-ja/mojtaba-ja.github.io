@@ -97,9 +97,11 @@ python -c "from PIL import Image; im=Image.open(rSOURCE.png).convert(RGB); w,h=i
 ## Add a project card (thumbnail grid)
 
 Every project also gets a card in `showcase` in `assets/data.js`. The same cards
-show at the foot of the home page and at the top of `/projects/`. Keep them in
-the order the Projects page lists the entries (research, then code), with outside
-sites such as the steel bridge team site last.
+come first on the home page and at the top of `/projects/`. Their order follows
+the Current Research section (trajectory prediction, travel demand,
+urban wind), then the steel bridge team site, then the tools. A newly published paper
+joins its own topic: SIPT goes first, above the LiDAR card; the wind study takes third
+place, and the FluidX3D guide moves down beside the beam solver.
 
 ```js
 {
@@ -153,9 +155,9 @@ Talks live in their own `presentations` list, kept out of the paper list:
 
 (`/cv/` still redirects to `/` so old links never 404.)
 
-Homepage order: masthead → Research Interests → Projects → News → Experience →
+Homepage order: masthead → Current Research → Projects → News → Experience →
 Education → Technical Skills → Publications → Working Papers → Conference
-Presentations → Workshop Presentations → Teaching → Awards → Research Funding →
+Presentations → Workshop Presentations → Awards → Research Funding → Teaching →
 Mentoring → Contact. Putting `Experience`, `Education`, and `Skills` before the papers
 helps both consulting recruiters and faculty readers.
 

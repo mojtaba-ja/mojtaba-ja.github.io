@@ -151,7 +151,7 @@ const contact = (base) => {
   const mail = D.links.find((l) => l.name === "Email").url;
   const li = D.links.find((l) => l.name === "LinkedIn").url;
   return `<p>${D.profile.contact}</p>
-    <div class="linkrow"><a class="main" href="${mail}">${ICONS.Email}${mail.replace("mailto:", "")}</a><a href="${li}" target="_blank" rel="noopener noreferrer">${ICONS.LinkedIn}LinkedIn</a><a href="${base}assets/cv.pdf" target="_blank" rel="noopener noreferrer">${ICONS.CV}CV</a></div>`;
+    <div class="linkrow"><a href="${mail}">${ICONS.Email}${mail.replace("mailto:", "")}</a><a href="${li}" target="_blank" rel="noopener noreferrer">${ICONS.LinkedIn}LinkedIn</a><a href="${base}assets/cv.pdf" target="_blank" rel="noopener noreferrer">${ICONS.CV}CV</a></div>`;
 };
 
 function masthead(base) {
@@ -167,7 +167,7 @@ function masthead(base) {
       // is exactly that.
       const attrs =
         absolute || file ? ` target="_blank" rel="noopener noreferrer"` : "";
-      return `<a${file ? ` class="main"` : ""} href="${url}"${attrs}>${ICONS[l.name] || ""}${l.name}</a>`;
+      return `<a href="${url}"${attrs}>${ICONS[l.name] || ""}${l.name}</a>`;
     })
     .join("");
 
@@ -182,14 +182,6 @@ function masthead(base) {
         ${D.profile.statement ? `<p class="statement">${D.profile.statement}</p>` : ""}
         <p>${D.profile.bio}</p>
         ${D.profile.research ? `<p>${D.profile.research}</p>` : ""}
-        ${
-          (D.profile.researchPoints || []).length
-            ? `<div class="lede-title">${D.profile.researchTitle || "Current research"}</div>
-        <dl class="spec">${D.profile.researchPoints
-                .map((p) => p.replace(/^<strong>(.*?):<\/strong>\s*/, "<dt>$1</dt><dd>") + "</dd>")
-                .join("")}</dl>`
-            : ""
-        }
         <div class="linkrow">${linkHtml}</div>
       </div>
     </header>`;
@@ -198,8 +190,11 @@ function masthead(base) {
 /* Each renderer below returns only what goes INSIDE a section. The section
    wrapper, its id and its <h2> are added once, in homeSections(), so the jump
    nav and the page can never drift apart. */
-const interests = () =>
-  `<div class="tags">${D.interests.map((i) => `<span class="tag">${i}</span>`).join("")}</div>`;
+/* What he works on, one line per topic: the label, then what it is. */
+const researchTable = () =>
+  `<dl class="spec">${D.profile.researchPoints
+    .map((p) => p.replace(/^<strong>(.*?):<\/strong>\s*/, "<dt>$1</dt><dd>") + "</dd>")
+    .join("")}</dl>`;
 
 /* Papers link out — DOI, IEEE Xplore, SSRN, Scholar. We used to mirror each
    abstract on a local /pub/<slug>/ page; that duplicated text the publisher
@@ -488,19 +483,21 @@ function collect(fn) {
    file. Two web pages holding the same content was one page too many, and it
    split the search ranking between them.
 
-   Order: interests and recent news first, then the core record (Experience,
+   Order: current research, projects and recent news first, then the core record (Experience,
    Education, Skills) so both consulting/industry visitors and faculty readers
    see roles, degrees, and tools early, followed by papers and presentations,
    then what they earned (awards, funding), then students (teaching, mentoring).
 
-   Projects (his choice, Dec. 10, 2026) sit right after Research Interests as
+   Projects (his choice, Dec. 10, 2026) come right after Current Research, as
    one grid of small picture cards: a visitor sees the work on the first
    screens. The figures, write-ups and full demos stay on /projects/, which
    each card and the link under the grid open. On phones the grid is one row
    that swipes sideways, so it takes one card's height. */
 const homeSections = (base) =>
   collect((add) => {
-    add("interests", "Research Interests", interests(), "Interests");
+    add("research", D.profile.researchTitle, researchTable());
+    add("projects", "Projects", `${cardGrid(base, base + "projects/")}
+    <p class="cta"><a href="${base}projects/">All projects, figures and code &rarr;</a></p>`);
     add("news", "News", news());
     add("experience", "Experience", experience(false));
     add("education", "Education", education());
@@ -662,11 +659,6 @@ fs.writeFileSync(
     jsonLd: personJsonLd(),
     body: (() => {
       const sections = homeSections("");
-      sections.splice(sections.findIndex((x) => x.id === "interests") + 1, 0, {
-        id: "projects", title: "Projects", short: "Projects",
-        inner: `${cardGrid("", "projects/")}
-    <p class="cta"><a href="projects/">All projects, figures and code &rarr;</a></p>`,
-      });
       return [
         masthead(""),
         ...sections.map(sectionHtml),
