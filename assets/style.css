@@ -182,7 +182,7 @@ header.masthead h1 {
   border: 1px solid var(--line);
   border-radius: 6px;
   background: var(--card);
-  color: var(--text);
+  color: color-mix(in srgb, var(--text), var(--muted)); /* halfway: full white was too bright */
   font-weight: 600;
   line-height: 1.25;
   white-space: nowrap;
