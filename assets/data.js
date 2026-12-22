@@ -42,7 +42,7 @@ const profile = {
   researchPoints: [
     `<strong>Trajectory prediction:</strong> Transformer models for intersection safety, from roadside LiDAR`,
     `<strong>Travel demand:</strong> Long-term origin-destination forecasting with graph networks`,
-    `<strong>Urban digital twins:</strong> Hurricane wind in 3D city models, with computational fluid dynamics (CFD)`,
+    `<strong>Urban digital twins:</strong> 3D city models for street-level wind safety, from everyday to hurricane winds`,
   ],
 };
 
@@ -670,7 +670,7 @@ const experience = [
       "<strong>Interaction-aware prediction (SIPT):</strong> cut predicted collisions 49% vs. a standard Transformer, with a model of how road users react to each other (<em>IEEE T-ITS</em>, under review).",
       "<strong>LiDAR trajectory prediction:</strong> turned roadside LiDAR into 12,390+ trajectories at a West Palm Beach intersection. A Transformer cut path error 15.24% vs. an LSTM (<em>IEEE OJ-ITS</em>, 2026).",
       "<strong>Travel demand forecasting:</strong> forecast long-term origin-destination flows between bike-share stations with a graph network, from public data (TRB 2026 poster).",
-      "<strong>Urban digital twin for wind:</strong> turned Google 3D Tiles and LiDAR into a CFD-ready Miami district; city-model detail changes pedestrian wind hazard (OpenFOAM, HPC).",
+      "<strong>Urban digital twin for wind:</strong> turned Google 3D Tiles and LiDAR into a Miami model for computational fluid dynamics (CFD); city-model detail changes pedestrian wind hazard (OpenFOAM, HPC).",
       "<strong>Older-driver data (NIH):</strong> manage the dataset and its quality control for an NIH in-vehicle sensor study of 750 older drivers.",
       "<strong>Mentoring:</strong> co-mentor four NSF CS3 undergraduates on urban digital twins and GPS-based driver behavior, work that led to three student posters (2026).",
     ],
