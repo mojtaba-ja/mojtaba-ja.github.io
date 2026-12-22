@@ -122,16 +122,23 @@ const ICONS = {
 
 /* ---- Section renderers ------------------------------------ */
 /* The bar at the top of every page: the name, the few sections a visitor looks
-   for, and the theme button. `home` is "" on the home page and the way back to
-   it elsewhere; `here` marks the page the visitor is on. */
-const topbar = (home, projects, here) =>
+   for, in the order they come on the page, and the theme button. Every item jumps
+   to its section on the home page. `home` is "" there and the way back to it
+   elsewhere. Items marked `wide` are left out on phones, where they would not fit
+   and come right after Experience anyway. */
+const MENU = [
+  ["projects", "Projects"],
+  ["experience", "Experience"],
+  ["education", "Education", "wide"],
+  ["skills", "Skills", "wide"],
+  ["publications", "Publications"],
+  ["contact", "Contact"],
+];
+const topbar = (home) =>
   `<div class="topbar"><div class="topbar-in">
       <a class="brand" href="${home || "#top"}">${D.profile.name}</a>
       <nav class="topnav" aria-label="Main">
-        <a href="${projects}"${here === "projects" ? ` aria-current="page"` : ""}>Projects</a>
-        <a href="${home}#experience">Experience</a>
-        <a href="${home}#publications">Publications</a>
-        <a href="${home}#contact">Contact</a>
+        ${MENU.map(([id, label, cls]) => `<a${cls ? ` class="${cls}"` : ""} href="${home}#${id}">${label}</a>`).join("\n        ")}
       </nav>
       <button id="theme-toggle" type="button">
         <span class="when-dark">&#9728;&#65038;<span class="tw"> Light Mode</span></span>
@@ -144,7 +151,7 @@ const contact = (base) => {
   const mail = D.links.find((l) => l.name === "Email").url;
   const li = D.links.find((l) => l.name === "LinkedIn").url;
   return `<p>${D.profile.contact}</p>
-    <div class="linkrow"><a href="${mail}">${ICONS.Email}${mail.replace("mailto:", "")}</a><a href="${li}" target="_blank" rel="noopener noreferrer">${ICONS.LinkedIn}LinkedIn</a><a href="${base}assets/cv.pdf" target="_blank" rel="noopener noreferrer">${ICONS.CV}CV</a></div>`;
+    <div class="linkrow"><a class="main" href="${mail}">${ICONS.Email}${mail.replace("mailto:", "")}</a><a href="${li}" target="_blank" rel="noopener noreferrer">${ICONS.LinkedIn}LinkedIn</a><a href="${base}assets/cv.pdf" target="_blank" rel="noopener noreferrer">${ICONS.CV}CV</a></div>`;
 };
 
 function masthead(base) {
@@ -160,9 +167,7 @@ function masthead(base) {
       // is exactly that.
       const attrs =
         absolute || file ? ` target="_blank" rel="noopener noreferrer"` : "";
-      // No dots between the links: the row wraps on phones, and a dot left at
-      // the end of a line points at nothing. The gap in .linkrow separates them.
-      return `<a href="${url}"${attrs}>${ICONS[l.name] || ""}${l.name}</a>`;
+      return `<a${file ? ` class="main"` : ""} href="${url}"${attrs}>${ICONS[l.name] || ""}${l.name}</a>`;
     })
     .join("");
 
@@ -485,8 +490,8 @@ function collect(fn) {
 
    Order: interests and recent news first, then the core record (Experience,
    Education, Skills) so both consulting/industry visitors and faculty readers
-   see roles, degrees, and tools early, followed by papers, presentations,
-   teaching, awards, funding, and mentoring.
+   see roles, degrees, and tools early, followed by papers and presentations,
+   then what they earned (awards, funding), then students (teaching, mentoring).
 
    Projects (his choice, Dec. 10, 2026) sit right after Research Interests as
    one grid of small picture cards: a visitor sees the work on the first
@@ -502,9 +507,9 @@ const homeSections = (base) =>
     add("skills", "Technical Skills", skills(), "Skills");
     D.pubSections.forEach((g) => add(slugId(g.short), g.title, pubList(g.key, base), g.short));
     D.talkSections.forEach((g) => add(slugId(g.short), g.title, talkList(g.key), g.short));
-    add("teaching", "Teaching", teaching());
     add("awards", "Awards", list(D.awards));
     add("funding", "Research Funding", list(D.funding), "Funding");
+    add("teaching", "Teaching", teaching());
     add("mentoring", "Mentoring", mentoring());
     add("contact", "Contact", contact(base));
   });
@@ -653,7 +658,7 @@ fs.writeFileSync(
     canonical: SITE_URL + "/",
     ogImage: D.profile.shareImage,
     base: "",
-    bar: topbar("", "projects/", "home"),
+    bar: topbar(""),
     jsonLd: personJsonLd(),
     body: (() => {
       const sections = homeSections("");
@@ -686,7 +691,7 @@ fs.writeFileSync(
     canonical: SITE_URL + "/projects/",
     ogImage: "assets/img/og-projects.jpg",
     base: "../",
-    bar: topbar("../", "./", "projects"),
+    bar: topbar("../"),
     jsonLd: personJsonLd(),
     body: (() => {
       const sections = projectSections("../");
@@ -735,7 +740,7 @@ fs.writeFileSync(
     canonical: SITE_URL + "/",
     base: "/",
     noindex: true,
-    bar: topbar("/", "/projects/", ""),
+    bar: topbar("/"),
     jsonLd: personJsonLd(),
     body: `<header class="pagehead"><h1>Page not found</h1><p class="muted">The link may be old or mistyped.</p></header>
       <div class="actions"><a class="btn btn-main" href="/">Home page</a><a class="btn" href="/projects/">Projects</a></div>`,

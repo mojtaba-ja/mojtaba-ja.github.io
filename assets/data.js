@@ -47,10 +47,6 @@ const profile = {
 };
 
 const links = [
-  { name: "Email",    url: "mailto:mjafarianaby2023@fau.edu" },
-  { name: "Scholar",  url: "https://scholar.google.com/citations?user=VOvMEmIAAAAJ&hl=en" },
-  { name: "GitHub",   url: "https://github.com/mojtaba-ja" },
-  { name: "LinkedIn", url: "https://linkedin.com/in/mojtaba-ja" },
   // ONE document, and clicking it gives you that document. A recruiter
   // clicking "CV" wants the file — to read, print or attach — not a web page
   // they then have to find a download button on. The whole CV is on this page
@@ -67,6 +63,10 @@ const links = [
   // with, "(PDF)" was spelling out something the icon and the context already
   // say — and it was the only label on the row carrying a parenthesis.
   { name: "CV", url: "assets/cv.pdf" },
+  { name: "Email",    url: "mailto:mjafarianaby2023@fau.edu" },
+  { name: "LinkedIn", url: "https://linkedin.com/in/mojtaba-ja" },
+  { name: "GitHub",   url: "https://github.com/mojtaba-ja" },
+  { name: "Scholar",  url: "https://scholar.google.com/citations?user=VOvMEmIAAAAJ&hl=en" },
 ];
 
 const interests = [

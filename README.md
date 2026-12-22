@@ -181,9 +181,11 @@ one line per section, in the order they appear. An empty section (no data) print
 no heading. To move a section, move its line; to rename it, change the title
 there; the anchor (`#working-papers`) follows the short nav label automatically.
 
-The menu at the top of every page is `topbar()` in `build.js`: only the four
-places a visitor looks for (Projects, Experience, Publications, Contact) and the
-theme button. The Projects page also keeps its row of jump links, generated from
+The menu at the top of every page is `MENU` in `build.js`, in page order: Projects,
+Experience, Education, Skills, Publications, Contact, and the theme button. Every item
+jumps to its section on the home page, Projects included; the full Projects page opens
+from the cards and the link under them. Phones leave out Education and Skills, which
+follow right after Experience. The Projects page also keeps its row of jump links, generated from
 its own section list.
 
 ## Add a news item
