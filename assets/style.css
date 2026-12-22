@@ -739,3 +739,6 @@ header.masthead .identity p.statement { text-wrap: balance; }
 }
 /* justified only on long lines: on short ones it would open holes between words */
 @media (min-width: 960px) { header.masthead .identity p.statement + p { text-align: justify; } }
+
+/* one row of five under the name: equal boxes that end where the text ends */
+@media (min-width: 561px) and (max-width: 640px), (min-width: 768px) { header.masthead .linkrow a { flex: 1 1 0; justify-content: center; } }
