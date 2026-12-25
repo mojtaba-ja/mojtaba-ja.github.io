@@ -370,10 +370,28 @@ const statRow = (stats) =>
     )
     .join("")}</div>`;
 
+/* One film, one look, wherever it appears. The page's script starts it when it
+   is on the screen and pauses it when it is not, so nothing downloads before a
+   visitor gets there. The browser's own controls stay in the HTML for a
+   visitor without JavaScript or with reduced motion. `small` names the card's
+   version of the film (larger lettering), which the script uses on a phone. */
+const demoVideo = (v, base) =>
+  `<video class="demo" src="${base}${v.src}" poster="${base}${v.poster}"${
+    v.small ? ` data-small="${base}assets/img/${v.small}-card.mp4" data-small-poster="${base}assets/img/thumbs/${v.small}.jpg"` : ""
+  }
+            width="${v.width}" height="${v.height}" aria-label="${attr(v.alt)}"
+            controls muted loop playsinline preload="none"></video>`;
+
 const researchList = (base) =>
   D.research
     .filter((r) => !r.hidden)
     .map((r) => {
+      const film = r.video
+        ? `<figure class="fig">
+          ${demoVideo(r.video, base)}
+          <figcaption>${tidy(r.video.caption)}</figcaption>
+        </figure>`
+        : "";
       const fig = r.image
         ? `<figure class="fig">
           <button type="button" class="zoom" aria-label="Enlarge figure"><img src="${base}${r.image.src}" alt="${attr(r.image.alt)}" width="${r.image.width}" height="${r.image.height}" loading="lazy" decoding="async"></button>
@@ -388,6 +406,7 @@ const researchList = (base) =>
           .map((p) => `<li>${tidy(p)}</li>`)
           .join("")}</ul>
         ${r.stats ? statRow(r.stats) : ""}
+        ${film}
         ${fig}
         ${researchLinks(r, base)}
       </article>`;
@@ -405,9 +424,7 @@ const featuredTool = (f, base, id) => {
         ${f.note ? `<div class="tool-note">${tidy(f.note)}</div>` : ""}
         <div class="pub-venue">${f.meta}</div>
         <figure class="fig">
-          <video class="demo" src="${base}${v.src}" poster="${base}${v.poster}"
-            width="${v.width}" height="${v.height}" aria-label="${attr(v.alt)}"
-            autoplay muted loop playsinline preload="metadata"></video>
+          ${demoVideo(v, base)}
         </figure>
         <div class="pub-links">${f.links
           .map(
@@ -440,7 +457,8 @@ const codeList = (base) => {
    and one tab stop per project). `page` is "" on /projects/ and "projects/" on
    the home page, so an in-page anchor like #bike-od becomes projects/#bike-od.
    A card with a video plays it on hover or focus and shows the still otherwise:
-   motion the visitor asked for, and nothing downloads until then. */
+   motion the visitor asked for, and nothing downloads until then. A touch screen
+   has no hover, so there the card in view plays its film once (site.js). */
 const cardGrid = (base, page) =>
   `<div class="cards">${D.showcase
     .map((c) => {
@@ -514,8 +532,8 @@ const homeSections = (base) =>
   });
 
 /* The projects page: everything that earns its space by being looked at.
-   One page rather than one page per project — with four entries a per-project
-   page would be four near-empty pages, and this way a reader scrolls through
+   One page rather than one page per project — a per-project
+   page would be a near-empty page, and this way a reader scrolls through
    the whole body of work instead of navigating it. */
 const projectSections = (base) =>
   collect((add) => {
@@ -714,7 +732,7 @@ fs.writeFileSync(
   path.join(projectsDir, "index.html"),
   page({
     title: `Projects | ${D.profile.name}`,
-    description: `Research projects and open-source tools by ${D.profile.name}: trajectory prediction from LiDAR, bike-share demand forecasting, urban wind simulation, an interactive structural analysis solver, and the FAU Steel Bridge 2027 team site.`,
+    description: `Research projects and open-source tools by ${D.profile.name}: hurricane wind simulation in Miami, trajectory prediction from LiDAR and video, travel demand estimation, an interactive structural analysis solver, and the FAU Steel Bridge 2027 team site.`,
     canonical: SITE_URL + "/projects/",
     ogImage: "assets/img/og-projects.jpg",
     base: "../",
@@ -725,7 +743,7 @@ fs.writeFileSync(
       const head = `
     <header class="pagehead">
       <h1>Projects</h1>
-      <p class="muted">Deep learning for transportation, urban wind simulation,
+      <p class="muted">Hurricane wind simulation, deep learning for transportation,
         and open-source engineering tools.</p>
     </header>`;
       return [head, cardGrid("../", ""), sectionNav(sections), ...sections.map(sectionHtml), footer()].join("\n");

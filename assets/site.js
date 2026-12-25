@@ -1,5 +1,6 @@
 /* ============================================================
-   The only JavaScript this site needs: the theme toggle.
+   The site's small script: the theme toggle, the films, the Cite
+   buttons and the enlarged figures.
 
    All page content is real HTML, so the site works fully with
    JavaScript off — which is how search engines see it.
@@ -40,49 +41,138 @@
   label();
 })();
 
-/* A looping demo is motion the visitor did not ask for. If their system says
-   they would rather not have it, stop it and hand them the controls instead. */
-(function () {
+/* Films. Motion a visitor did not ask for stays polite: a film in an entry
+   plays only while it is on the screen, and its controls (pause, full screen)
+   appear when the pointer or a finger is on it. A visitor who asked their
+   system for less motion, or for less data, gets the still picture with the
+   controls and nothing starts by itself. */
+var calm = (function () {
   try {
-    if (!window.matchMedia) return;
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var vids = document.querySelectorAll("video[autoplay]");
-    for (var i = 0; i < vids.length; i++) {
-      vids[i].removeAttribute("autoplay");
-      vids[i].setAttribute("controls", "");
-      vids[i].pause();
-    }
-  } catch (e) {}
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !!(navigator.connection && navigator.connection.saveData);
+  } catch (e) { return false; }
 })();
 
-/* Project cards: a card with a demo video plays it while the pointer is over
-   it or it has keyboard focus, and goes back to the still picture after.
-   preload="none" in the HTML means the video downloads only on first hover.
-   Skipped for visitors who asked for reduced motion. */
+function start(v, fail) {
+  var p = v.play();
+  if (p && p.catch) p.catch(fail || function () {});
+}
+
 (function () {
-  try {
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var cards = document.querySelectorAll("a.card");
-    for (var i = 0; i < cards.length; i++) {
-      (function (card) {
-        var v = card.querySelector("video.card-video");
-        if (!v) return;
-        function on() {
-          var p = v.play();
-          card.classList.add("playing");
-          if (p && p.catch) p.catch(function () { card.classList.remove("playing"); });
-        }
-        function off() {
+  var vids = document.querySelectorAll("video.demo");
+  var phone = false;
+  try { phone = window.matchMedia("(max-width: 640px)").matches; } catch (e) {}
+  if (phone) Array.prototype.forEach.call(vids, function (v) {
+    var s = v.getAttribute("data-small");
+    if (!s) return;
+    v.poster = v.getAttribute("data-small-poster");
+    v.src = s;
+  });
+  if (calm || !vids.length || !("IntersectionObserver" in window)) return;
+  var seen = new IntersectionObserver(function (list) {
+    list.forEach(function (x) {
+      var v = x.target;
+      if (x.isIntersecting) {
+        start(v, function () { v.controls = true; });
+      } else {
+        v.pause();
+      }
+    });
+  }, { threshold: 0.35 });
+  Array.prototype.forEach.call(vids, function (v) {
+    v.controls = false;
+    v.tabIndex = 0;
+    ["pointerenter", "pointerdown", "focus"].forEach(function (n) {
+      v.addEventListener(n, function () { v.controls = true; });
+    });
+    ["pointerleave", "blur"].forEach(function (n) {
+      v.addEventListener(n, function (e) {
+        if (!v.paused && e.pointerType !== "touch") v.controls = false;
+      });
+    });
+    seen.observe(v);
+  });
+})();
+
+/* Project cards. With a mouse or a keyboard: the card's film plays while the
+   pointer is over it or it has focus, and the still comes back after. A touch
+   screen has no hover: there the card that is fully in view plays its film
+   once, one card at a time, and returns to the still. preload="none" in the
+   HTML means a film downloads only when it first plays. */
+(function () {
+  if (calm) return;
+  var cards = [], now = null;
+  Array.prototype.forEach.call(document.querySelectorAll("a.card"), function (card) {
+    var v = card.querySelector("video.card-video");
+    if (!v) return;
+    cards.push({
+      el: card,
+      video: v,
+      on: function () {
+        start(v, function () {
           card.classList.remove("playing");
-          v.pause();
-        }
-        card.addEventListener("mouseenter", on);
-        card.addEventListener("mouseleave", off);
-        card.addEventListener("focus", on);
-        card.addEventListener("blur", off);
-      })(cards[i]);
+          if (now && now.video === v) now = null;
+        });
+        card.classList.add("playing");
+      },
+      off: function () {
+        card.classList.remove("playing");
+        v.pause();
+      }
+    });
+  });
+  if (!cards.length) return;
+  var hover = true;
+  try { hover = window.matchMedia("(hover: hover)").matches; } catch (e) {}
+
+  cards.forEach(function (c) {
+    if (hover) {
+      c.el.addEventListener("mouseenter", c.on);
+      c.el.addEventListener("mouseleave", c.off);
     }
-  } catch (e) {}
+    c.el.addEventListener("focus", function () {
+      var keyboard = true;
+      try { keyboard = c.el.matches(":focus-visible"); } catch (e) {}
+      if (keyboard) c.on();
+    });
+    c.el.addEventListener("blur", c.off);
+  });
+  if (hover || !("IntersectionObserver" in window)) return;
+
+  function next() {
+    if (now) return;
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].visible && !cards[i].done) {
+        now = cards[i];
+        now.done = true;
+        now.on();
+        return;
+      }
+    }
+  }
+  function stop(c) {
+    c.off();
+    if (now === c) { now = null; next(); }
+  }
+  var seen = new IntersectionObserver(function (list) {
+    list.forEach(function (x) {
+      for (var i = 0; i < cards.length; i++) {
+        var c = cards[i];
+        if (c.el !== x.target) continue;
+        c.visible = x.intersectionRatio >= 0.8;
+        if (!c.visible) {
+          if (now === c) stop(c);
+          c.done = false;
+        }
+      }
+    });
+    next();
+  }, { threshold: [0, 0.8] });
+  cards.forEach(function (c) {
+    c.video.loop = false;
+    c.video.addEventListener("ended", function () { stop(c); });
+    seen.observe(c.el);
+  });
 })();
 
 /* Cite: copies the BibTeX entry and says so on the button itself. */

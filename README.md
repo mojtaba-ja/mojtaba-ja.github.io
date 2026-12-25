@@ -72,21 +72,28 @@ Entries live in `research` in `assets/data.js`:
     "A fact with a number in it.",
     "What is actually new about it.",
   ],
-  image: {                              // optional — see the rule below
+  video: {                              // optional, a film (see "Films" below)
+    src: "assets/img/my-film-demo.mp4", poster: "assets/img/my-film-poster.jpg",
+    small: "my-film",                   // my-film-card.mp4 and thumbs/my-film.jpg, used on phones
+    width: 1280, height: 800,
+    alt: "What the film shows, for a screen reader.",
+    caption: `What to look at, then the credits for data and pictures.`,
+  },
+  image: {                              // optional, a figure
     src: "assets/img/my-figure.jpg", width: 1200, height: 618,
     alt: "What the picture shows, for a screen reader.",
     caption: `Caption, with attribution to the paper it came from.`,
   },
-  stats: [{ value: "0.76 m", label: "Average displacement error" }],  // optional
   links: [{ label: "Paper", url: "https://doi.org/..." }],
 },
 ```
 
-**The figure rule:** a figure goes on this page only if the paper it comes from is
-already public — published open access, or posted as a preprint. Nothing from a
-manuscript under review or in preparation, however good it looks. When one of
-those becomes public, add its `image` block and rebuild. Entries with no figure
-fall back to `stats`, or to the paragraph alone.
+**What an unpublished study shows.** Every project is on the page, also those
+under review or in preparation. Until its paper is out, an entry shows the place,
+the question, why it matters, the tools by name, a film, the status and the
+coauthors. It keeps back results and findings, settings, equations, the model's
+structure, figures from the manuscript, code and data files. When the paper is
+public, add its result, its figure and its links.
 
 Prepare a figure for the web before adding it (roughly 1200px wide, JPEG):
 
@@ -97,11 +104,9 @@ python -c "from PIL import Image; im=Image.open(rSOURCE.png).convert(RGB); w,h=i
 ## Add a project card (thumbnail grid)
 
 Every project also gets a card in `showcase` in `assets/data.js`. The same cards
-come first on the home page and at the top of `/projects/`. Their order follows
-the Current Research section (trajectory prediction, travel demand,
-urban wind), then the steel bridge team site, then the tools. A newly published paper
-joins its own topic: SIPT goes first, above the LiDAR card; the wind study takes third
-place, and the FluidX3D guide moves down beside the beam solver.
+come first on the home page and at the top of `/projects/`. Their order: the wind
+studies, trajectory prediction, travel demand, then the steel bridge team site and
+the tools.
 
 ```js
 {
@@ -111,13 +116,25 @@ place, and the FluidX3D guide moves down beside the beam solver.
   text: "One plain line, at most one number.",
   thumb: "assets/img/thumbs/name.jpg",  // 800x500 crop, JPEG
   href: "#entry-id",                    // the research `id` or the repo name; or a full URL (new tab)
-  video: "assets/img/demo.mp4",         // optional: real footage only, 800x500, about 10 s, under 1 MB; plays on hover or focus
+  video: "assets/img/name-card.mp4",    // 800x500, about 10 s, readable at card size; plays on hover or focus
 },
 ```
 
 Crop thumbnails to 800x500 with no half-cut legends or labels. The card picture
-has an empty alt on purpose: the card title names the link. A hidden research
-entry gets its card only when the work is public, under the figure rule above.
+has an empty alt on purpose: the card title names the link.
+
+## Films
+
+Each study has two versions of one film, both H.264 without sound: `name-demo.mp4`
+(1280x800, in the entry) and `name-card.mp4` (800x500, on the card and on phones, with
+little or no text). Both loop. Films are drawn from the study's real data or simulation, look like
+a figure from a paper (light background, a legend), and use a sharp background map.
+Data and picture credits go in the entry's caption.
+
+`site.js` plays a film in an entry only while it is on the screen, and shows the
+pause and full-screen buttons under the pointer. A card plays on hover or keyboard
+focus; on a touch screen the card in view plays once. Visitors with reduced motion or
+data saver on see the still picture.
 
 ## Link-preview picture
 
@@ -126,7 +143,8 @@ Projects page has its own, `og-projects.jpg`). It is a card with the photo, name
 title, main sentence and topics. It names no internship, because people forward links
 for months. When the photo, the sentence or
 the title changes (for example "Ph.D. Candidate" to "Ph.D."), edit
-`tools/share-card.html`, run `python tools/share-card.py`, then publish. LinkedIn
+`tools/share-card.html`, run `python tools/share-card.py`, then publish. The Projects
+picture shows six card pictures (`tools/share-projects.html`); the same command remakes it. LinkedIn
 keeps the old picture until the link goes through its Post Inspector.
 
 ## Add a talk or poster

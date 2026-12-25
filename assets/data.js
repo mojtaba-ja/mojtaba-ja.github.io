@@ -450,14 +450,85 @@ const news = [
    work: a one-line hook, then bullets — nobody reads a paragraph on a personal
    site. Keep each bullet to one line at reading width.
 
-   RULE: an entry appears here only if the work behind it is already public —
-   published open access, or posted as a preprint. That covers the figures AND
-   the description: these cards explain how the method works, and that is not
-   something to put on an indexed page before the paper is out.
+   WHAT AN UNPUBLISHED STUDY SHOWS (his decision, Dec. 2026: every project is
+   on the page, also those not published yet). Shown: the place, the question,
+   why it matters, the tools by name, a film, the status and the coauthors.
+   Kept back until the paper is out: results and findings, settings, equations,
+   model structure, figures from the manuscript, code and data files.
 
-   Entries for unpublished work stay in this file with `hidden: true`, written
-   and ready. Delete that one line on the day the paper appears.               */
+   `video` is a film with a caption (`small` names its card version, used on
+   phones), `image` is a figure; an entry may have both. `hidden: true` keeps
+   an entry off the page.                                                     */
 const research = [
+  {
+    id: "hurricane-streets",
+    title: "Hurricane wind at street level in Miami",
+    status: "prep",
+    hook: "In a hurricane, some streets become far more dangerous than others. Storm simulations on 3D models of the real city show where.",
+    points: [
+      "<strong>Place and storm:</strong> Brickell, Miami's high-rise district, at the peak wind of Hurricane Irma (2017).",
+      "<strong>Question:</strong> how detailed must a 3D city model be before its map of pedestrian wind hazard can be trusted?",
+      "<strong>Tools:</strong> OpenFOAM, photorealistic 3D tiles, airborne LiDAR and FAU's computing cluster.",
+      "With J. Jang, D. Smith and J. Lalla.",
+    ],
+    video: {
+      src: "assets/img/wind-street-demo.mp4",
+      small: "wind-street",
+      poster: "assets/img/wind-street-poster.jpg",
+      width: 1280,
+      height: 800,
+      alt: "Animation: thin lines of air, colored by wind speed, run between the buildings of Brickell seen from above. The air is slow behind the towers and fast along the open streets.",
+      caption: `Wind near the ground in Brickell, seen from above, at twice real speed.
+        Wind: OpenFOAM simulation. City: Miami-Dade County LiDAR survey, 2021.`,
+    },
+    links: [],
+  },
+  {
+    id: "tower-wind-loads",
+    title: "Hurricane wind loads on high-rise buildings",
+    status: "prep",
+    hook: "Facades fail in short, strong gusts. We simulate the storm over a whole district, moment by moment, to follow the pressure on each tower.",
+    points: [
+      "<strong>Question:</strong> how much wind load does a tower really feel when it stands among its neighbors?",
+      "<strong>Why it matters:</strong> a broken facade lets wind and rain into the building and drops debris on the street.",
+      "<strong>Tools:</strong> detached-eddy simulation in OpenFOAM on 3D city models, run on FAU's computing cluster.",
+      "With J. Jang.",
+    ],
+    video: {
+      src: "assets/img/wind-tower-demo.mp4",
+      small: "wind-tower",
+      poster: "assets/img/wind-tower-poster.jpg",
+      width: 1280,
+      height: 800,
+      alt: "Animation: the view turns slowly around the tallest tower of the study area while lines of air, colored by wind speed, speed up at its corners and slow down behind it.",
+      caption: `The storm around the tallest tower of the study area, shown in real time.
+        Wind: OpenFOAM simulation. City: Miami-Dade County LiDAR survey, 2021.`,
+    },
+    links: [],
+  },
+  {
+    id: "sipt",
+    title: "Predicting how road users react to each other",
+    status: "review",
+    hook: "Road users react to each other, yet many models predict each one alone. SIPT predicts everyone at the intersection together.",
+    points: [
+      "<strong>Place:</strong> a New York City intersection, filmed from above by the COSMOS testbed at Columbia University.",
+      "<strong>Idea:</strong> a Transformer that considers each road user's neighbors before it predicts the next few seconds.",
+      "<strong>Why it matters:</strong> an early warning can help prevent a crash between a turning car and a person in the crosswalk.",
+      "With J. Jang, A. W. Smyth and M. K. Turkcan.",
+    ],
+    video: {
+      src: "assets/img/sipt-demo.mp4",
+      small: "sipt",
+      poster: "assets/img/sipt-poster.jpg",
+      width: 1280,
+      height: 800,
+      alt: "Animation: cars and pedestrians cross an intersection seen from above. White lines show the motion the model observed, orange lines its prediction, and blue lines what really happened.",
+      caption: `What the model observed, what it predicted, and what really happened, in scenes it had
+        never seen. Cars and people are drawn as symbols. Data: COSMOS testbed, Columbia University.`,
+    },
+    links: [],
+  },
   {
     id: "lidar-transformer",
     title: "Predicting where people and cars go next, from raw LiDAR",
@@ -468,14 +539,15 @@ const research = [
       "<strong>15.24% lower displacement error</strong> than an LSTM baseline, and it converges faster.",
       "One pipeline from raw point cloud to object detection, curation and geo-referenced prediction.",
     ],
-    image: {
-      src: "assets/img/lidar-trajectory-prediction.jpg",
-      width: 1765,
-      height: 909,
-      alt: "Aerial map of Clematis Street, West Palm Beach, with a pedestrian's observed path, the ground-truth continuation, and the Transformer and LSTM predicted paths drawn as colored tracks.",
-      caption: `Observed path, ground truth, and Transformer vs. LSTM predictions for one
-        pedestrian outside the Mandel Public Library. Figure from the paper, published open
-        access in <em>IEEE OJ-ITS</em> (CC BY).`,
+    video: {
+      src: "assets/img/lidar-demo.mp4",
+      small: "lidar",
+      poster: "assets/img/lidar-poster.jpg",
+      width: 1280,
+      height: 800,
+      alt: "Animation: pedestrians and cars tracked by a roadside LiDAR move along Clematis Street, West Palm Beach, on an aerial photo. White lines show the observed paths and orange lines the predicted paths.",
+      caption: `People and cars tracked by the LiDAR on Clematis Street, at three times real speed,
+        with the model's forecast of the next 8 seconds. Aerial photo: Palm Beach County.`,
     },
     links: [
       { label: "Paper", url: "https://doi.org/10.1109/OJITS.2025.3640002" },
@@ -483,24 +555,26 @@ const research = [
     ],
   },
   {
-    id: "sipt",
-    // HIDDEN until the paper is published — the bullets below describe the
-    // contribution. Remove this line then; everything else is ready to go.
-    hidden: true,
-    title: "SIPT: giving a Transformer a sense of the crowd",
-    status: "review",
-    hook: "Road users react to each other. Most models still predict each one alone.",
+    id: "travel-demand",
+    title: "Every trip in a city, from a small sample",
+    status: "prep",
+    hook: "Surveys and sensors record only a small share of the trips people make. This method estimates the rest, for every pair of neighborhoods.",
     points: [
-      "SIPT pools an agent's neighbors inside a <em>learned</em> spatial radius, before attention.",
-      "Every forecast is conditioned on the crowd immediately around that agent.",
-      "Evaluated on the COSMOS instrumented intersection in New York.",
+      "<strong>Question:</strong> how few recorded trips are enough to recover a city's full origin-destination table?",
+      "<strong>Why it matters:</strong> these tables decide where roads, transit and bike lanes go, and full surveys are rare and expensive.",
+      "<strong>Test case:</strong> public bike-share records, where every trip is known, so each estimate can be checked.",
+      "With J. Jang.",
     ],
-    // Not public yet — no figures until the paper is out.
-    stats: [
-      { value: "0.72 m", label: "Average displacement error" },
-      { value: "30.1%", label: "Better than Social LSTM" },
-      { value: "64,000+", label: "Trajectories evaluated" },
-    ],
+    video: {
+      src: "assets/img/travel-demand-demo.mp4",
+      small: "travel-demand",
+      poster: "assets/img/travel-demand-poster.jpg",
+      width: 1280,
+      height: 800,
+      alt: "Animation: two maps of Hoboken and Jersey City fill up during one day. The left map shows the few trips a survey of 1 in 50 would record, the right map shows every bike trip between stations.",
+      caption: `One day of bike trips in Hoboken and Jersey City: what a 1-in-50 survey sees, and
+        every trip. Trip data: Citi Bike. Map data: &copy; OpenStreetMap contributors.`,
+    },
     links: [],
   },
   {
@@ -513,6 +587,16 @@ const research = [
       "Public data only (trip records, census, OpenStreetMap), so an agency with no data budget can run it.",
       "Morning-peak flows mapped by land-use zone in GIS for the Jersey City Citi Bike network.",
     ],
+    video: {
+      src: "assets/img/bike-od-demo.mp4",
+      small: "bike-od",
+      poster: "assets/img/bike-od-poster.jpg",
+      width: 1280,
+      height: 800,
+      alt: "Animation: a map of bike trips between stations in Jersey City and Hoboken grows and shrinks month by month, next to a curve of the monthly number of trips from 2021 to 2026.",
+      caption: `Bike trips between stations, month by month, January 2021 to November 2026.
+        Trip data: Citi Bike. Map data: &copy; OpenStreetMap contributors.`,
+    },
     image: {
       src: "assets/img/bikeshare-od-flows.jpg",
       width: 1375,
@@ -525,47 +609,10 @@ const research = [
       { label: "SSRN preprint", url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5801889" },
     ],
   },
-  {
-    id: "urban-wind",
-    // HIDDEN until the paper is public. See the note on SIPT above.
-    hidden: true,
-    title: "How much city detail does a pedestrian wind hazard map need?",
-    status: "prep",
-    hook: "Wind studies model cities as flat blocks, because that geometry is easy to get. Does the shortcut change where the dangerous air goes?",
-    points: [
-      "A pipeline turns Google's photogrammetric 3D city tiles, full of holes and overlaps, into watertight solids a CFD solver can actually use.",
-      "Same Miami high-rise corridor, two city models, four wind speeds from everyday wind to the Hurricane Irma peak.",
-      "The two hazard maps disagree more as the wind rises, more than any change of mesh or turbulence model.",
-    ],
-    links: [],
-  },
 ];
 
 /* Public repositories worth a stranger's click. */
 const code = [
-  {
-    name: "fluidx3d-wind-simulation-guide",
-    url: "https://github.com/mojtaba-ja/fluidx3d-wind-simulation-guide",
-    lang: "Typst",
-    detail: "A practical guide to running FluidX3D lattice-Boltzmann wind simulations over urban geometry.",
-    featured: {
-      title: "FluidX3D Urban Wind Simulation Guide",
-      hook: "GPU lattice-Boltzmann wind flow over real city geometry, start to finish.",
-      note: "Written so the next person can reproduce the run: setup, physics defines, ParaView.",
-      meta: "Workflow guide + two reference docs &middot; C++/OpenCL &middot; ParaView",
-      // The animation is the one already published in the repo's own README.
-      video: {
-        src: "assets/img/urban-wind-demo.mp4",
-        poster: "assets/img/urban-wind-poster.jpg",
-        width: 904,
-        height: 684,
-        alt: "Simulated wind speed at pedestrian level around a building in West Palm Beach: fast flow at the edges of the domain, a slow wake trailing downwind of the block, with a color bar from 0 to 70 meters per second.",
-      },
-      links: [
-        { label: "GitHub", url: "https://github.com/mojtaba-ja/fluidx3d-wind-simulation-guide" },
-      ],
-    },
-  },
   {
     name: "interactive-2d-beam-solver",
     url: "https://github.com/mojtaba-ja/interactive-2d-beam-solver",
@@ -607,40 +654,70 @@ const code = [
 ];
 
 /* Thumbnail cards: one picture per project, so a visitor sees the body of work
-   at a glance (home page, first section; projects page, top). Order follows
-   Current Research (trajectory prediction, travel demand, urban
-   wind), then the team and the tools. When a hidden paper comes out, its card
-   joins its own topic: SIPT goes first, above the LiDAR card; the wind study takes
-   third place and the FluidX3D guide moves down beside the beam solver. `href` starting with "#" points at the full entry on /projects/ (an
-   `id` on the research entry or the featured tool); a full URL opens in a new
-   tab. `video` (optional) plays on hover or keyboard focus only, never on its
-   own. Thumbnails are 800x500 crops in assets/img/thumbs/. The picture is
-   decorative (empty alt): the card's title names the link, and the full figure
-   with its description is on /projects/. */
+   at a glance (home page, first section; projects page, top). Order: the wind
+   studies, trajectory prediction, travel demand, then the team and the tools.
+   `href` starting with "#" points at the full entry on /projects/ (an `id` on
+   the research entry or the featured tool); a full URL opens in a new tab.
+   Every card has a `video`: it plays on hover or keyboard focus, and on a
+   touch screen once when the card comes into view. The films are readable at
+   card size (little or no text) and 800x500; the thumbnail is a frame of the
+   film, in assets/img/thumbs/. The picture is decorative (empty alt): the
+   card's title names the link, and the full film with its description is on
+   /projects/. */
 const showcase = [
+  {
+    title: "Hurricane wind at street level in Miami",
+    kind: "Research",
+    status: "prep",
+    text: "Storm simulations on 3D city models of Brickell show which streets become dangerous to walk in.",
+    thumb: "assets/img/thumbs/wind-street.jpg",
+    href: "#hurricane-streets",
+    video: "assets/img/wind-street-card.mp4",
+  },
+  {
+    title: "Hurricane wind loads on high-rise buildings",
+    kind: "Research",
+    status: "prep",
+    text: "The storm simulated moment by moment, to follow the wind pressure on each tower for safer facades.",
+    thumb: "assets/img/thumbs/wind-tower.jpg",
+    href: "#tower-wind-loads",
+    video: "assets/img/wind-tower-card.mp4",
+  },
+  {
+    title: "Predicting how road users react to each other",
+    kind: "Research",
+    status: "review",
+    text: "A Transformer forecasts the paths of pedestrians and cars together at a New York City intersection.",
+    thumb: "assets/img/thumbs/sipt.jpg",
+    href: "#sipt",
+    video: "assets/img/sipt-card.mp4",
+  },
   {
     title: "Predicting where people and cars go next, from raw LiDAR",
     kind: "Research",
     status: "published",
     text: "A Transformer forecasts every road user's path at a West Palm Beach intersection, with 15.24% lower error than an LSTM.",
-    thumb: "assets/img/thumbs/lidar-trajectory-prediction.jpg",
+    thumb: "assets/img/thumbs/lidar.jpg",
     href: "#lidar-transformer",
+    video: "assets/img/lidar-card.mp4",
+  },
+  {
+    title: "Every trip in a city, from a small sample",
+    kind: "Research",
+    status: "prep",
+    text: "Surveys record only a few trips. This method estimates the rest, for every pair of neighborhoods.",
+    thumb: "assets/img/thumbs/travel-demand.jpg",
+    href: "#travel-demand",
+    video: "assets/img/travel-demand-card.mp4",
   },
   {
     title: "Long-term origin-destination demand forecasting",
     kind: "Research",
     status: "preprint",
     text: "A spatial graph network forecasts bike-share demand between every station pair, from public data only.",
-    thumb: "assets/img/thumbs/bikeshare-od-flows.jpg",
+    thumb: "assets/img/thumbs/bike-od.jpg",
     href: "#bike-od",
-  },
-  {
-    title: "FluidX3D Urban Wind Simulation Guide",
-    kind: "Guide",
-    text: "GPU lattice-Boltzmann wind flow over real city geometry, from setup to ParaView.",
-    thumb: "assets/img/thumbs/urban-wind.jpg",
-    href: "#fluidx3d-wind-simulation-guide",
-    video: "assets/img/urban-wind-demo.mp4",
+    video: "assets/img/bike-od-card.mp4",
   },
   {
     title: "FAU Steel Bridge 2027",
@@ -667,7 +744,7 @@ const experience = [
     location: "Boca Raton, FL",
     dates: "Aug. 2024 – Present",
     points: [
-      "<strong>Interaction-aware prediction (SIPT):</strong> cut predicted collisions 49% vs. a standard Transformer, with a model of how road users react to each other (<em>IEEE T-ITS</em>, under review).",
+      "<strong>Interaction-aware prediction (SIPT):</strong> built a compact Transformer that models how road users react to each other and predicts everyone at an intersection together (<em>IEEE T-ITS</em>, under review).",
       "<strong>LiDAR trajectory prediction:</strong> turned roadside LiDAR into 12,390+ trajectories at a West Palm Beach intersection. A Transformer cut path error 15.24% vs. an LSTM (<em>IEEE OJ-ITS</em>, 2026).",
       "<strong>Travel demand forecasting:</strong> forecast long-term origin-destination flows between bike-share stations with a graph network, from public data (TRB 2026 poster).",
       "<strong>Urban digital twin for wind:</strong> turned Google 3D Tiles and LiDAR into a Miami model for computational fluid dynamics (CFD); city-model detail changes pedestrian wind hazard (OpenFOAM, HPC).",
