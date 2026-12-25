@@ -10,6 +10,8 @@ const profile = {
   // Shown beside the title and handed to search engines. Someone reading a
   // search result wants to know where you are before almost anything else.
   location: "Boca Raton, Florida",
+  // The small line above the name.
+  affiliation: "Florida Atlantic University",
   image: "assets/profile.jpg",
   // The picture apps show when someone shares the home page link. Apps crop it
   // wide or square, and the card keeps the whole face and the name in both.
@@ -18,50 +20,31 @@ const profile = {
   // The first sentence under the name: what the research builds and why, for all
   // three lines (author, 2026-12-21). Keep it short enough for one desktop line.
   statement: `My research develops AI models and digital twins for safer, more resilient city streets.`,
-  // Shown in the Contact section. Change it when the internship is settled.
-  contact: `I am looking for a Summer 2027 internship in transportation or civil engineering. Please reach me by email.`,
-  // No expected graduation date. A range ("2028–2029") reads as uncertainty
-  // about your own plan, and it is a forecast sitting in a paragraph that is
-  // otherwise all fact. Anyone who needs it asks; the Education entry carries
-  // the start date, which is what a reader actually scans for.
+  // Shown in the Contact band, above the email address and the buttons. Change it
+  // when the internship is settled.
+  contact: `I am looking for a Summer 2027 internship in transportation or civil engineering.`,
+  // With whom, where, and the funding.
   bio: `I work with Dr. Jinwoo Jang in the
         <a href="https://www.fau.edu/research/smart/" target="_blank" rel="noopener">Institute for Smarter Cities, Spaces, and Health <span class="nw">(I-SMART)</span></a>
-        at <strong>Florida Atlantic University</strong>, as part of the
-        <strong>NSF Engineering Research Center for Smart Streetscapes (CS3)</strong>.
-        My work is also funded by the <strong>NIH</strong>.`,
+        at Florida Atlantic University, as part of the
+        NSF Engineering Research Center for Smart Streetscapes (CS3).
+        My work is also funded by the NIH.`,
   // The text under the name in link previews and search results. It stands alone
   // there, so it says who he is; the page itself says that in the title line.
   description: `AI models and digital twins for safer, more resilient city streets. Research in traffic safety, roadside LiDAR, travel demand and urban wind at Florida Atlantic University, funded by the NSF and the NIH.`,
-  // Current Research, the first section under the masthead and the one place on the
-  // page that says what he works on (the Research Interests tags repeated it and were taken
-  // off). Three labeled lines read in a third of the time of a paragraph: the label
-  // carries the activity, the text after the colon never repeats it. Keep each to ONE line in the page's right column
-  // (~82 characters) — a bullet that wraps is a sentence wearing a dot.
-  research: ``,
+  // Current Research, the first section: one box, three topics side by side, three
+  // points each. A point is two or three words and stays on one line on every
+  // screen: a technical term, never a sentence or a software name.
   researchTitle: `Current Research`,
   researchPoints: [
-    `<strong>Trajectory prediction:</strong> Transformer models for intersection safety, from roadside LiDAR`,
-    `<strong>Travel demand:</strong> Long-term origin-destination forecasting with graph networks`,
-    `<strong>Urban digital twins:</strong> 3D city models for street-level wind safety, from everyday to hurricane winds`,
+    { topic: "Trajectory prediction", points: ["Roadside LiDAR", "Transformer models", "Intersection safety"] },
+    { topic: "Travel demand", points: ["Origin-destination flows", "Long-term forecasting", "Graph neural networks"] },
+    { topic: "Urban digital twins", points: ["3D city models", "Pedestrian wind hazard", "Hurricane winds"] },
   ],
 };
 
 const links = [
-  // ONE document, and clicking it gives you that document. A recruiter
-  // clicking "CV" wants the file — to read, print or attach — not a web page
-  // they then have to find a download button on. The whole CV is on this page
-  // anyway, so a second web copy was the same content at a second URL.
-  //
-  // "Resume" used to sit beside it. Two links a reader treats as synonyms is a
-  // decision you are making them make, and a resume is tailored per application
-  // — publishing one fixed version helps nobody. The resumes still compile in
-  // resume-typst/ (they are what you attach to an application); they are no
-  // longer copied into this site at all, so /assets/resume.pdf is now a 404.
-  // To restore: put back the copy_if_diff line in publish.sh, then add
-  //   { name: "Resume", url: "assets/resume.pdf" },
-  // Just "CV". With a document icon beside it and no web CV page to confuse it
-  // with, "(PDF)" was spelling out something the icon and the context already
-  // say — and it was the only label on the row carrying a parenthesis.
+  // "CV" opens the PDF itself.
   { name: "CV", url: "assets/cv.pdf" },
   { name: "Email",    url: "mailto:mjafarianaby2023@fau.edu" },
   { name: "LinkedIn", url: "https://linkedin.com/in/mojtaba-ja" },
@@ -134,9 +117,6 @@ const publications = [
   doi     = {10.1109/OJITS.2025.3640002}
 }`,
     status: "published",
-    // The journal's impact factor deliberately does NOT appear here. On a CV it
-    // is normal; on a personal site it reads as selling, and the people who
-    // matter already know the venue.
     links: [
       { label: "DOI", url: "https://doi.org/10.1109/OJITS.2025.3640002" },
       { label: "Scholar", url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VOvMEmIAAAAJ&citation_for_view=VOvMEmIAAAAJ:Tyk-4Ss8FVUC" },
@@ -810,16 +790,16 @@ const education = [
 ];
 
 const awards = [
-  "FAU Graduate Fellowship for Academic Excellence (Oct. 2026), $5,000 competitive award, 2026–2027",
-  "ASCE Palm Beach Branch Scholarship (Apr. 2026), $1,000 competitive award",
-  "Esterbauer Civil Engineering Graduate Award, University of New Brunswick (2018–2020)",
-  "New Brunswick Innovation Foundation (NBIF) Graduate Award (2018–2019)",
+  { date: "Oct. 2026", name: "FAU Graduate Fellowship for Academic Excellence", detail: "$5,000 competitive award, 2026–2027" },
+  { date: "Apr. 2026", name: "ASCE Palm Beach Branch Scholarship", detail: "$1,000 competitive award" },
+  { date: "2018 – 2020", name: "Esterbauer Civil Engineering Graduate Award", detail: "University of New Brunswick" },
+  { date: "2018 – 2019", name: "New Brunswick Innovation Foundation (NBIF) Graduate Award" },
 ];
 
 const funding = [
-  "<strong>NSF</strong> Engineering Research Center for Smart Streetscapes (CS3), Award No. EEC-2133516 (Graduate Researcher)",
-  "<strong>NIH</strong> In-Vehicle Sensors to Detect Cognitive Change in Older Drivers, Award No. R01AG068472 (Graduate Researcher)",
-  "<strong>FAU</strong> Vertically Integrated Projects: Smart Sensors and AI for Coastal Destination Resilience (Graduate Research Mentor)",
+  { agency: "NSF", name: "Engineering Research Center for Smart Streetscapes (CS3)", detail: "Award No. EEC-2133516 (Graduate Researcher)" },
+  { agency: "NIH", name: "In-Vehicle Sensors to Detect Cognitive Change in Older Drivers", detail: "Award No. R01AG068472 (Graduate Researcher)" },
+  { agency: "FAU", name: "Vertically Integrated Projects: Smart Sensors and AI for Coastal Destination Resilience", detail: "Graduate Research Mentor" },
 ];
 
 /* Undergraduates I mentor, grouped by the program that funds the work —
@@ -878,10 +858,7 @@ const teaching = [
   },
 ];
 
-/* Still exported, but no longer rendered as a section — a heading over two
-   paid memberships promised more than it delivered, and it was taking a slot
-   in a fourteen-item nav row. It stays on the CV (PDF), where a complete
-   record is the point. Restore the add() call in build.js to bring it back. */
+/* On the CV only, not shown on the page. */
 const affiliations = [
   "Institute of Electrical and Electronics Engineers (IEEE), Member",
   "American Society of Civil Engineers (ASCE), Member",

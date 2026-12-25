@@ -1,750 +1,503 @@
 /* ============================================================
-   Palette. Change the accent in one place: --link.
+   Palette. Navy panels, serif titles, one accent: change
+   --navy, --link and --section together, in both themes.
    ============================================================ */
 /* Dark is the default: every page's <html> carries data-theme="dark" (set in
-   build.js), so it is dark even with JavaScript off. The toggle switches to
-   this light palette and the choice is remembered.
-   Light (Clean Soft White): near-white paper (~97.3% of pure white) with crisp, pronounced ink and accents.
-   Contrast against #fcfcfc, WCAG AA needs 4.5:1 for body text:
-     text  #141414  18.0:1   muted #4c4c4a  8.4:1   link #0066cc  5.4:1
-
-   To follow the visitor's OS setting instead, wrap the dark block below in
-   @media (prefers-color-scheme: dark) and change its selector to
-   :root:not([data-theme="light"]). */
+   build.js), so it is dark even with JavaScript off. The button switches to
+   this light palette and the choice is remembered. */
 :root {
-  --bg:      #fcfcfc;
-  --text:    #141414;
-  --muted:   #4c4c4a;
-  /* halfway between the two: link boxes, research lines, card text (side details stay --muted) */
-  --soft:    color-mix(in srgb, var(--text), var(--muted));
-  --rule:    #b0b0ac;
-  --line:    #a0a09c;   /* dividing lines: a step clearer than box borders */
-  --link:    #0066cc;
-  --sep:     #767673;
-  --card:    #f2f2f0;
+  --bg:      #f7f7f4;
+  --line:    #cdd2d4;   /* between the rows of a section */
+  --line-2:  #a9b1b6;   /* outlines of buttons and pictures */
+  --text:    #171a1d;
+  --body:    #3e4449;
+  --muted:   #5f656a;
+  --navy:    #18324a;   /* top bar, panels, main button */
+  --link:    #18324a;
+  --section: #18324a;   /* the line between sections, stronger than the lines inside them */
+  --card:    #ffffff;
+  --on-navy:       #ffffff;
+  --on-navy-body:  #d7e0e6;
+  --on-navy-line:  #4a6076;
+  --on-navy-muted: #a9bac7;
+
+  --serif: Georgia, "Iowan Old Style", "Noto Serif", "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
   color-scheme: light;
+  font-variant-numeric: lining-nums;   /* Georgia's own numbers hang below the line, which looks wrong in CS3 or 3D */
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-  font-size: 17px;
+  -webkit-text-size-adjust: 100%;
+  font-family: var(--sans);
+  font-size: 16px;
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
-/* Dark (al-folio Dark), the default. */
 :root[data-theme="dark"] {
-  --bg:      #1c1c1d;
-  --text:    #e8e8e8;
-  --muted:   #9e9ea4;
-  --rule:    #424246;
-  --line:    #5c5c62;
-  --link:    #29a9cf;
-  --sep:     #68686d;
-  --card:    #242528;
+  --bg:      #13181d;
+  --line:    #36414a;
+  --line-2:  #51606b;
+  --text:    #eceef0;
+  --body:    #c9cfd4;
+  --muted:   #9ea8b0;
+  --navy:    #1f4362;
+  --link:    #a9cbe6;
+  --section: #6f9dc0;
+  --card:    #1a2127;
+  --on-navy-line: #5b7a94;
   color-scheme: dark;
 }
-:root[data-theme="dark"] figure.fig img,
-:root[data-theme="dark"] .stat,
-:root[data-theme="dark"] video.demo {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, .28);
+
+/* Apple's Georgia may have only the hanging numbers, so there the digits come from Times. */
+@font-face { font-family: "Even digits"; src: local("Times New Roman"), local("TimesNewRomanPSMT"); unicode-range: U+30-39; }
+@supports (font: -apple-system-body) {
+  :root { --serif: "Even digits", Georgia, "Iowan Old Style", "Noto Serif", "Times New Roman", serif; }
 }
 
 * { box-sizing: border-box; }
-
-html, body { width: 100%; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
   margin: 0;
-  color: var(--text);
+  color: var(--body);
   background-color: var(--bg);
   transition: background-color .15s ease, color .15s ease;
 }
 
-/* The page column. 1040px, not the full window: on a wide monitor an uncapped
-   line of 17px text runs past 200 characters and the eye loses its place
-   returning to the start of the next line. The margins are not waste — they are
-   what keeps the measure readable. 1040 is as wide as this layout goes before
-   the entry rows (role left, dates right) pull too far apart. */
-.container {
-  max-width: 1040px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 2rem 1.5rem 4rem;
-}
+/* The text column in the middle of the window. */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
 
-/* Reading measure. The 780px column is right for structure — publication
-   entries, news with its date gutter, roles with right-aligned dates. But
-   at 17px that column runs ~100 characters per line, and comfortable prose
-   is 65–75. So running text gets its own narrower measure while the page
-   keeps its width. */
-:root { --measure: 34rem; }   /* rem, so it is the same width everywhere */
-
-/* THE WIDTH RULE, and there are only two tiers.
-
-   PARAGRAPHS take the reading measure (~72 characters) — the bio, an abstract,
-   a figure caption. Read line after line, past about 75 characters the eye
-   stops reliably finding the start of the next line, so the cap earns its keep.
-   There are only three of them, and two sit under or beside an image, where a
-   narrower text block is the normal convention anyway.
-
-   EVERYTHING ELSE takes the full column: awards, grants, publication entries,
-   skills lines, roster names, news items, and the experience and teaching
-   bullets. Once those bullets were tightened to a line each, capping them only
-   forced a wrap that was not there — a one-line entry has no return sweep to
-   protect, and the short second line left the column visibly ragged against
-   the full-width heading above it.
-
-   If you add a section: is it a paragraph someone reads through? Add it above.
-   Anything else, add nothing — the column is the default. */
-.abstract p,
-figure.fig figcaption {
-  max-width: none;
-}
-
-/* A skills row is NOT prose. It is a labelled, comma-separated list that gets
-   scanned, so the 65–75 character rule does not apply — and capping it made
-   lines wrap mid-list with half the column empty beside them. */
-.skill-row { max-width: none; }
-
-/* ---------- Typography ---------- */
 a { color: var(--link); text-decoration: none; }
-a:hover { text-decoration: underline; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+/* A link inside a sentence is underlined: its color alone is too close to the text. */
+.statement a, .body p a, .body li a, .pub-venue a { text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.statement a:hover, .body p a:hover, .body li a:hover, .pub-venue a:hover { text-decoration-color: currentColor; }
 
-h1, h2, h3, h4 { color: var(--text); font-weight: 700; letter-spacing: -.015em; }
-
-h2 {
-  font-size: 1.25rem;
-  border-bottom: 1px solid var(--line);
-  margin-top: 2.6rem;
-  margin-bottom: .5rem;
-  padding-bottom: 3px;
-}
-
-p { margin: .4rem 0; }
-
+h1, h2, h3 { margin: 0; color: var(--text); font-family: var(--serif); font-weight: 400; }
+p, ul, figure { margin: 0; }
+strong { font-weight: 600; }
 .muted { color: var(--muted); }
+.arrow { width: .72em; height: .72em; margin-left: .35em; vertical-align: .02em; flex: none; }
 
-/* ---------- Header ---------- */
-header.masthead {
-  display: flex;
-  gap: 2rem;
-  align-items: flex-start;
-  flex-wrap: wrap;
-}
-
-header.masthead img.avatar {
-  width: 250px;
-  height: 375px;         /* 2:3, the source photo's own ratio */
-  object-fit: cover;
-  object-position: 50% 22%;
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-  flex-shrink: 0;
-}
-
-header.masthead .identity { flex: 1 1 340px; }
-
-/* Line spacing here is 1.62 × 17px ≈ 28px, so block margins are 1.75rem (30px)
-   — just over it. At the old .4rem the masthead read as one undifferentiated
-   mass. Raise the line-height and these must follow. */
-header.masthead .identity p {
-  margin: 1.2rem 0 1.75rem;
-  line-height: 1.62;
-}
-
-/* Deliberately NOT bold: the bullets below open with bold labels, and a bold
-   heading over bold labels is four bold things with no hierarchy. Set apart by
-   KIND instead — muted, smaller, letter-spaced caps. */
-header.masthead h1 {
-  margin: 0 0 4px 0;
-  font-size: 1.75rem;
-  line-height: 1.25;
-}
-
-.subtitle {
-  color: var(--muted);
-  padding-bottom: .75rem;
-  margin-bottom: 1.2rem;
-  border-bottom: 1px solid var(--line);
-}
-
-/* The links under the name and in Contact: one outlined box each, icon beside its
-   word (the word says what the Scholar and CV marks are). All boxes look
-   the same; the order says what matters most. */
-.linkrow { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.1rem; font-size: .95rem; }
-.linkrow a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .45em;
-  padding: .5rem .9rem;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--card);
-  color: var(--soft);
-  font-weight: 600;
-  line-height: 1.25;
-  white-space: nowrap;
-}
-.linkrow a:hover { border-color: var(--link); color: var(--link); text-decoration: none; }
-.linkrow a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-.linkrow svg { width: 1.05em; height: 1.05em; flex: none; }
-
-/* ---------- Section jump nav ----------
-   Deliberately muted: this row is a map of the page, not part of the content.
-   The masthead's links sit directly above it in the accent color, so two rows
-   of links never read as the same kind of thing. */
-.sectionnav {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 1.1rem;
-  margin-top: 1.75rem;
-  padding: .55rem 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  font-size: .88rem;
-  line-height: 1.9;
-}
-.sectionnav a { color: var(--muted); }
-.sectionnav a:hover { color: var(--link); }
-
-/* Jumping to a section should not park its heading flush against the edge. */
-section[id], .project[id], .tool[id] { scroll-margin-top: 4.5rem; }
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
-/* ---------- Theme toggle ----------
-   The button carries BOTH labels; CSS shows whichever matches the current
-   theme. That way the right words are on screen before any JavaScript runs,
-   so the label can never flash the wrong state. The text names what you will
-   GET if you click, not what you are looking at now. */
-#theme-toggle {
-  flex: none;
-  padding: .45rem .75rem;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: var(--card);
-  color: var(--muted);
-  font-family: inherit;
-  font-size: .8rem;
-  font-weight: 500;
-  line-height: 1;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: color .15s ease, border-color .15s ease;
-}
-#theme-toggle:hover { color: var(--text); border-color: var(--sep); }
-#theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-
-/* Default (light) shows the "go dark" label; dark shows the "go light" one. */
-#theme-toggle .when-dark { display: none; }
-:root[data-theme="dark"] #theme-toggle .when-light { display: none; }
-:root[data-theme="dark"] #theme-toggle .when-dark { display: inline; }
-
-/* ---------- Generic lists ---------- */
-ul { padding-left: 1.15rem; margin: .5rem 0; }
-li { margin: .3rem 0; }
-
-ul.plain { list-style: none; padding-left: 0; }
-
-/* ---------- Publications ----------
-   Numbered, because the CV numbers them and the two should read the same way —
-   and because a number gives each entry an anchor ("the third one") and tells a
-   reader how many there are without counting. The number also buys a hanging
-   indent for free: a title that wraps lines up under itself instead of running
-   back to the margin, so the eye can see where one entry stops and the next
-   begins. */
-ol.pubs {
-  list-style: decimal;
-  /* Same indent as every other list on the page (1.15rem) plus room for the
-     number. It was 2.1rem, which set the publications further in than anything
-     around them and made the section look like a quotation. */
-  padding-left: 1.5rem;
-  margin: .5rem 0;
-}
-ol.pubs > li { margin: 0 0 1.1rem 0; }
-/* The number is scaffolding, not content: it sits back in the muted ink so it
-   orders the list without competing with the titles. */
-ol.pubs > li::marker { color: var(--muted); font-size: .92rem; }
-
-.pub-title { font-weight: 600; }
-.pub-title a { color: var(--text); }
-.pub-title a:hover { color: var(--link); text-decoration: none; }
-
-.pub-authors { font-size: .92rem; margin-top: .1rem; }
-.pub-venue { color: var(--muted); font-size: .92rem; margin-top: .1rem; }
-.pub-links { font-size: .88rem; margin-top: .25rem; }
-
-.badge {
-  display: inline-block;
-  font-size: .75rem;
-  font-weight: 600;
-  letter-spacing: .02em;
-  text-transform: uppercase;
-  border-radius: 4px;
-  padding: .05rem .4rem;
-  margin-left: .4rem;
-  vertical-align: 1.5px;
-  border: 1px solid currentColor;
-}
-/* Pronounced pastel pills on Clean Soft White (#fcfcfc). Contrast (text on pill):
-   green 4.6:1, amber 4.9:1, blue 5.1:1, neutral 7.7:1 — all pass WCAG AA. */
-.badge-published { color: #15803d; background: #dcfce7; border-color: #4ade80; }
-.badge-review    { color: #a84c08; background: #fef0c3; border-color: #f59e0b; }
-.badge-revision  { color: #a84c08; background: #fef0c3; border-color: #f59e0b; }
-.badge-preprint  { color: #0369a1; background: #daf0fe; border-color: #38bdf8; }
-.badge-prep      { color: var(--muted); background: var(--card); border-color: var(--rule); }
-
-/* Bright inks on al-folio Dark (#1c1c1d). Contrast:
-   green 9.8:1, amber 10.2:1, cyan 6.2:1 — all well past AA. */
-:root[data-theme="dark"] .badge-published { color: #4ade80; background: transparent; border-color: currentColor; }
-:root[data-theme="dark"] .badge-review    { color: #fbbf24; background: transparent; border-color: currentColor; }
-:root[data-theme="dark"] .badge-revision  { color: #fbbf24; background: transparent; border-color: currentColor; }
-:root[data-theme="dark"] .badge-preprint  { color: #29a9cf; background: transparent; border-color: currentColor; }
-:root[data-theme="dark"] .badge-prep      { color: var(--muted); background: transparent; border-color: currentColor; }
-
-/* ---------- Selected research ----------
-   The only section with pictures, so it gets the only card-ish treatment on
-   the page: a figure, a paragraph at reading measure, and links. */
-.project { margin: 1.5rem 0 2rem; }
-.project:first-of-type { margin-top: .75rem; }
-
-.project h3,
-.tool h3 {
-  font-size: 1.05rem;
-  margin: 0 0 .6rem;
-  line-height: 1.35;
-}
-
-
-/* Figures and demos sit centred at 38rem (~646px), not the full column. At
-   full width the beam-solver recording alone filled most of a laptop viewport,
-   which turns a supporting illustration into the whole screen. Every source is
-   far larger than this (1180-1765px wide), so shrinking costs no sharpness —
-   it just stops the media shouting over the text. */
-figure.fig {
-  max-width: 38rem;
-  margin: 1rem auto .8rem;
-}
-figure.fig img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--rule);
-  border-radius: 6px;
-  background: var(--card);
-}
-figure.fig figcaption {
-  color: var(--muted);
-  font-size: .85rem;
-  line-height: 1.45;
-  margin-top: .4rem;
-}
-
-/* The hook is the one line that has to land; the bullets carry the detail.
-   Both stay at reading width — a bullet that wraps stops being scannable. */
-.project .hook {
-  font-size: 1.02rem;
-  margin: 0 0 .5rem;
-}
-ul.points {
-  margin: .35rem 0 .2rem;
-  padding-left: 1.15rem;
-}
-ul.points li {
-  font-size: .95rem;
-  margin: .25rem 0;
-}
-
-/* Headline numbers for work whose figures are not public yet. Text tokens
-   only — a number is not a data series and gets no colour of its own. */
-.stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
-  margin: .8rem 0 .2rem;
-}
-.stat {
-  flex: 1 1 9rem;
-  border: 1px solid var(--rule);
-  border-radius: 6px;
-  background: var(--card);
-  padding: .55rem .75rem;
-}
-.stat-value { font-size: 1.25rem; font-weight: 600; line-height: 1.2; }
-.stat-label { color: var(--muted); font-size: .82rem; margin-top: .15rem; }
-
-/* A hairline between research entries. Sections already announce themselves
-   with a ruled h2 — a second rule between them would make the page look like a
-   spreadsheet — but two projects in a row are long blocks with nothing between
-   them but air, and that is where a reader loses the boundary. */
-.project + .project {
-  border-top: 1px solid var(--line);
-  padding-top: 1.6rem;
-}
-
-/* The featured tool: the video is the argument, the text is the caption. */
-.tool { margin: .75rem 0 1.6rem; }
-.tool-note { font-size: .95rem; margin: .1rem 0 .15rem; }
-/* Same hairline logic as the research entries: two demo blocks in a row need a
-   boundary, the first one does not. */
-.tool + .tool,
-/* and the plain repo list is a peer block, so it gets the same boundary */
-.tool + ul.repos { border-top: 1px solid var(--line); padding-top: 1.6rem; }
-.tool .hook { margin: .2rem 0 .15rem; }
-video.demo {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--rule);
-  border-radius: 6px;
-  background: var(--card);
-}
-
-/* ---------- Code ---------- */
-ul.repos { list-style: none; padding-left: 0; }
-ul.repos > li { margin: 0 0 .9rem 0; }
-
-/* ---------- News ---------- */
-ul.news { list-style: none; padding-left: 0; }
-ul.news li {
-  display: flex;
-  gap: .75rem;
-  align-items: baseline;
-  margin: .45rem 0;
-}
-ul.news .when { color: var(--muted); flex: 0 0 92px; font-size: .92rem; }
-ul.news .what { flex: 1; }
-
-/* ---------- Experience / Education ---------- */
-.entry { margin: .9rem 0; }
-.entry-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  align-items: baseline;
-}
-.entry-role { font-weight: 600; }
-.entry-when { color: var(--muted); font-size: .92rem; white-space: nowrap; }
-.entry-org { color: var(--muted); font-size: .95rem; }
-.entry ul { margin-top: .35rem; }
-.entry ul li { font-size: .95rem; }
-
-/* ---------- Skills ---------- */
-.skill-row { margin: .45rem 0; font-size: .95rem; }
-.skill-row .skill-group { font-weight: 600; }
-
-/* ---------- Paper detail page ----------
-   A paper page is one block of prose, so the WHOLE article shares the
-   reading measure — title, authors, venue, links and abstract all end at
-   the same right edge. Capping only the abstract made it look narrower
-   than the heading above it. */
-.paper { max-width: var(--measure); }
-.paper-back { margin-bottom: 1.5rem; }
-.paper h1 { font-size: 1.5rem; margin: 0 0 .35rem; }
-.paper .abstract p { margin: .8rem 0; }
-.abstract-source { font-size: .85rem; margin-top: 1.25rem; }
-
-/* ---------- CV page ---------- */
-.pagehead { margin-bottom: 1.25rem; }
-.pagehead h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
-.pagehead .muted { font-size: .95rem; max-width: none; }
-
-/* The hand-off at the foot of the homepage. It is the one link on the page
-   that has to be found, so it gets a rule above it and no company. */
-p.cta {
-  margin-top: 2.5rem;
-  padding-top: 1.1rem;
-  border-top: 1px solid var(--line);
-  font-size: 1rem;
-}
-
-/* ---------- Project cards ----------
-   One picture per project, three across on a laptop, two on a tablet, one on a
-   phone. The picture keeps one shape (16:10) so the row reads as a set; the
-   text below takes what it needs and the cards in a row share a height. */
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-  gap: 1.1rem;
-  margin: 1rem 0 1.4rem;
-}
-a.card {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  overflow: hidden;
-  background: var(--card);
-  color: var(--text);
-  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-}
-a.card:hover,
-a.card:focus-visible {
-  text-decoration: none;
-  transform: translateY(-3px);
-  border-color: var(--link);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, .18);
-}
-a.card:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-:root[data-theme="dark"] a.card:hover,
-:root[data-theme="dark"] a.card:focus-visible { box-shadow: 0 10px 26px rgba(0, 0, 0, .45); }
-.card-media {
-  position: relative;
-  display: block;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-bottom: 1px solid var(--rule);
-  background: #fff;
-}
-.card-media img,
-.card-media video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .35s ease, opacity .25s ease;
-}
-.card-media video { opacity: 0; background: #fff; }
-a.card.playing .card-media video { opacity: 1; }
-a.card:hover .card-media img { transform: scale(1.03); }
-.card-body {
-  display: flex;
-  flex-direction: column;
-  gap: .3rem;
-  padding: .75rem .9rem .95rem;
-}
-.card-kind {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: .1rem .5rem;
-  color: var(--muted);
-  font-size: .75rem;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-}
-.card-kind .badge { margin-left: 0; }
-.card-title { font-size: 1rem; font-weight: 600; line-height: 1.3; }
-.card-text { color: var(--soft); font-size: .88rem; line-height: 1.45; }
-#projects p.cta { margin-top: .4rem; padding-top: 0; border-top: 0; }
-/* Phones: the cards become one row that swipes sideways (one card's height,
-   with the next card peeking in), so the sections after them stay close. */
-@media (max-width: 640px) {
-  .cards { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: .8rem;
-    padding: 2px 2px .6rem; margin: 0 -2px; scrollbar-width: thin; overscroll-behavior-x: contain; }
-  .cards a.card { flex: 0 0 82%; scroll-snap-align: start; }
-  .cards a.card:hover, .cards a.card:focus-visible { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  a.card, .card-media img, .card-media video { transition: none; }
-  a.card:hover, a.card:focus-visible { transform: none; }
-  a.card:hover .card-media img { transform: none; }
-}
-
-/* ---------- Footer ---------- */
-footer {
-  margin-top: 3rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: .85rem;
-}
-
-/* ---------- Small screens ---------- */
-@media (max-width: 560px) {
-  :root { font-size: 16px; }
-  .container { padding: 1.5rem 1.15rem 3rem; }
-  header.masthead { gap: 1.25rem; }
-  header.masthead img.avatar { width: 130px; height: 195px; }
-  ul.news li { flex-direction: column; gap: .1rem; }
-  ul.news .when { flex: none; }
-  .entry-head { gap: .2rem; }
-}
-
-/* Title and place: each part carries its dot in the space before it, and that space is cut
-   off at the start of a line. So the dot shows only between two parts on one line, at any
-   width and with any font, and is never left alone at a line end. */
-.subtitle { overflow: hidden; }
-.subtitle .parts { margin-left: -.8em; }
-.subtitle .parts span { display: inline-block; position: relative; padding-left: .8em; }
-.subtitle .parts span::before { content: "\B7"; position: absolute; left: .15em; }
-
-/* Fingers need a taller target than the text of a link. */
-@media (pointer: coarse) {
-  .sectionnav a, .pub-links a { padding: .3rem 0; }
-  .sectionnav { line-height: 1.5; }
-}
-
-/* ---------- Print: give them a clean paper version ---------- */
-@media print {
-  .topbar, .actions, .cite { display: none; }
-  body { background: #fff; color: #000; }
-  a { color: #000; }
-}
-
-/* ---------- Top bar ----------
-   Stays in view on screens tall and wide enough to spare the height. */
-.topbar {
-  z-index: 10;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
-}
-@media (min-width: 700px) and (min-height: 500px) { .topbar { position: sticky; top: 0; } }
-.topbar-in {
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: .55rem 1.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .2rem 1.25rem;
-}
-.brand { color: var(--text); font-weight: 700; margin-right: auto; padding: .3rem 0; }
-.brand:hover { color: var(--link); text-decoration: none; }
-.topnav { display: flex; gap: .2rem 1.25rem; font-size: .92rem; }
-.topnav a { color: var(--muted); padding: .35rem 0; border-bottom: 2px solid transparent; }
-.topnav a:hover { color: var(--text); text-decoration: none; }
-@media (max-width: 760px) {
-  .topbar-in { padding: .5rem 1.15rem .35rem; }
-  .topnav { order: 3; flex: 1 0 100%; justify-content: space-between; }
-  #theme-toggle .tw { display: none; }
-  #theme-toggle { min-width: 2.75rem; min-height: 2.25rem; font-size: 1rem; }
-}
-
-/* ---------- Statement, buttons, contact ---------- */
-header.masthead .identity p.statement {
-  margin: 1.2rem 0;
-  font-size: 1.22rem;
-  font-weight: 600;
-  line-height: 1.42;
-}
-header.masthead .identity p.statement + p { margin-top: 0; }
-.actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.2rem 0 .9rem; }
+/* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: .45em;
-  padding: .55rem 1.05rem;
-  border: 1px solid var(--rule);
+  justify-content: center;
+  min-height: 46px;
+  padding: .7rem 1.4rem;
+  border: 1px solid var(--line-2);
   border-radius: 999px;
-  background: var(--card);
   color: var(--text);
   font-size: .95rem;
   font-weight: 600;
   line-height: 1.2;
+  white-space: nowrap;
 }
 .btn:hover { border-color: var(--link); text-decoration: none; }
-.btn:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-.btn svg { width: 1.05em; height: 1.05em; flex: none; }
-.btn-main { background: var(--link); border-color: var(--link); color: #fff; }
-:root[data-theme="dark"] .btn-main { color: #0d1a1f; }
-.btn-main:hover { filter: brightness(1.08); }
+.btn-main { background: var(--navy); border-color: var(--navy); color: #fff; }
+.btn-main:hover { background: #24496b; border-color: #24496b; }
+.btn-small { min-height: 40px; padding: .5rem 1.1rem; font-size: .88rem; }
+.btn-light { background: #fff; border-color: #fff; color: #18324a; }
+.btn-light:hover { background: #e6ecf0; border-color: #e6ecf0; }
+.btn-line { border-color: var(--on-navy-line); color: #fff; }
+.btn-line:hover { border-color: #fff; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 
-/* ---------- Cite ---------- */
-.cite {
-  font: inherit;
-  color: var(--link);
-  background: none;
-  border: 0;
+/* ---------- Top bar ---------- */
+.topbar {
+  z-index: 10;
+  background: var(--navy);
+  border-bottom: 1px solid var(--on-navy-line);   /* shows where a navy panel slides under the bar */
+}
+.topbar-in {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: .85rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.brand { margin-right: auto; color: var(--on-navy); white-space: nowrap; }
+.brand:hover { text-decoration: none; }
+.brand-name { display: block; font-family: var(--serif); font-size: 1.2rem; line-height: 1.2; }
+.brand-role { display: block; margin-top: 2px; color: var(--on-navy-body); font-size: .84rem; font-weight: 500; line-height: 15px; }   /* never in capitals: they would turn Ph.D. into PH.D. */
+.topnav { display: flex; gap: 1.5rem; font-size: .92rem; font-weight: 500; }
+.topnav a { color: var(--on-navy); padding: .4rem 0; white-space: nowrap; }
+.topbar a:focus-visible, .topbar button:focus-visible { outline-color: var(--on-navy); }
+
+/* The button carries both signs; CSS shows the one for the theme a click will give. */
+#theme-toggle {
+  flex: none;
+  width: 40px;
+  height: 40px;
   padding: 0;
+  border: 1px solid #8ea1b3;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--on-navy);
+  font: 1.05rem/1 var(--sans);
   cursor: pointer;
 }
-.cite:hover { text-decoration: underline; }
-@media (pointer: coarse) { .cite { padding: .3rem 0; } }
+#theme-toggle:hover { border-color: var(--on-navy); }
+#theme-toggle .when-dark { display: none; }
+:root[data-theme="dark"] #theme-toggle .when-light { display: none; }
+:root[data-theme="dark"] #theme-toggle .when-dark { display: inline; }
 
-/* ---------- Enlarge a figure ---------- */
+/* ---------- First screen ---------- */
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;   /* the photo is about as tall as the text beside it */
+  gap: 2rem;
+  align-items: center;
+  padding: 4rem 0 4.5rem;
+}
+.avatar { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 30%; border-radius: 8px; }
+.eyebrow { color: var(--link); font-size: .8rem; font-weight: 600; letter-spacing: .14em; line-height: 1.4; text-transform: uppercase; }
+/* The full name stays on one line on every screen: its size is the width of its
+   column divided by 12.1. The name is at most 11.85 times its font size, in the
+   widest font (Noto Serif, on Android). */
+h1 { font-size: 3.6rem; letter-spacing: -.028em; line-height: 1.05; }
+.masthead h1 { margin-top: 1.25rem; white-space: nowrap; }
+.role { margin-top: 1.35rem; color: var(--link); font-family: var(--serif); font-size: 1.75rem; line-height: 1.2; }
+.place { margin-top: 1.2rem; color: var(--muted); font-weight: 600; }
+/* the two summary sentences always look the same: change them together */
+.statement { margin-top: .9rem; font-size: 1.0625rem; }
+.place + .statement { margin-top: 1.2rem; }
+.masthead .actions { margin-top: 1.7rem; }
+.textlinks { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; margin-top: 1.1rem; font-size: .92rem; font-weight: 600; }
+.textlinks a { padding: .3rem 0; }
+
+/* the top of the Projects page and of the page-not-found page */
+.pagehead { padding: 3.6rem 0 2.6rem; }
+.lead { font-size: 1.125rem; }
+.pagehead .lead { margin-top: 1.1rem; }
+.pagehead .actions { margin-top: 1.7rem; }
+
+/* ---------- Sections: the title on top, its rows under it ---------- */
+section[id], .project[id] { scroll-margin-top: 1rem; }
+section { padding: 3.6rem 0; border-top: 2px solid var(--section); }
+h2 { font-size: 2.5rem; letter-spacing: -.02em; line-height: 1.08; }
+.content { margin-top: 2.875rem; }
+
+/* Navy panels */
+.panel { background: var(--navy); color: var(--on-navy-body); }
+.panel h2, .panel h3 { color: var(--on-navy); }
+.panel a:focus-visible { outline-color: #fff; }
+.topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 8px; padding: 2.6rem 0; }
+.topic { padding: 0 2rem; }
+.topic + .topic { border-left: 1px solid var(--on-navy-line); }
+.topic h3 { margin-bottom: 1em; font-size: 1.5rem; line-height: 1.25; }
+.topic ul { padding-left: 1.1rem; }
+.topic li { margin: .4rem 0; font-size: 1.05rem; line-height: 1.5; }
+.topic li:last-child { margin-bottom: 0; }
+
+/* ---------- Rows: date or label, text, links ---------- */
+.row {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr) 146px;
+  column-gap: 1.25rem;
+  align-items: baseline;   /* the date sits on the same line as the title, in every font */
+  border-top: 1px solid var(--line);
+  padding: 1.45rem 0;
+}
+.row:first-child { border-top: 0; padding-top: 0; }   /* no line under a section title */
+.row:last-child { padding-bottom: 0; }
+/* no links in these: the text runs to the right edge */
+.plain, #experience .row, #education .row, #teaching .row, #mentoring .row, #awards .row, #funding .row { grid-template-columns: 170px minmax(0, 1fr); }
+.when { margin-right: -12px; color: var(--muted); font-size: .92rem; font-weight: 600; line-height: 1.5; white-space: nowrap; }   /* Macs have wider fonts: room for the longest label */
+.plain { padding: 1.05rem 0; }
+.plain .when { line-height: 1.68; }
+
+.row-title { font-size: 1.3rem; letter-spacing: -.008em; line-height: 1.3; }
+.row-title a { color: var(--text); }
+.row-title a:hover { color: var(--link); }
+.org { margin-top: .4rem; font-weight: 600; }
+.pub-authors { margin-top: .5rem; font-size: .97rem; }
+.pub-venue { margin-top: .15rem; color: var(--muted); font-size: .97rem; }
+.row-title + .pub-venue { margin-top: .4rem; }
+.org + .pub-venue { margin-top: .25rem; }
+.body ul { margin-top: .7rem; padding-left: 1.1rem; }
+.body li { margin: .4rem 0; font-size: .97rem; }
+.body li:last-child { margin-bottom: 0; }
+
+.row-links { display: flex; flex-direction: column; align-items: flex-end; font-size: .92rem; font-weight: 600; white-space: nowrap; }
+.row-links a, .cite { padding: .2rem 0; }
+.cite { border: 0; background: none; color: var(--link); font: inherit; cursor: pointer; }
+.cite:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Badges: where an unpublished paper stands ---------- */
+.badge { display: inline-block; margin-left: .5rem; padding: .1rem .5rem; border: 1px solid currentColor; border-radius: 999px; font: 600 .75rem/1.4 var(--sans); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; vertical-align: 3px; }
+.badge-published { color: #15703a; }
+.badge-review, .badge-revision { color: #96470a; }
+.badge-preprint { color: #0a5f94; }
+.badge-prep { color: var(--muted); }
+:root[data-theme="dark"] .badge-published { color: #5fd98a; }
+:root[data-theme="dark"] .badge-review, :root[data-theme="dark"] .badge-revision { color: #f3bf55; }
+:root[data-theme="dark"] .badge-preprint { color: #7cc4ee; }
+/* the space before it is a real one, so a badge that moves to a new line starts at the edge */
+.when .badge, .row-title .badge { margin-left: 0; }
+.when .badge { vertical-align: 1px; }
+.sp { word-spacing: .15em; }
+
+/* ---------- Project cards ----------
+   One picture per project. The picture keeps one shape (16:10) so a row reads as a
+   set; the text below takes what it needs and the cards in a row share a height. */
+.cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.4rem; }
+.card { grid-column: span 2; }
+.card-wide { grid-column: span 3; }
+a.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--card);
+  color: var(--body);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+a.card:hover, a.card:focus-visible {
+  text-decoration: none;
+  transform: translateY(-3px);
+  border-color: var(--section);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .18);
+}
+:root[data-theme="dark"] a.card:hover, :root[data-theme="dark"] a.card:focus-visible { box-shadow: 0 10px 26px rgba(0, 0, 0, .45); }
+.card-media { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line-2); background: #fff; }
+.card-media img, .card-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease, opacity .25s ease; }
+.card-media video { opacity: 0; background: #fff; }
+a.card.playing .card-media video { opacity: 1; }
+a.card:hover .card-media img { transform: scale(1.03); }
+.card-body { display: flex; flex-direction: column; gap: .45rem; padding: 1rem 1.15rem 1.25rem; }
+.card-kind { display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .6rem; color: var(--muted); font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.card-kind .badge { margin: -3px 0; }   /* cards with and without a badge keep the same first line */
+.card-kind .arrow { margin-left: -.3em; }
+.card-title { color: var(--text); font-family: var(--serif); font-size: 1.15rem; line-height: 1.3; }
+.card-wide .card-title { font-size: 1.3rem; }
+.card-text { font-size: .92rem; line-height: 1.5; }
+.cta { margin-top: 1.5rem; font-weight: 600; }
+.cta a { display: inline-block; padding: .3rem 0; }
+@media (prefers-reduced-motion: reduce) {
+  a.card, .card-media img, .card-media video { transition: none; }
+  a.card:hover, a.card:focus-visible, a.card:hover .card-media img { transform: none; }
+}
+
+/* ---------- The Projects page ---------- */
+.sectionnav { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; margin: 2rem 0 2.2rem; font-size: .92rem; font-weight: 600; }
+.sectionnav a { padding: .3rem 0; }
+.project { padding: 2.4rem 0; }
+.project .row-title { font-size: 1.5rem; }
+.body .hook { margin-top: .6rem; color: var(--text); font-size: 1.0625rem; }
+.body .hook + p:not(.pub-venue), .row-title + p:not(.hook) { margin-top: .5rem; font-size: .97rem; }
+.fig { margin-top: 1.4rem; }
+.fig img, video.demo { display: block; width: 100%; height: auto; border: 1px solid var(--line-2); border-radius: 8px; background: var(--card); }
+.fig figcaption { margin-top: .6rem; color: var(--muted); font-size: .88rem; line-height: 1.5; }
+/* Headline numbers, for a project that has results but no public figure. */
+.stats { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.stat { flex: 1 1 9rem; padding: .55rem .75rem; border: 1px solid var(--line-2); border-radius: 8px; background: var(--card); }
+.stat-value { color: var(--text); font-size: 1.25rem; font-weight: 600; line-height: 1.2; }
+.stat-label { margin-top: .15rem; color: var(--muted); font-size: .82rem; }
+
+/* A click on a figure opens it at full size. */
 .zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
-.zoom:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 dialog.lightbox { border: 0; padding: 0; background: none; max-width: 96vw; max-height: 96vh; cursor: zoom-out; }
 dialog.lightbox::backdrop { background: rgba(10, 10, 12, .88); }
 dialog.lightbox img { display: block; max-width: 96vw; max-height: 94vh; width: auto; height: auto; border-radius: 6px; }
 
-/* ---------- firm corners, everywhere ---------- */
-.btn, #theme-toggle { border-radius: 4px; }
-a.card, header.masthead img.avatar, figure.fig img, video.demo { border-radius: 4px; }
-.btn { padding: .6rem 1.15rem; }
-
-/* the name is right below on the home page */
-.home .brand { display: none; }
-.home .topnav { margin-right: auto; }
-
-.container, .topbar-in { max-width: 1120px; }
-header.masthead { gap: 2.5rem; }
-header.masthead img.avatar { width: 220px; height: 330px; }
-header.masthead h1 { font-size: 2.3rem; letter-spacing: -.02em; }
-/* Current Research: one row per topic. The section's own line closes the top. */
-dl.spec { margin: 0; display: grid; grid-template-columns: 12rem 1fr; }
-dl.spec dt, dl.spec dd { margin: 0; padding: .55rem 0; border-bottom: 1px solid var(--line); }
-dl.spec dd:last-child, dl.spec dt:nth-last-child(2) { border-bottom: 0; }
-.home main dl.spec dt:first-child, .home main dl.spec dt:first-child + dd { padding-top: 0; }
-dl.spec dt { font-weight: 600; } dl.spec dd { color: var(--soft); }
-@media (min-width: 900px) {
-  .home main > section { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 2.5rem; border-top: 1px solid var(--line); margin-top: 2.4rem; padding-top: 1.3rem; }
-  .home main > section > * { grid-column: 2; }
-  .home main > section > h2 { grid-column: 1; grid-row: 1 / span 60; align-self: start; position: sticky; top: 4.8rem; margin: 0; padding: 0; border: 0; font-size: 1.15rem; }
-  .home main > section > :nth-child(2) { margin-top: 0; }
+/* ---------- Contact and the last line ----------
+   A navy band from edge to edge of the window, like the top bar. */
+.band { border-top: 0; padding: 2.6rem 0 1.3rem; }
+.band .lead { margin-top: 2.875rem; }
+.mail { margin-top: .5rem; font-size: 1.125rem; }
+.mail a { color: var(--on-navy); text-decoration: underline; text-decoration-color: var(--on-navy-line); text-underline-offset: 3px; }
+.mail a:hover { text-decoration-color: currentColor; }
+.band .actions { margin-top: 2rem; }
+@media screen {
+  .band .actions { display: grid; grid-template-columns: repeat(4, minmax(0, 11rem)); }
+  .band .btn { padding-left: .5rem; padding-right: .5rem; }
 }
-@media (max-width: 560px) { dl.spec { grid-template-columns: 1fr; } dl.spec dt { border: 0; padding-bottom: 0; } dl.spec dd { padding-top: .1rem; } header.masthead img.avatar { width: 130px; height: 195px; } header.masthead h1 { font-size: 1.75rem; } }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1.5rem; margin-top: 2.4rem; padding-top: 1.1rem; border-top: 1px solid var(--on-navy-line); color: var(--on-navy-muted); font-size: .9rem; }
+.band-end { margin-top: 3.6rem; padding: 1.3rem 0; }
+.band-end footer { margin-top: 0; padding-top: 0; border-top: 0; }
 
-/* narrow phones: the four menu links share the row, however wide the font */
-@media (max-width: 420px) { .topnav { gap: .2rem .6rem; font-size: .85rem; } }
-@media (max-width: 345px) { .topnav { flex-wrap: wrap; justify-content: flex-start; } }
-footer span { margin-left: 1.1rem; }
-@media (max-width: 420px) { footer span { display: block; margin: .2rem 0 0; } }
-@media (min-width: 900px) { .home main > section > .entry { margin: 0 0 1.15rem; } }
+/* ---------- Text held on one line (see keepTogether() in build.js) ----------
+   No text-wrap: balance or pretty anywhere: both end lines early and leave a hole
+   at the right on a phone. */
+.nb, .nw { white-space: nowrap; }
+@media (min-width: 860px) { main .nb-wide { white-space: nowrap; } main .cards .nb-wide { white-space: normal; } }
 
-/* phones: menu and theme button share one row; on the narrowest, the name takes the first row */
-@media (min-width: 371px) and (max-width: 760px) {
-  .home .topbar-in { flex-wrap: nowrap; padding-bottom: .5rem; gap: .9rem; }
-  .home .topnav { order: 0; flex: 1 1 auto; max-width: 26rem; }
-  .home #theme-toggle { margin-left: auto; }
+/* ---------- Screens ---------- */
+/* the bar stays in view where there is height to spare */
+@media screen and (min-width: 860px) and (min-height: 560px) {
+  .topbar { position: sticky; top: 0; }
+  section[id], .project[id] { scroll-margin-top: 4rem; }
 }
-@media (max-width: 370px) { .home .brand { display: block; } }
-
-@media (max-width: 560px) { header.masthead { gap: 1.25rem; } }
-
-/* No text-wrap: balance or pretty anywhere. Both end lines early and leave a hole at the right
-   on a phone (his catch, Dec. 22, 2026). keepTogether() in build.js holds short last words. */
-
-/* Keeps a short name such as (I-SMART) from breaking at its hyphen. */
-.nw { white-space: nowrap; }
-#contact p { max-width: none; }
-
-/* tablets: tighter boxes, so all five stay on one row beside the photo */
-@media (min-width: 561px) and (max-width: 900px) { .linkrow { gap: .4rem; font-size: .85rem; } .linkrow a { padding: .55rem .6rem; } }
-/* where five cannot fit: three and two, stretched to the same edge, never one left alone */
-@media (max-width: 560px), (min-width: 641px) and (max-width: 767px) { .linkrow { gap: .5rem; } .linkrow a { flex: 1 1 28%; padding: .6rem .7rem; } }
-@media (max-width: 345px) { .linkrow { font-size: .85rem; } .linkrow a { padding: .65rem .4rem; } }
-@media (max-width: 560px) { #contact .linkrow a:first-child { flex-basis: 100%; } }
-@media (max-width: 760px) { .topnav .wide { display: none; } }
-/* the other pages also carry the name in the bar, so the full menu needs more room there */
-@media (max-width: 999px) { body:not(.home) .topnav .wide { display: none; } }
-
-/* wide screens: the boxes end level with the bottom of the photo, and the gaps above
-   the sentence, the text and the boxes match (margins do not collapse in a flex column) */
-@media (min-width: 900px) {
-  header.masthead .identity { align-self: stretch; display: flex; flex-direction: column; }
-  header.masthead .subtitle { margin-bottom: 0; }
-  header.masthead .identity p.statement, header.masthead .identity p.statement + p { margin: 1.6rem 0 0; }
-  header.masthead .linkrow { margin-top: auto; padding-top: 1.6rem; }
+@media (max-width: 1150px) {
+  .masthead { grid-template-columns: minmax(0, 1fr) 28vw; gap: 3rem; }
+  .masthead h1 { font-size: min(3.6rem, calc((72vw - 96px) / 12.1)); }
+  .role { font-size: 1.55rem; }
+  .statement { font-size: 1.125rem; }
+  .topnav { gap: 1.1rem; }
+  .topnav .wide { display: none; }
+  h2 { font-size: 2.3rem; }
+  .topic { padding: 0 1.4rem; }
+  .org .dot { display: none; }
+  .org .where { display: block; }   /* the place on its own line, so no dot is left at a line end */
+  .topic h3 { font-size: min(1.4rem, calc(((100vw - 48px) / 3 - 45px) / 13)); }   /* one line in three columns */
 }
-/* justified only on long lines: on short ones it would open holes between words */
-@media (min-width: 960px) { header.masthead .identity p.statement + p { text-align: justify; } }
+@media screen and (min-width: 1024px) and (max-width: 1150px) {
+  .topnav { gap: .85rem; font-size: .88rem; }
+  .topnav .wide { display: inline; }
+}
+/* narrower than a laptop: the links go under the paper, so the text keeps its width */
+@media screen and (max-width: 1000px) {
+  .row, .plain, #experience .row, #education .row, #teaching .row, #mentoring .row, #awards .row, #funding .row { grid-template-columns: 170px minmax(0, 1fr); }
+  .row-links { grid-column: 2; flex-flow: row wrap; align-items: baseline; gap: 0 1.3rem; padding-top: .3rem; }
+  .row-links a, .cite { padding: .3rem 0; }
+  .cards { grid-template-columns: 1fr 1fr; }
+  .card, .card-wide { grid-column: auto; }
+  .card-wide .card-title { font-size: 1.15rem; }
+}
+@media screen and (max-width: 859px) {
+  .container { padding: 0 1.25rem; }
+  .topbar-in { flex-wrap: wrap; padding: .75rem 1.25rem .45rem; gap: .35rem .7rem; }
+  .topnav { order: 5; flex: 1 0 100%; justify-content: space-between; max-width: 26rem; gap: .5rem; }
+  .topnav a { padding: .55rem 0; }
+  section { padding: 3rem 0; }
+  .content, .band .lead { margin-top: 2.25rem; }
+  .band { padding: 1.8rem 0 1.1rem; }
+  .band .actions { margin-top: 1.6rem; }
+  footer { margin-top: 1.8rem; }
+  .topics { grid-template-columns: 1fr; padding: .4rem 0; }
+  .topic { padding: 1.4rem 1.5rem; }
+  .topic h3 { font-size: 1.4rem; }
+  .topic + .topic { border-left: 0; border-top: 1px solid var(--on-navy-line); }
+  .pagehead { padding: 2.5rem 0 2.2rem; }
+}
+/* tablets held upright: the photo stays beside the text, the whole menu on its own row */
+@media screen and (min-width: 640px) and (max-width: 859px) {
+  .masthead { grid-template-columns: minmax(0, 1fr) 28vw; gap: 2rem; padding: 2.5rem 0 3rem; align-items: start; }
+  .masthead h1 { font-size: calc((72vw - 72px) / 12.1); }
+  h2 { font-size: min(2.3rem, calc((72vw - 72px) / 13.6)); }   /* never larger than the name */
+  .role { font-size: 1.35rem; }
+  .topnav { max-width: none; justify-content: flex-start; gap: clamp(1rem, 2.6vw, 1.6rem); }
+  .topnav .wide { display: inline; }
+}
+/* phones held sideways: a lower bar, and a photo that fits the height left over */
+@media screen and (min-width: 640px) and (max-height: 480px) {
+  .topbar-in { row-gap: 0; padding-top: .5rem; padding-bottom: .4rem; }
+  .topnav a { padding: .4rem 0; }
+  .masthead { grid-template-columns: minmax(0, 1fr) auto; align-items: start; padding: 1.25rem 0 2.25rem; }
+  .avatar { width: auto; height: calc(100vh - 120px); height: calc(100svh - 120px); min-height: 150px; max-height: 320px; }
+  section { padding: 2rem 0; }
+  .pagehead { padding: 1.5rem 0; }
+  .content, .band .lead { margin-top: 1.5rem; }
+  .band { padding: 1.1rem 0 .6rem; }
+  .band .actions { margin-top: 1rem; }
+  footer { margin-top: .9rem; padding-top: .5rem; }
+}
+@media screen and (min-width: 860px) and (max-height: 480px) { .topics { padding: 1.5rem 0; } }
+/* four Contact buttons still fit in one row here, a little smaller */
+@media screen and (min-width: 640px) and (max-width: 759px) {
+  .band .actions { gap: .6rem; }
+  .band .btn { font-size: .88rem; }
+}
+/* phones */
+@media screen and (max-width: 639px) {
+  /* the name runs across, then the photo beside the title and the links, so the
+     photo shows before any scrolling */
+  .masthead { grid-template-columns: minmax(0, 1fr) 41%; grid-template-rows: repeat(4, auto) 1fr; gap: 0 1rem; align-items: start; padding: 1.9rem 0 2.75rem; }
+  .identity { display: contents; }
+  .identity > * { grid-column: 1 / -1; }
+  .masthead h1 { margin-top: .7rem; font-size: min(2.9rem, calc((100vw - 40px) / 12.1)); line-height: 1.15; }
+  .identity > .role { grid-area: 3 / 1; margin-top: 1rem; font-size: min(1.4rem, calc((100vw - 40px) / 17.6)); line-height: 1.3; }
+  .identity > .place { grid-area: 4 / 1; margin-top: .6rem; font-size: min(1rem, calc((100vw - 40px) / 22)); }
+  .identity > .textlinks { grid-area: 5 / 1; align-self: end; flex-direction: column; gap: 0; margin-top: .6rem; }
+  .avatar { grid-area: 3 / 2 / 6 / 3; justify-self: end; max-width: 172px; margin-top: 1.1rem; }
+  .place + .statement { margin-top: 1.4rem; }
+  .statement { line-height: 1.5; }
+  .masthead .actions { gap: .6rem; margin-top: 1.4rem; }
+  .masthead .actions .btn { flex: 1 1 auto; padding-left: .75rem; padding-right: .75rem; }
+  .textlinks a { padding: .35rem 0; }
+  .topbar .btn-small { display: none; }   /* the same button is right below */
+  h1 { font-size: 2.3rem; }
+  h2 { font-size: min(2.3rem, calc((100vw - 40px) / 13.6)); }   /* never larger than the name */
+  .topic h3 { font-size: min(1.25rem, calc((100vw - 88px) / 13)); }
+  .row { display: block; padding: 1.2rem 0; }
+  .when { margin: 0 0 .25rem; }   /* a date or label stands a little apart from its text */
+  .row-title { margin-top: .4rem; font-size: 1.15rem; line-height: 1.35; letter-spacing: 0; }
+  .pub-authors { margin-top: .6rem; }
+  .project { padding: 1.8rem 0; }
+  .project .row-title { font-size: 1.25rem; }
+  .row-links { margin-bottom: -.25rem; }
+  .row-links a, .cite { padding: .45rem 0; }
+  /* the cards become one row that swipes sideways (one card's height, with the next
+     card peeking in), so the sections after them stay close */
+  .cards { display: flex; gap: .8rem; margin: 0 -2px; padding: 2px 2px .6rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+  .cards a.card { flex: 0 0 82%; scroll-snap-align: start; }
+  .cards a.card:hover, .cards a.card:focus-visible { transform: none; }
+  .cta { margin-top: .8rem; }
+  .sectionnav { margin: 1rem 0 1.6rem; }
+  .band .actions { grid-template-columns: 1fr 1fr; }
+  .band .btn { font-size: min(.95rem, calc((50vw - 44px) / 8.5)); }   /* the longest label fits on every phone */
+  .mail { font-size: min(1.125rem, calc((100vw - 40px) / 14)); }
+  footer { gap: .2rem 1rem; font-size: .82rem; }
+}
+@media screen and (max-width: 420px) {
+  .topnav { font-size: .88rem; }
+  .brand-name { font-size: 1.05rem; }
+}
+@media screen and (max-width: 372px) {
+  .brand-role { display: none; }
+  .brand-name { padding: .6rem 0; font-size: .95rem; }
+  .topbar-in { gap: .35rem .45rem; }
+}
+@media screen and (max-width: 345px) { .topnav { gap: .3rem; font-size: .82rem; } }
 
-/* one row of five under the name: equal boxes that end where the text ends */
-@media (min-width: 561px) and (max-width: 640px), (min-width: 768px) { header.masthead .linkrow a { flex: 1 1 0; justify-content: center; } }
-@media (min-width: 561px) { #contact .linkrow a { flex: 1 1 0; justify-content: center; } }
-
-/* no text ends with one word alone on its last line; short titles split into even lines */
-/* a long title wraps beside its date, so every date stays at the right edge */
-@media (min-width: 561px) { .entry-head { flex-wrap: nowrap; } }
-.nb { white-space: nowrap; }
-@media (min-width: 700px) { main > section > :not(.cards) .nb-wide { white-space: nowrap; } }
+/* ---------- Print: a clean paper version ---------- */
+@media print {
+  :root, :root[data-theme="dark"] {
+    --bg: #fff; --card: #fff; --text: #000; --body: #000; --muted: #444; --line: #ccc; --line-2: #999;
+    --link: #000; --section: #666; --navy: #fff; --on-navy: #000; --on-navy-body: #000; --on-navy-line: #ccc; --on-navy-muted: #444;
+    color-scheme: light;
+    font-size: 9.5pt;
+    line-height: 1.4;
+  }
+  .topbar, .actions, .textlinks, .arrow, .cta, .sectionnav, .cite, .card-text, .card video { display: none; }
+  .container { max-width: none; padding: 0; }
+  .masthead { grid-template-columns: 1fr 110px; gap: 1.5rem; padding: 0 0 1rem; align-items: start; }
+  .masthead h1, h1 { margin-top: .3rem; font-size: 22pt; }
+  .role { font-size: 13pt; margin-top: .4rem; }
+  .place, .place + .statement, .statement { margin-top: .3rem; font-size: 10pt; }
+  .pagehead { padding: 0 0 1rem; }
+  section { padding: .75rem 0; border-top-width: 1px; }
+  h2 { font-size: 15pt; break-after: avoid; }
+  .content, .band .lead, .band .actions { margin-top: .5rem; }
+  .topics { padding: 0; }
+  .topic { padding: 0 1rem 0 0; }
+  .topic + .topic { padding-left: 1rem; }
+  .topic h3, .row-title, .project .row-title { font-size: 11.5pt; }
+  .topic h3 { margin-bottom: .2rem; }
+  .topic ul { padding-left: 1.4rem; }
+  .topic li { margin: 0; font-size: 10pt; }
+  .cards { grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+  .card, .card-wide { grid-column: auto; break-inside: avoid; }
+  .card-body { padding: .3rem .5rem .5rem; gap: .1rem; }
+  .card-kind .badge { margin: 0; }
+  .card-title, .card-wide .card-title { font-size: 9.5pt; }
+  .row { padding: .45rem 0; break-inside: avoid; }
+  .row, .plain, #experience .row, #education .row, #teaching .row, #mentoring .row, #awards .row, #funding .row { grid-template-columns: 130px 1fr; }
+  .row-links { grid-column: 2; flex-direction: row; gap: 1rem; }
+  .body li { margin: .15rem 0; }
+  .fig { max-width: 11cm; }
+  .band { padding: .75rem 0; border-top: 1px solid var(--section); break-inside: avoid; }   /* Contact and the last line stay on one page */
+  .lead, .mail { font-size: 10pt; }
+  footer { margin-top: .6rem; padding-top: .3rem; }
+  a { color: #000; }
+}

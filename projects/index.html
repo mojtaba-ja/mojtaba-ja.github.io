@@ -28,7 +28,7 @@
 
     <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon.png?v=98e14004" />
     <link rel="apple-touch-icon" href="../assets/favicon.png?v=98e14004" />
-    <link rel="stylesheet" href="../assets/style.css?v=76c76752" />
+    <link rel="stylesheet" href="../assets/style.css?v=1d496a94" />
 
     <script type="application/ld+json">
 {
@@ -95,7 +95,7 @@
 
   <body id="top">
     <div class="topbar"><div class="topbar-in">
-      <a class="brand" href="../">Mojtaba Jafarian Abyaneh</a>
+      <a class="brand" href="../"><span class="brand-name">Mojtaba Jafarian Abyaneh</span><span class="brand-role">Ph.D. Candidate</span></a>
       <nav class="topnav" aria-label="Main">
         <a class="wide" href="../#research">Research</a>
         <a href="../#projects">Projects</a>
@@ -106,19 +106,20 @@
         <a href="../#contact">Contact</a>
       </nav>
       <button id="theme-toggle" type="button">
-        <span class="when-dark">&#9728;&#65038;<span class="tw"> Light Mode</span></span>
-        <span class="when-light">&#9789;<span class="tw"> Dark Mode</span></span>
+        <span class="when-dark">&#9728;&#65038;</span><span class="when-light">&#9789;&#65038;</span>
       </button>
+      <a class="btn btn-light btn-small" href="../assets/cv.pdf" target="_blank" rel="noopener">View CV</a>
     </div></div>
-    <main class="container">
+    <main>
+<div class="container">
 
     <header class="pagehead">
       <h1>Projects</h1>
-      <p class="muted">Hurricane wind simulation, deep learning for transportation,
+      <p class="lead">Hurricane wind simulation, deep learning for transportation,
         and <span class="nb">open-source</span> engineering tools.</p>
     </header>
 <div class="cards">
-      <a class="card" href="#hurricane-streets">
+      <a class="card card-wide" href="#hurricane-streets">
         <span class="card-media">
           <img src="../assets/img/thumbs/wind-street.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"><video class="card-video" src="../assets/img/wind-street-card.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
         </span>
@@ -128,7 +129,7 @@
           <span class="card-text">Storm simulations on 3D city models of Brickell show which streets become dangerous to walk&nbsp;in.</span>
         </span>
       </a>
-      <a class="card" href="#tower-wind-loads">
+      <a class="card card-wide" href="#tower-wind-loads">
         <span class="card-media">
           <img src="../assets/img/thumbs/wind-tower.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"><video class="card-video" src="../assets/img/wind-tower-card.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
         </span>
@@ -165,7 +166,7 @@
         <span class="card-body">
           <span class="card-kind">Research<span class="badge badge-prep">In&nbsp;Prep</span></span>
           <span class="card-title">Every trip in a city, from a small&nbsp;sample</span>
-          <span class="card-text">Surveys record only a few trips. This method estimates the rest, for every pair of&nbsp;neighborhoods.</span>
+          <span class="card-text">Surveys record only a few trips. This method estimates the rest, for every pair of neighborhoods.</span>
         </span>
       </a>
       <a class="card" href="#bike-od">
@@ -183,9 +184,9 @@
           <img src="../assets/img/thumbs/steel-bridge-2027.jpg" alt="" width="800" height="500" loading="lazy" decoding="async"><video class="card-video" src="../assets/img/steel-bridge-demo.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
         </span>
         <span class="card-body">
-          <span class="card-kind">Team website&nbsp;&#8599;</span>
+          <span class="card-kind">Team website<svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8"/></svg></span>
           <span class="card-title">FAU Steel Bridge&nbsp;2027</span>
-          <span class="card-text">The team's bridge in interactive 3D: every tube at true size, the bridge under load, and the&nbsp;connections.</span>
+          <span class="card-text">The team's bridge in interactive 3D: every tube at true size, the bridge under load, and the connections.</span>
         </span>
       </a>
       <a class="card" href="#interactive-2d-beam-solver">
@@ -198,120 +199,148 @@
           <span class="card-text">Drag supports and loads onto a beam. Shear, moment and deflection update&nbsp;live.</span>
         </span>
       </a></div>
-<nav class="sectionnav" aria-label="Sections"><a href="#research">Research</a>&nbsp;<a href="#code">Code</a></nav>
-<section id="research"><h2>Selected&nbsp;Research</h2>
-      <article class="project" id="hurricane-streets">
-        <h3>Hurricane wind at street level in&nbsp;Miami<span class="badge badge-prep">In&nbsp;Prep</span></h3>
-        <p class="hook">In a hurricane, some streets become far more dangerous than others. Storm simulations on 3D models of the real city show&nbsp;where.</p>
-        <ul class="points"><li><strong>Place and storm:</strong> Brickell, Miami's <span class="nb">high-rise</span> district, at the peak wind of Hurricane Irma&nbsp;<span class="nb">(2017).</span></li><li><strong>Question:</strong> how detailed must a 3D city model be before its map of pedestrian wind hazard can be&nbsp;trusted?</li><li><strong>Tools:</strong> OpenFOAM, photorealistic 3D tiles, airborne LiDAR and FAU's computing cluster.</li><li>With J.&nbsp;Jang, D.&nbsp;Smith and&nbsp;J.&nbsp;Lalla.</li></ul>
-        
-        <figure class="fig">
+<nav class="sectionnav" aria-label="Sections"><a href="#research">Research</a><a href="#code">Code</a></nav>
+<section id="research"><h2>Selected&nbsp;Research</h2><div class="content">
+      <article class="row project" id="hurricane-streets">
+        <div class="when"><span class="badge badge-prep">In&nbsp;Prep</span></div>
+        <div class="body">
+          <h3 class="row-title">Hurricane wind at street level in&nbsp;Miami</h3>
+          <p class="hook">In a hurricane, some streets become far more dangerous than others. Storm simulations on 3D models of the real city show&nbsp;where.</p>
+          <ul><li><strong>Place and storm:</strong> Brickell, Miami's <span class="nb">high-rise</span> district, at the peak wind of Hurricane Irma&nbsp;<span class="nb">(2017).</span></li><li><strong>Question:</strong> how detailed must a 3D city model be before its map of pedestrian wind hazard can be&nbsp;trusted?</li><li><strong>Tools:</strong> OpenFOAM, photorealistic 3D tiles, airborne LiDAR and FAU's computing cluster.</li><li>With J.&nbsp;Jang, D.&nbsp;Smith and&nbsp;J.&nbsp;Lalla.</li></ul>
+          
+          <figure class="fig">
           <video class="demo" src="../assets/img/wind-street-demo.mp4" poster="../assets/img/wind-street-poster.jpg" data-small="../assets/img/wind-street-card.mp4" data-small-poster="../assets/img/thumbs/wind-street.jpg"
             width="1280" height="800" aria-label="Animation: thin lines of air, colored by wind speed, run between the buildings of Brickell seen from above. The air is slow behind the towers and fast along the open streets."
             controls muted loop playsinline preload="none"></video>
           <figcaption>Wind near the ground in Brickell, seen from above, at twice real speed. Wind: OpenFOAM simulation. City: <span class="nb">Miami-Dade</span> County LiDAR survey,&nbsp;2021.</figcaption>
         </figure>
-        
+          
+        </div>
         
       </article>
-      <article class="project" id="tower-wind-loads">
-        <h3>Hurricane wind loads on <span class="nb">high-rise</span> buildings<span class="badge badge-prep">In&nbsp;Prep</span></h3>
-        <p class="hook">Facades fail in short, strong gusts. We simulate the storm over a whole district, moment by moment, to follow the pressure on each&nbsp;tower.</p>
-        <ul class="points"><li><strong>Question:</strong> how much wind load does a tower really feel when it stands among its&nbsp;neighbors?</li><li><strong>Why it matters:</strong> a broken facade lets wind and rain into the building and drops debris on the&nbsp;street.</li><li><strong>Tools:</strong> <span class="nb">detached-eddy</span> simulation in OpenFOAM on 3D city models, run on FAU's computing cluster.</li><li>With&nbsp;J.&nbsp;Jang.</li></ul>
-        
-        <figure class="fig">
+      <article class="row project" id="tower-wind-loads">
+        <div class="when"><span class="badge badge-prep">In&nbsp;Prep</span></div>
+        <div class="body">
+          <h3 class="row-title">Hurricane wind loads on <span class="nb">high-rise</span> buildings</h3>
+          <p class="hook">Facades fail in short, strong gusts. We simulate the storm over a whole district, moment by moment, to follow the pressure on each&nbsp;tower.</p>
+          <ul><li><strong>Question:</strong> how much wind load does a tower really feel when it stands among its&nbsp;neighbors?</li><li><strong>Why it matters:</strong> a broken facade lets wind and rain into the building and drops debris on the&nbsp;street.</li><li><strong>Tools:</strong> <span class="nb">detached-eddy</span> simulation in OpenFOAM on 3D city models, run on FAU's computing cluster.</li><li>With&nbsp;J.&nbsp;Jang.</li></ul>
+          
+          <figure class="fig">
           <video class="demo" src="../assets/img/wind-tower-demo.mp4" poster="../assets/img/wind-tower-poster.jpg" data-small="../assets/img/wind-tower-card.mp4" data-small-poster="../assets/img/thumbs/wind-tower.jpg"
             width="1280" height="800" aria-label="Animation: the view turns slowly around the tallest tower of the study area while lines of air, colored by wind speed, speed up at its corners and slow down behind it."
             controls muted loop playsinline preload="none"></video>
           <figcaption>The storm around the tallest tower of the study area, shown in real time. Wind: OpenFOAM simulation. City: <span class="nb">Miami-Dade</span> County LiDAR survey,&nbsp;2021.</figcaption>
         </figure>
-        
+          
+        </div>
         
       </article>
-      <article class="project" id="sipt">
-        <h3>Predicting how road users react to each&nbsp;other<span class="badge badge-review">Under&nbsp;Review</span></h3>
-        <p class="hook">Road users react to each other, yet many models predict each one alone. SIPT predicts everyone at the intersection together.</p>
-        <ul class="points"><li><strong>Place:</strong> a New&nbsp;York City intersection, filmed from above by the COSMOS testbed at Columbia University.</li><li><strong>Idea:</strong> a Transformer that considers each road user's neighbors before it predicts the next few&nbsp;seconds.</li><li><strong>Why it matters:</strong> an early warning can help prevent a crash between a turning car and a person in the&nbsp;crosswalk.</li><li>With J.&nbsp;Jang, A.&nbsp;W.&nbsp;Smyth and M.&nbsp;K.&nbsp;Turkcan.</li></ul>
-        
-        <figure class="fig">
+      <article class="row project" id="sipt">
+        <div class="when"><span class="badge badge-review">Under&nbsp;Review</span></div>
+        <div class="body">
+          <h3 class="row-title">Predicting how road users react to each&nbsp;other</h3>
+          <p class="hook">Road users react to each other, yet many models predict each one alone. SIPT predicts everyone at the intersection together.</p>
+          <ul><li><strong>Place:</strong> a New&nbsp;York City intersection, filmed from above by the COSMOS testbed at Columbia University.</li><li><strong>Idea:</strong> a Transformer that considers each road user's neighbors before it predicts the next few&nbsp;seconds.</li><li><strong>Why it matters:</strong> an early warning can help prevent a crash between a turning car and a person in the&nbsp;crosswalk.</li><li>With J.&nbsp;Jang, A.&nbsp;W.&nbsp;Smyth and M.&nbsp;K.&nbsp;Turkcan.</li></ul>
+          
+          <figure class="fig">
           <video class="demo" src="../assets/img/sipt-demo.mp4" poster="../assets/img/sipt-poster.jpg" data-small="../assets/img/sipt-card.mp4" data-small-poster="../assets/img/thumbs/sipt.jpg"
             width="1280" height="800" aria-label="Animation: cars and pedestrians cross an intersection seen from above. White lines show the motion the model observed, orange lines its prediction, and blue lines what really happened."
             controls muted loop playsinline preload="none"></video>
           <figcaption>What the model observed, what it predicted, and what really happened, in scenes it had never seen. Cars and people are drawn as symbols. Data: COSMOS testbed, Columbia University.</figcaption>
         </figure>
-        
+          
+        </div>
         
       </article>
-      <article class="project" id="lidar-transformer">
-        <h3>Predicting where people and cars go next, from raw&nbsp;LiDAR<span class="badge badge-published">Published</span></h3>
-        <p class="hook">A Transformer trained on roadside LiDAR forecasts the next few seconds of movement for every road user at an&nbsp;intersection.</p>
-        <ul class="points"><li>12,390+ trajectories of vehicles, pedestrians and cyclists, from one Ouster OS1 LiDAR at a West Palm Beach intersection.</li><li><strong>15.24% lower displacement error</strong> than an LSTM baseline, and it converges&nbsp;faster.</li><li>One pipeline from raw point cloud to object detection, curation and <span class="nb-wide">geo-referenced</span> prediction.</li></ul>
-        
-        <figure class="fig">
+      <article class="row project" id="lidar-transformer">
+        <div class="when"><span class="badge badge-published">Published</span></div>
+        <div class="body">
+          <h3 class="row-title">Predicting where people and cars go next, from raw&nbsp;LiDAR</h3>
+          <p class="hook">A Transformer trained on roadside LiDAR forecasts the next few seconds of movement for every road user at an intersection.</p>
+          <ul><li>12,390+ trajectories of vehicles, pedestrians and cyclists, from one Ouster OS1 LiDAR at a West Palm Beach intersection.</li><li><strong>15.24% lower displacement error</strong> than an LSTM baseline, and it converges&nbsp;faster.</li><li>One pipeline from raw point cloud to object detection, curation and <span class="nb-wide">geo-referenced</span> prediction.</li></ul>
+          
+          <figure class="fig">
           <video class="demo" src="../assets/img/lidar-demo.mp4" poster="../assets/img/lidar-poster.jpg" data-small="../assets/img/lidar-card.mp4" data-small-poster="../assets/img/thumbs/lidar.jpg"
             width="1280" height="800" aria-label="Animation: pedestrians and cars tracked by a roadside LiDAR move along Clematis Street, West Palm Beach, on an aerial photo. White lines show the observed paths and orange lines the predicted paths."
             controls muted loop playsinline preload="none"></video>
           <figcaption>People and cars tracked by the LiDAR on Clematis Street, at three times real speed, with the model's forecast of the next 8 seconds. Aerial photo: Palm Beach&nbsp;County.</figcaption>
         </figure>
-        
-        <div class="pub-links"><a href="https://doi.org/10.1109/OJITS.2025.3640002" target="_blank" rel="noopener noreferrer">Paper</a><span class="sep">&nbsp;&middot; </span><a href="https://github.com/mojtaba-ja/transformer-eth-wpbl" target="_blank" rel="noopener noreferrer">Code</a></div>
+          
+        </div>
+        <div class="row-links"><a href="https://doi.org/10.1109/OJITS.2025.3640002" target="_blank" rel="noopener noreferrer">Paper<svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8"/></svg></a><a href="https://github.com/mojtaba-ja/transformer-eth-wpbl" target="_blank" rel="noopener noreferrer">Code<svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8"/></svg></a></div>
       </article>
-      <article class="project" id="travel-demand">
-        <h3>Every trip in a city, from a small&nbsp;sample<span class="badge badge-prep">In&nbsp;Prep</span></h3>
-        <p class="hook">Surveys and sensors record only a small share of the trips people make. This method estimates the rest, for every pair of&nbsp;neighborhoods.</p>
-        <ul class="points"><li><strong>Question:</strong> how few recorded trips are enough to recover a city's full <span class="nb-wide">origin-destination</span> table?</li><li><strong>Why it matters:</strong> these tables decide where roads, transit and bike lanes go, and full surveys are rare and&nbsp;expensive.</li><li><strong>Test case:</strong> public <span class="nb">bike-share</span> records, where every trip is known, so each estimate can be&nbsp;checked.</li><li>With&nbsp;J.&nbsp;Jang.</li></ul>
-        
-        <figure class="fig">
+      <article class="row project" id="travel-demand">
+        <div class="when"><span class="badge badge-prep">In&nbsp;Prep</span></div>
+        <div class="body">
+          <h3 class="row-title">Every trip in a city, from a small&nbsp;sample</h3>
+          <p class="hook">Surveys and sensors record only a small share of the trips people make. This method estimates the rest, for every pair of neighborhoods.</p>
+          <ul><li><strong>Question:</strong> how few recorded trips are enough to recover a city's full <span class="nb-wide">origin-destination</span> table?</li><li><strong>Why it matters:</strong> these tables decide where roads, transit and bike lanes go, and full surveys are rare and&nbsp;expensive.</li><li><strong>Test case:</strong> public <span class="nb">bike-share</span> records, where every trip is known, so each estimate can be&nbsp;checked.</li><li>With&nbsp;J.&nbsp;Jang.</li></ul>
+          
+          <figure class="fig">
           <video class="demo" src="../assets/img/travel-demand-demo.mp4" poster="../assets/img/travel-demand-poster.jpg" data-small="../assets/img/travel-demand-card.mp4" data-small-poster="../assets/img/thumbs/travel-demand.jpg"
             width="1280" height="800" aria-label="Animation: two maps of Hoboken and Jersey City fill up during one day. The left map shows the few trips a survey of 1 in 50 would record, the right map shows every bike trip between stations."
             controls muted loop playsinline preload="none"></video>
           <figcaption>One day of bike trips in Hoboken and Jersey City: what a <span class="nb">1-in-50</span> survey sees, and every trip. Trip data: Citi Bike. Map data: &copy; OpenStreetMap contributors.</figcaption>
         </figure>
-        
+          
+        </div>
         
       </article>
-      <article class="project" id="bike-od">
-        <h3><span class="nb">Long-term</span> <span class="nb-wide">origin-destination</span> demand forecasting<span class="badge badge-preprint">Preprint</span></h3>
-        <p class="hook">Agencies plan infrastructure on <span class="nb">multi-year</span> capital cycles, yet <span class="nb-wide">origin-destination</span> matrices come from costly, temporally coarse surveys. A spatial graph network forecasts <span class="nb-wide">station-to-station</span> demand from public&nbsp;data.</p>
-        <ul class="points"><li>Forecasts <strong><span class="nb-wide">origin-destination</span> flows</strong> between every station pair with a spatial graph convolutional network.</li><li>Public data only (trip records, census, OpenStreetMap), so an agency with no data budget can run&nbsp;it.</li><li><span class="nb">Morning-peak</span> flows mapped by <span class="nb">land-use</span> zone in GIS for the Jersey City Citi Bike&nbsp;network.</li></ul>
-        
-        <figure class="fig">
+      <article class="row project" id="bike-od">
+        <div class="when"><span class="badge badge-preprint">Preprint</span></div>
+        <div class="body">
+          <h3 class="row-title"><span class="nb">Long-term</span> <span class="nb-wide">origin-destination</span> demand forecasting</h3>
+          <p class="hook">Agencies plan infrastructure on <span class="nb">multi-year</span> capital cycles, yet <span class="nb-wide">origin-destination</span> matrices come from costly, temporally coarse surveys. A spatial graph network forecasts <span class="nb-wide">station-to-station</span> demand from public&nbsp;data.</p>
+          <ul><li>Forecasts <strong><span class="nb-wide">origin-destination</span> flows</strong> between every station pair with a spatial graph convolutional network.</li><li>Public data only (trip records, census, OpenStreetMap), so an agency with no data budget can run&nbsp;it.</li><li><span class="nb">Morning-peak</span> flows mapped by <span class="nb">land-use</span> zone in GIS for the Jersey City Citi Bike&nbsp;network.</li></ul>
+          
+          <figure class="fig">
           <video class="demo" src="../assets/img/bike-od-demo.mp4" poster="../assets/img/bike-od-poster.jpg" data-small="../assets/img/bike-od-card.mp4" data-small-poster="../assets/img/thumbs/bike-od.jpg"
             width="1280" height="800" aria-label="Animation: a map of bike trips between stations in Jersey City and Hoboken grows and shrinks month by month, next to a curve of the monthly number of trips from 2021 to 2026."
             controls muted loop playsinline preload="none"></video>
           <figcaption>Bike trips between stations, month by month, January 2021 to November 2026. Trip data: Citi Bike. Map data: &copy; OpenStreetMap contributors.</figcaption>
         </figure>
-        <figure class="fig">
+          <figure class="fig">
           <button type="button" class="zoom" aria-label="Enlarge figure"><img src="../assets/img/bikeshare-od-flows.jpg" alt="Map of Jersey City and Hoboken with curved lines between bike-share stations, thickness and color showing the strength of morning-peak origin–destination flows." width="1375" height="978" loading="lazy" decoding="async"></button>
           <figcaption><span class="nb">Morning-peak</span> <span class="nb-wide">origin–destination</span> flows across the Jersey City Citi Bike network,
         with stations colored by <span class="nb">land-use</span>&nbsp;zone.</figcaption>
         </figure>
-        <div class="pub-links"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5801889" target="_blank" rel="noopener noreferrer">SSRN&nbsp;preprint</a></div>
-      </article></section>
-<section id="code"><h2>Code</h2>
-      <article class="tool" id="interactive-2d-beam-solver">
-        <h3>Interactive 2D Beam&nbsp;Solver</h3>
-        <p class="hook">Drag supports and loads onto a beam. Shear, moment and deflection update&nbsp;live.</p>
-        <div class="tool-note">A teaching tool for structural analysis: indeterminate beams, 7 support types, 14 worked&nbsp;examples.</div>
-        <div class="pub-venue">One HTML file&nbsp;&middot; no dependencies&nbsp;&middot; works&nbsp;offline</div>
-        <figure class="fig">
-          <video class="demo" src="../assets/img/beam-solver-demo.mp4" poster="../assets/img/beam-solver-poster.jpg"
+        </div>
+        <div class="row-links"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5801889" target="_blank" rel="noopener noreferrer">SSRN preprint<svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8"/></svg></a></div>
+      </article></div></section>
+<section id="code"><h2>Code</h2><div class="content">
+      <article class="row project" id="interactive-2d-beam-solver">
+        <div class="when">JavaScript</div>
+        <div class="body">
+          <h3 class="row-title">Interactive 2D Beam&nbsp;Solver</h3>
+          <p class="hook">Drag supports and loads onto a beam. Shear, moment and deflection update&nbsp;live.</p>
+          <p>A teaching tool for structural analysis: indeterminate beams, 7 support types, 14 worked&nbsp;examples.</p>
+          <p class="pub-venue">One HTML file&nbsp;&middot; no dependencies&nbsp;&middot; works&nbsp;offline</p>
+          <figure class="fig">
+            <video class="demo" src="../assets/img/beam-solver-demo.mp4" poster="../assets/img/beam-solver-poster.jpg"
             width="1180" height="970" aria-label="Screen recording: a support is dragged along a beam to create an overhang, a point load is dropped on, and a section marker sweeps across the shear, moment and deflection diagrams as they update."
             controls muted loop playsinline preload="none"></video>
-        </figure>
-        <div class="pub-links"><a href="https://mojtaba-ja.github.io/interactive-2d-beam-solver/" target="_blank" rel="noopener noreferrer">Try&nbsp;it</a><span class="sep">&nbsp;&middot; </span><a href="https://github.com/mojtaba-ja/interactive-2d-beam-solver" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-      </article><ul class="repos">
-        <li>
-          <div class="pub-title"><a href="https://github.com/mojtaba-ja/transformer-eth-wpbl" target="_blank" rel="noopener noreferrer"><span class="nb-wide">transformer-eth-wpbl</span></a></div>
-          <div class="pub-authors">LSTM vs. Transformer trajectory prediction on LiDAR and ETH/UCY, the code behind the IEEE&nbsp;<span class="nb">OJ-ITS</span>&nbsp;paper.</div>
-          <div class="pub-venue">Python</div>
-        </li>
-        <li>
-          <div class="pub-title"><a href="https://github.com/mojtaba-ja/beam-segmentation-dataset-pipeline" target="_blank" rel="noopener noreferrer"><span class="nb-wide">beam-segmentation-dataset-pipeline</span></a></div>
-          <div class="pub-authors">Turns beam experiment photos into annotated ML datasets: calibration, segmentation, perspective correction.</div>
-          <div class="pub-venue">Python</div>
-        </li></ul></section>
-<footer>&copy; 2026 Mojtaba Jafarian Abyaneh<span>Updated December 2026</span></footer>
+          </figure>
+        </div>
+        <div class="row-links"><a href="https://mojtaba-ja.github.io/interactive-2d-beam-solver/" target="_blank" rel="noopener noreferrer">Try it<svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8"/></svg></a><a href="https://github.com/mojtaba-ja/interactive-2d-beam-solver" target="_blank" rel="noopener noreferrer">GitHub<svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8"/></svg></a></div>
+      </article>
+      <article class="row project">
+        <div class="when">Python</div>
+        <div class="body">
+          <h3 class="row-title"><a href="https://github.com/mojtaba-ja/transformer-eth-wpbl" target="_blank" rel="noopener noreferrer"><span class="nb-wide">transformer-eth-wpbl</span></a></h3>
+          <p>LSTM vs. Transformer trajectory prediction on LiDAR and ETH/UCY, the code behind the IEEE&nbsp;<span class="nb">OJ-ITS</span>&nbsp;paper.</p>
+        </div>
+        <div class="row-links"><a href="https://github.com/mojtaba-ja/transformer-eth-wpbl" target="_blank" rel="noopener noreferrer">GitHub<svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8"/></svg></a></div>
+      </article>
+      <article class="row project">
+        <div class="when">Python</div>
+        <div class="body">
+          <h3 class="row-title"><a href="https://github.com/mojtaba-ja/beam-segmentation-dataset-pipeline" target="_blank" rel="noopener noreferrer"><span class="nb-wide">beam-segmentation-dataset-pipeline</span></a></h3>
+          <p>Turns beam experiment photos into annotated ML datasets: calibration, segmentation, perspective correction.</p>
+        </div>
+        <div class="row-links"><a href="https://github.com/mojtaba-ja/beam-segmentation-dataset-pipeline" target="_blank" rel="noopener noreferrer">GitHub<svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8"/></svg></a></div>
+      </article></div></section>
+</div>
+<div class="panel band band-end"><div class="container"><footer>&copy; 2026 Mojtaba Jafarian Abyaneh<span>Updated December&nbsp;2026</span></footer></div></div>
     </main>
     <script src="../assets/site.js?v=d5a10c5c"></script>
   </body>

@@ -107,22 +107,18 @@ const paragraphs = (text) =>
     .map((p) => `<p>${p}</p>`)
     .join("");
 
-/* Link icons, inline so the page still has zero external requests. Keyed by the
-   link's own name in data.js — a link with no matching icon just renders its
-   label, so adding a link never breaks the row. Icons are decorative: the label
-   is always there beside them, which is what keeps the row readable for anyone
-   who does not recognise a given mark (Scholar and ORCID especially). */
-const ICONS = {
-  Email: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>`,
-  Scholar: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5-10-5Z"/><path d="M6 11.5V17c0 1.3 2.7 2.5 6 2.5s6-1.2 6-2.5v-5.5"/></svg>`,
-  GitHub: `<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>`,
-  LinkedIn: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.22 8.98h4.56V24H.22V8.98Zm7.9 0h4.37v2.05h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.47 3.04 5.47 7V24h-4.56v-7.38c0-1.76-.03-4.02-2.45-4.02-2.45 0-2.83 1.92-2.83 3.9V24H8.12V8.98Z"/></svg>`,
-  CV: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg>`,
-};
+/* A link that leaves the site opens in its own tab and carries this small arrow. */
+const ARROW = `<svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8"/></svg>`;
+const urlOf = (name) => D.links.find((l) => l.name === name).url;
+const outLink = (url, label, cls) =>
+  `<a${cls ? ` class="${cls}"` : ""} href="${url}" target="_blank" rel="noopener noreferrer">${label}${ARROW}</a>`;
+/* The PDF opens in its own tab: reading it should never cost a visitor the page. */
+const cvLink = (base, cls) =>
+  `<a class="${cls}" href="${base}${urlOf("CV")}" target="_blank" rel="noopener">View CV</a>`;
 
 /* ---- Section renderers ------------------------------------ */
 /* The bar at the top of every page: the name, the few sections a visitor looks
-   for, in the order they come on the page, and the theme button. Every item jumps
+   for, in the order they come on the page, the theme button and the CV. Every item jumps
    to its section on the home page. `home` is "" there and the way back to it
    elsewhere. Items marked `wide` are left out on phones, where they would not fit:
    Research comes right after the masthead there, Education and Skills right after
@@ -138,65 +134,63 @@ const MENU = [
 ];
 const topbar = (home) =>
   `<div class="topbar"><div class="topbar-in">
-      <a class="brand" href="${home || "#top"}">${D.profile.name}</a>
+      <a class="brand" href="${home || "#top"}"><span class="brand-name">${D.profile.name}</span><span class="brand-role">${D.profile.title.split(",")[0]}</span></a>
       <nav class="topnav" aria-label="Main">
         ${MENU.map(([id, label, cls]) => `<a${cls ? ` class="${cls}"` : ""} href="${home}#${id}">${label}</a>`).join("\n        ")}
       </nav>
       <button id="theme-toggle" type="button">
-        <span class="when-dark">&#9728;&#65038;<span class="tw"> Light Mode</span></span>
-        <span class="when-light">&#9789;<span class="tw"> Dark Mode</span></span>
+        <span class="when-dark">&#9728;&#65038;</span><span class="when-light">&#9789;&#65038;</span>
       </button>
+      ${cvLink(home, "btn btn-light btn-small")}
     </div></div>`;
 
-/* The last thing on the page: what he is looking for and how to reach him. */
+/* The last thing on the page: what he is looking for and how to reach him. The
+   address is written out too: on a computer without a mail program the button does
+   nothing, and a reader can still copy it. */
 const contact = (base) => {
-  const mail = D.links.find((l) => l.name === "Email").url;
-  const li = D.links.find((l) => l.name === "LinkedIn").url;
-  return `<p>${D.profile.contact}</p>
-    <div class="linkrow"><a href="${mail}">${ICONS.Email}${mail.replace("mailto:", "")}</a><a href="${li}" target="_blank" rel="noopener noreferrer">${ICONS.LinkedIn}LinkedIn</a><a href="${base}assets/cv.pdf" target="_blank" rel="noopener noreferrer">${ICONS.CV}CV</a></div>`;
+  const mail = urlOf("Email");
+  return `<p class="lead">${D.profile.contact}</p>
+    <p class="mail"><a href="${mail}">${mail.replace("mailto:", "")}</a></p>
+    <div class="actions"><a class="btn btn-light" href="${mail}">Send an Email</a>${cvLink(base, "btn btn-line")}${outLink(urlOf("Scholar"), "Google Scholar", "btn btn-line")}${outLink(urlOf("LinkedIn"), "LinkedIn", "btn btn-line")}</div>`;
 };
 
-function masthead(base) {
-  const linkHtml = D.links
-    .map((l) => {
-      const absolute = /^https?:/.test(l.url);
-      const mail = l.url.startsWith("mailto:");
-      const file = /\.(pdf|docx?)$/i.test(l.url);
-      // Anything not absolute and not mail is ours, so it takes the page's base.
-      const url = absolute || mail ? l.url : base + l.url;
-      // A PDF opens in its own tab: clicking it should never cost someone the
-      // page they were reading, and a browser's PDF viewer replacing the site
-      // is exactly that.
-      const attrs =
-        absolute || file ? ` target="_blank" rel="noopener noreferrer"` : "";
-      return `<a href="${url}"${attrs}>${ICONS[l.name] || ""}${l.name}</a>`;
-    })
-    .join("");
-
-  return `
+/* The first screen. Two buttons, the CV and the projects; the profiles and the
+   email stay plain links. */
+const masthead = (base) => `
     <header class="masthead">
-      <img class="avatar" src="${base}${D.profile.image}" alt="${attr(D.profile.name)}" width="250" height="375">
       <div class="identity">
+        <p class="eyebrow">${D.profile.affiliation}</p>
         <h1>${D.profile.name}</h1>
-        <div class="subtitle"><div class="parts"><span>${D.profile.title}</span>${
-          D.profile.location ? ` <span>${D.profile.location}</span>` : ""
-        }</div></div>
-        ${D.profile.statement ? `<p class="statement">${D.profile.statement}</p>` : ""}
-        <p>${D.profile.bio}</p>
-        ${D.profile.research ? `<p>${D.profile.research}</p>` : ""}
-        <div class="linkrow">${linkHtml}</div>
+        <p class="role">${D.profile.title}</p>
+        <p class="place">${D.profile.location}</p>
+        <p class="statement">${D.profile.statement}</p>
+        <p class="statement">${tidy(D.profile.bio)}</p>
+        <div class="actions">${cvLink(base, "btn btn-main")}<a class="btn" href="#projects">View Projects</a></div>
+        <div class="textlinks">${outLink(urlOf("Scholar"), "Google Scholar")}${outLink(urlOf("LinkedIn"), "LinkedIn")}${outLink(urlOf("GitHub"), "GitHub")}<a href="${urlOf("Email")}">Email</a></div>
       </div>
+      <img class="avatar" src="${base}${D.profile.image}" alt="${attr(D.profile.name)}" width="320" height="427">
     </header>`;
-}
 
 /* Each renderer below returns only what goes INSIDE a section. The section
    wrapper, its id and its <h2> are added once, in homeSections(), so the jump
    nav and the page can never drift apart. */
-/* What he works on, one line per topic: the label, then what it is. */
+/* What he works on: the topics side by side, each with a few short points. */
 const researchTable = () =>
-  `<dl class="spec">${D.profile.researchPoints
-    .map((p) => p.replace(/^<strong>(.*?):<\/strong>\s*/, "<dt>$1</dt><dd>") + "</dd>")
-    .join("")}</dl>`;
+  `<div class="panel topics">${D.profile.researchPoints
+    .map((t) => `<div class="topic"><h3>${t.topic}</h3><ul>${t.points.map((p) => `<li>${p}</li>`).join("")}</ul></div>`)
+    .join("")}</div>`;
+
+/* One row, the same in every section: the date or label on the left, the text in
+   the middle, the links on the right. On phones the three stack. */
+const row = (when, title, lines, links) => `
+      <div class="row">
+        <div class="when">${when}</div>
+        <div class="body">
+          <h3 class="row-title">${title}</h3>
+          ${lines.filter(Boolean).join("\n          ")}
+        </div>
+        ${links ? `<div class="row-links">${links}</div>` : ""}
+      </div>`;
 
 /* Papers link out — DOI, IEEE Xplore, SSRN, Scholar. We used to mirror each
    abstract on a local /pub/<slug>/ page; that duplicated text the publisher
@@ -204,139 +198,96 @@ const researchTable = () =>
    and it asked a reader to take a detour to a copy instead of going to the
    source. The abstracts stay in data.js as a record; nothing renders them. */
 
-function pubItem(p, base) {
-  const parts = (p.links || []).map(
-    (l) => `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label}</a>`
-  );
+/* The year has its own column, so it is taken off the end of the venue line. */
+const lastYear = (v) => (String(v).match(/, ((?:19|20)\d\d)$/) || ["", ""])[1];
+
+function pubItem(p) {
+  const parts = (p.links || []).map((l) => outLink(l.url, l.label));
   if (p.bibtex) parts.push(`<button type="button" class="cite" data-cite="${p.bibtex.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}">Cite</button>`);
   // Link the title to the paper itself, when there is somewhere to send them.
   const titleHtml =
     p.links && p.links.length
       ? `<a href="${p.links[0].url}" target="_blank" rel="noopener noreferrer">${p.title}</a>`
       : p.title;
-
   const note = p.note ? ` <span class="muted">(${p.note})</span>` : "";
-  const linkLine = parts.length
-    ? `<div class="pub-links">${parts.join(`<span class="sep"> &middot; </span>`)}</div>`
-    : "";
-
   const statusBadge = p.group === "peer-reviewed" ? "" : badge(p.status);
+  const year = lastYear(p.venues[0]);
+  const venues = p.venues.map((v) => (year ? v.replace(`, ${year}`, "") : v));
 
-  return `
-        <li>
-          <div class="pub-title">${titleHtml}${statusBadge}</div>
-          <div class="pub-authors">${p.authors}</div>
-          <div class="pub-venue">${p.venues.join(" &middot; ")}${note}</div>
-          ${linkLine}
-        </li>`;
+  return row(
+    year,
+    titleHtml + (statusBadge && `<span class="sp"> </span>${statusBadge}`),
+    [`<div class="pub-authors">${p.authors}</div>`, `<div class="pub-venue">${venues.join(" &middot; ")}${note}</div>`],
+    parts.join("")
+  );
 }
 
 /* One list per group, in the order pubSections gives them, so the page reads
    the way the CV does instead of as one undifferentiated pile. */
-const pubList = (key, base) => {
-  const items = D.publications.filter((p) => p.group === key);
-  return items.length ? `<ol class="pubs">${items.map((p) => pubItem(p, base)).join("")}</ol>` : "";
-};
+const pubList = (key) => D.publications.filter((p) => p.group === key).map(pubItem).join("");
 
-/* Talks and posters. Same shape as the papers, minus links and badges —
-   these are events, not artifacts anyone can download. */
-const talkList = (key) => {
-  const items = D.presentations.filter((t) => t.type === key);
-  if (!items.length) return "";
-  const li = items
-    .map(
-      (t) => `
-        <li>
-          <div class="pub-title">${t.title}</div>
-          <div class="pub-authors">${t.authors}</div>
-          <div class="pub-venue">${t.venue} &middot; ${t.date}${
-            t.note ? ` <span class="muted">(${t.note})</span>` : ""
-          }</div>
-        </li>`
+/* Talks and posters: the same rows, without links and badges. These are events,
+   not files anyone can download. */
+const talkList = (key) =>
+  D.presentations
+    .filter((t) => t.type === key)
+    .map((t) =>
+      row(t.date, t.title, [
+        `<div class="pub-authors">${t.authors}</div>`,
+        `<div class="pub-venue">${t.venue}${t.note ? ` <span class="muted">(${t.note})</span>` : ""}</div>`,
+      ])
     )
     .join("");
-  return `<ol class="pubs">${li}</ol>`;
-};
 
-const news = () => {
-  const items = [...D.news]
+const news = () =>
+  [...D.news]
     .sort((a, b) => new Date(b.date) - new Date(a.date))
-    .map(
-      (n) =>
-        `<li><span class="when">${fmtDate(n.date)}</span><span class="what">${n.text}</span></li>`
-    )
+    .map((n) => `<div class="row plain"><div class="when">${fmtDate(n.date)}</div><div class="body">${n.text}</div></div>`)
     .join("");
-  return `<ul class="news">${items}</ul>`;
-};
 
-/* Dated role blocks — Experience and Teaching are the same shape.
-   compact: heading line only. The homepage wants the trajectory at a glance;
-   the CV page wants the bullets. */
+/* Experience and Teaching are the same shape. */
 /* The city is shown once: skipped when the organization's name already has it. */
 const orgPlace = (e) => {
   if (!e.location) return "";
   const city = e.location.split(",")[0].trim();
-  return city && e.org.includes(city) ? "" : ` &middot; ${e.location}`;
+  return city && e.org.includes(city) ? "" : `<span class="dot"> &middot; </span><span class="where">${e.location}</span>`;
 };
 
-const roles = (items, compact) =>
+const roles = (items) =>
   items
-    .map(
-      (e) => `
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-role">${e.role}</span>
-          <span class="entry-when">${e.dates}</span>
-        </div>
-        <div class="entry-org">${e.org}${orgPlace(e)}</div>
-        ${compact ? "" : `<ul>${e.points.map((p) => `<li>${p}</li>`).join("")}</ul>`}
-      </div>`
+    .map((e) =>
+      row(e.dates, e.role, [
+        `<div class="org">${e.org}${orgPlace(e)}</div>`,
+        `<ul>${e.points.map((p) => `<li>${p}</li>`).join("")}</ul>`,
+      ])
     )
     .join("");
-
-const experience = (compact) => roles(D.experience, compact);
-const teaching = () => roles(D.teaching);
 
 const education = () =>
   D.education
-    .map(
-      (e) => `
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-role">${e.degree}</span>
-          <span class="entry-when">${e.dates}</span>
-        </div>
-        <div class="entry-org">${e.school}${e.note ? " &middot; " + e.note : ""}</div>
-      </div>`
-    )
+    .map((e) => row(e.dates, e.degree, [`<div class="org">${e.school}</div>`, e.note && `<div class="pub-venue">${e.note}</div>`]))
     .join("");
+
+const awards = () =>
+  D.awards.map((a) => row(a.date, a.name, [a.detail && `<div class="pub-venue">${a.detail}</div>`])).join("");
+
+const funding = () =>
+  D.funding.map((f) => row(f.agency, f.name, [f.detail && `<div class="pub-venue">${f.detail}</div>`])).join("");
 
 /* Mentees grouped under the program that funds them, so a reader can tell the
    NSF REU students from the VIP teams at a glance. */
 const mentoring = () =>
   D.mentoring
-    .map(
-      (g) => `
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-role">${g.program}</span>
-          <span class="entry-when">${g.dates}</span>
-        </div>
-        <ul class="roster">${g.entries
-          .map((m) => `<li><strong>${m.name}</strong> &middot; ${m.detail}</li>`)
-          .join("")}</ul>
-      </div>`
+    .map((g) =>
+      row(g.dates, g.program, [
+        `<ul>${g.entries.map((m) => `<li><strong>${m.name}</strong> &middot; ${m.detail}</li>`).join("")}</ul>`,
+      ])
     )
     .join("");
 
-const list = (arr) => `<ul>${arr.map((x) => `<li>${x}</li>`).join("")}</ul>`;
-
 const skills = () =>
   D.skills
-    .map(
-      (s) =>
-        `<div class="skill-row"><span class="skill-group">${s.group}:</span> ${s.items}</div>`
-    )
+    .map((s) => `<div class="row plain"><div class="when">${s.group}</div><div class="body">${s.items}</div></div>`)
     .join("");
 
 /* Section ids come from the nav label, so the URL of an anchor reads the way
@@ -344,20 +295,12 @@ const skills = () =>
 const slugId = (label) =>
   collapse(label).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-/* Selected research. Each entry is a figure (when the work is public), a short
-   plain-language paragraph, and links. Entries with neither figure nor stats
-   still read correctly — the figure block is simply absent. */
+/* Selected research. Each entry is a row like the others: the status on the left,
+   the write-up with its film and figure in the middle, the links on the right. */
 const researchLinks = (r, base) =>
-  (r.links || []).length
-    ? `<div class="pub-links">${r.links
-        .map((l) => {
-          const internal = !/^https?:/.test(l.url);
-          const href = internal ? base + l.url : l.url;
-          const attrs = internal ? "" : ` target="_blank" rel="noopener noreferrer"`;
-          return `<a href="${href}"${attrs}>${l.label}</a>`;
-        })
-        .join(`<span class="sep"> &middot; </span>`)}</div>`
-    : "";
+  (r.links || [])
+    .map((l) => (/^https?:/.test(l.url) ? outLink(l.url, l.label) : `<a href="${base + l.url}">${l.label}</a>`))
+    .join("");
 
 /* Three headline numbers, for the project that has results but no public figure.
    Plain text in the page's own ink — a number is not a series, so it gets no
@@ -382,6 +325,16 @@ const demoVideo = (v, base) =>
             width="${v.width}" height="${v.height}" aria-label="${attr(v.alt)}"
             controls muted loop playsinline preload="none"></video>`;
 
+const article = (id, label, title, inner, links) => `
+      <article class="row project"${id ? ` id="${id}"` : ""}>
+        <div class="when">${label}</div>
+        <div class="body">
+          <h3 class="row-title">${title}</h3>
+          ${inner}
+        </div>
+        ${links ? `<div class="row-links">${links}</div>` : ""}
+      </article>`;
+
 const researchList = (base) =>
   D.research
     .filter((r) => !r.hidden)
@@ -398,70 +351,56 @@ const researchList = (base) =>
           <figcaption>${r.image.caption}</figcaption>
         </figure>`
         : "";
-      return `
-      <article class="project" id="${r.id}">
-        <h3>${r.title}${badge(r.status)}</h3>
-        <p class="hook">${tidy(r.hook)}</p>
-        <ul class="points">${(r.points || [])
-          .map((p) => `<li>${tidy(p)}</li>`)
-          .join("")}</ul>
-        ${r.stats ? statRow(r.stats) : ""}
-        ${film}
-        ${fig}
-        ${researchLinks(r, base)}
-      </article>`;
+      return article(
+        r.id,
+        badge(r.status),
+        r.title,
+        `<p class="hook">${tidy(r.hook)}</p>
+          <ul>${(r.points || []).map((p) => `<li>${tidy(p)}</li>`).join("")}</ul>
+          ${r.stats ? statRow(r.stats) : ""}
+          ${film}
+          ${fig}`,
+        researchLinks(r, base)
+      );
     })
     .join("");
 
 /* Public repositories. One may carry a demo and lead the section; the rest stay
    terse — a name, what it is, what it is written in. */
-const featuredTool = (f, base, id) => {
-  const v = f.video;
-  return `
-      <article class="tool" id="${id}">
-        <h3>${f.title}</h3>
-        <p class="hook">${tidy(f.hook)}</p>
-        ${f.note ? `<div class="tool-note">${tidy(f.note)}</div>` : ""}
-        <div class="pub-venue">${f.meta}</div>
-        <figure class="fig">
-          ${demoVideo(v, base)}
-        </figure>
-        <div class="pub-links">${f.links
-          .map(
-            (l) =>
-              `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label}</a>`
-          )
-          .join(`<span class="sep"> &middot; </span>`)}</div>
-      </article>`;
-};
-
-const codeList = (base) => {
-  const lead = D.code.filter((c) => c.featured);
-  const rest = D.code.filter((c) => !c.featured);
-  return (
-    lead.map((c) => featuredTool(c.featured, base, c.name)).join("") +
-    `<ul class="repos">${rest
-      .map(
-        (c) => `
-        <li>
-          <div class="pub-title"><a href="${c.url}" target="_blank" rel="noopener noreferrer">${c.name}</a></div>
-          <div class="pub-authors">${c.detail}</div>
-          <div class="pub-venue">${c.lang}</div>
-        </li>`
-      )
-      .join("")}</ul>`
-  );
-};
+const codeList = (base) =>
+  [...D.code.filter((c) => c.featured), ...D.code.filter((c) => !c.featured)]
+    .map((c) => {
+      const f = c.featured;
+      if (!f)
+        return article("", c.lang, `<a href="${c.url}" target="_blank" rel="noopener noreferrer">${c.name}</a>`,
+          `<p>${c.detail}</p>`, outLink(c.url, "GitHub"));
+      return article(
+        c.name,
+        c.lang,
+        f.title,
+        `<p class="hook">${tidy(f.hook)}</p>
+          ${f.note ? `<p>${tidy(f.note)}</p>` : ""}
+          <p class="pub-venue">${f.meta}</p>
+          <figure class="fig">
+            ${demoVideo(f.video, base)}
+          </figure>`,
+        f.links.map((l) => outLink(l.url, l.label)).join("")
+      );
+    })
+    .join("");
 
 /* Thumbnail cards. The whole card is one link (a bigger target than a title,
    and one tab stop per project). `page` is "" on /projects/ and "projects/" on
    the home page, so an in-page anchor like #bike-od becomes projects/#bike-od.
    A card with a video plays it on hover or focus and shows the still otherwise:
    motion the visitor asked for, and nothing downloads until then. A touch screen
-   has no hover, so there the card in view plays its film once (site.js). */
-const cardGrid = (base, page) =>
-  `<div class="cards">${D.showcase
-    .map((c) => {
+   has no hover, so there the card in view plays its film once (site.js).
+   On a computer the cards run three to a row, and the first two or four are wider
+   when that is what it takes to fill every row to its end. */
+const cardGrid = (base, page) => {
+  const wide = [0, 4, 2][D.showcase.length % 3];
+  return `<div class="cards">${D.showcase
+    .map((c, i) => {
       const external = /^https?:/.test(c.href);
       const href = external ? c.href : page + c.href;
       const attrs = external ? ` target="_blank" rel="noopener noreferrer"` : "";
@@ -469,18 +408,19 @@ const cardGrid = (base, page) =>
         ? `<video class="card-video" src="${base}${c.video}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>`
         : "";
       return `
-      <a class="card" href="${href}"${attrs}>
+      <a class="card${i < wide ? " card-wide" : ""}" href="${href}"${attrs}>
         <span class="card-media">
           <img src="${base}${c.thumb}" alt="" width="800" height="500" loading="lazy" decoding="async">${vid}
         </span>
         <span class="card-body">
-          <span class="card-kind">${c.kind}${external ? " &#8599;" : ""}${badge(c.status)}</span>
+          <span class="card-kind">${c.kind}${external ? ARROW : ""}${badge(c.status)}</span>
           <span class="card-title">${c.title}</span>
           <span class="card-text">${tidy(c.text)}</span>
         </span>
       </a>`;
     })
     .join("")}</div>`;
+};
 
 /* ---- The page, as one ordered list of sections -------------
    Ordered for a stranger arriving from a search, not for a CV reader: what is
@@ -497,18 +437,13 @@ function collect(fn) {
   return out;
 }
 
-/* THE HOME PAGE IS THE CV.
-   There is no second web copy of it. A visitor who wants the record reads this
-   page; a recruiter who wants a file clicks CV in the masthead and gets the
-   file. Two web pages holding the same content was one page too many, and it
-   split the search ranking between them.
+/* The home page holds the whole record; there is no second web copy of the CV.
 
-   Order: current research, projects and recent news first, then the core record (Experience,
-   Education, Skills) so both consulting/industry visitors and faculty readers
-   see roles, degrees, and tools early, followed by papers and presentations,
-   then what they earned (awards, funding), then students (teaching, mentoring).
+   Order: current research, projects and recent news, then the core record (Experience,
+   Education, Skills), papers and presentations, awards and funding, then the students
+   (teaching, mentoring).
 
-   Projects (his choice, Dec. 10, 2026) come right after Current Research, as
+   Projects come right after Current Research, as
    one grid of small picture cards: a visitor sees the work on the first
    screens. The figures, write-ups and full demos stay on /projects/, which
    each card and the link under the grid open. On phones the grid is one row
@@ -519,14 +454,14 @@ const homeSections = (base) =>
     add("projects", "Projects", `${cardGrid(base, base + "projects/")}
     <p class="cta"><a href="${base}projects/">All projects, figures and code &rarr;</a></p>`);
     add("news", "News", news());
-    add("experience", "Experience", experience(false));
+    add("experience", "Experience", roles(D.experience));
     add("education", "Education", education());
     add("skills", "Technical Skills", skills(), "Skills");
-    D.pubSections.forEach((g) => add(slugId(g.short), g.title, pubList(g.key, base), g.short));
+    D.pubSections.forEach((g) => add(slugId(g.short), g.title, pubList(g.key), g.short));
     D.talkSections.forEach((g) => add(slugId(g.short), g.title, talkList(g.key), g.short));
-    add("awards", "Awards", list(D.awards));
-    add("funding", "Research Funding", list(D.funding), "Funding");
-    add("teaching", "Teaching", teaching());
+    add("awards", "Awards", awards());
+    add("funding", "Research Funding", funding(), "Funding");
+    add("teaching", "Teaching", roles(D.teaching));
     add("mentoring", "Mentoring", mentoring());
     add("contact", "Contact", contact(base));
   });
@@ -547,10 +482,21 @@ const sectionNav = (sections, extra) =>
   `<nav class="sectionnav" aria-label="Sections">${[
     ...sections.map((x) => `<a href="#${x.id}">${x.short}</a>`),
     ...(extra || []),
-  ].join(" ")}</nav>`;
+  ].join("")}</nav>`;
 
+/* Every section reads the same way: the title on top, its rows under it. */
 const sectionHtml = (x) =>
-  `<section id="${x.id}"><h2>${x.title}</h2>${x.inner}</section>`;
+  `<section id="${x.id}"><h2>${x.title}</h2><div class="content">${x.inner}</div></section>`;
+
+/* The text column in the middle of the window. */
+const column = (html) => `<div class="container">\n${html}\n</div>`;
+
+/* The page ends in a navy band from edge to edge, like the top bar. On the home
+   page it holds Contact; the last line (name and date) closes it on every page. */
+const band = (x) =>
+  x
+    ? `<section id="${x.id}" class="panel band"><div class="container"><h2>${x.title}</h2>${x.inner}\n${footer()}</div></section>`
+    : `<div class="panel band band-end"><div class="container">${footer()}</div></div>`;
 
 const footer = () =>
   `<footer>&copy; ${new Date().getFullYear()} ${D.profile.name}<span>Updated ${new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" })}</span></footer>`;
@@ -604,7 +550,7 @@ function personJsonLd() {
 // Only visible text is touched (between > and <), never an attribute or a script.
 const KEEP = /\([^()]{3,30}\)[.,:]?|[A-Za-z0-9]+(?:[-–][A-Za-z0-9]+)+[.,]?/g;
 const GLUE = /\b((?:[A-Z]|Dr|pp|Vol|No(?!\. [\w-]{9})|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.|May(?= 2)|Boca|New(?= York)|Jinwoo|ACI|IEEE(?= (?:OJ|T)-)) (?=[A-Z0-9])/g;
-const LAST = /(\S+) ((?:<[a-z][^>]*>)*[^\s<>]{1,22}(?:<\/[a-z]+>)*[^\s<>]{0,3})(?=\s*(?:<\/span>\s*)*(?:<\/(?:p|li|dd|div|figcaption|a|h2|h3)>|<span class="badge|<\/span>\s*<span class="card-))/g;
+const LAST = /(\S+) ((?:<[a-z][^>]*>)*[^\s<>]{1,22}(?:<\/[a-z]+>)*[^\s<>]{0,3})(?=\s*(?:<\/span>\s*)*(?:<\/(?:p|li|dd|div|figcaption|h2|h3)>|<\/a>(?!\s+[a-z]|[^\s<])|<span class="badge|<\/span>\s*<span class="card-))/g;
 const shown = (t) => t.replace(/<[^>]*>/g, "").replace(/^.*>/, "").replace(/&[a-z]+;/g, " "); // the letters a reader sees
 const keepTogether = (html) =>
   html
@@ -620,11 +566,15 @@ const keepTogether = (html) =>
                 .replace(/, (?=(?:FL|NY|DC)\b)/g, ",&nbsp;")
                 .replace(/Zare Hosseinzadeh|Ghodrati Amiri|Seyed Razzaghi|Ghadimi Hamzehkolaei/g, '\u0001$&\u0002') // two-word surnames
                 .replace(/ (&middot;|·) /g, "&nbsp;$1 ")
-                .replace(KEEP, (w) => `<span class="${shown(w).length > (w[0] === "(" ? 15 : 13) ? "nb-wide" : "nb"}">${w}</span>`)
+                .replace(KEEP, (w) =>
+                  shown(w).length > (w[0] === "(" ? 15 : 13)
+                    ? `<span class="nb-wide">${w.replace(/(?:formerly )?[A-Z]-[A-Z]+/g, '<span class="nb">$&</span>')}</span>`
+                    : `<span class="nb">${w}</span>`
+                )
                 .replace(/\u0001/g, '<span class="nb-wide">').replace(/\u0002/g, "</span>")
             )
             .replace(LAST, (all, before, last) =>
-              shown(last).length <= 5 || shown(before).length + 1 + shown(last).length <= 17 ? `${before}&nbsp;${last}` : all
+              shown(last).length <= 5 || (shown(last).length <= 11 && shown(before).length + 1 + shown(last).length <= 17) ? `${before}&nbsp;${last}` : all
             )
     )
     .join("");
@@ -688,7 +638,7 @@ ${jsonLd}
 
   <body id="top"${bar.includes("href=\"#top\"") ? ` class="home"` : ""}>
     ${bar}
-    <main class="container">
+    <main>
 ${keepTogether(body)}
     </main>
     <script src="${base}assets/site.js?v=${JS_V}"></script>
@@ -712,11 +662,8 @@ fs.writeFileSync(
     jsonLd: personJsonLd(),
     body: (() => {
       const sections = homeSections("");
-      return [
-        masthead(""),
-        ...sections.map(sectionHtml),
-        footer(),
-      ].join("\n");
+      const last = sections.pop(); // Contact
+      return column([masthead(""), ...sections.map(sectionHtml)].join("\n")) + "\n" + band(last);
     })(),
   })
 );
@@ -743,10 +690,10 @@ fs.writeFileSync(
       const head = `
     <header class="pagehead">
       <h1>Projects</h1>
-      <p class="muted">Hurricane wind simulation, deep learning for transportation,
+      <p class="lead">Hurricane wind simulation, deep learning for transportation,
         and open-source engineering tools.</p>
     </header>`;
-      return [head, cardGrid("../", ""), sectionNav(sections), ...sections.map(sectionHtml), footer()].join("\n");
+      return column([head, cardGrid("../", ""), sectionNav(sections), ...sections.map(sectionHtml)].join("\n")) + "\n" + band();
     })(),
   })
 );
@@ -787,8 +734,8 @@ fs.writeFileSync(
     noindex: true,
     bar: topbar("/"),
     jsonLd: personJsonLd(),
-    body: `<header class="pagehead"><h1>Page not found</h1><p class="muted">The link may be old or mistyped.</p></header>
-      <div class="actions"><a class="btn btn-main" href="/">Home page</a><a class="btn" href="/projects/">Projects</a></div>`,
+    body: column(`<header class="pagehead"><h1>Page not found</h1><p class="lead">The link may be old or mistyped.</p>
+      <div class="actions"><a class="btn btn-main" href="/">Home page</a><a class="btn" href="/projects/">Projects</a></div></header>`) + band(),
   })
 );
 

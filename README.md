@@ -173,11 +173,10 @@ Talks live in their own `presentations` list, kept out of the paper list:
 
 (`/cv/` still redirects to `/` so old links never 404.)
 
-Homepage order: masthead → Current Research → Projects → News → Experience →
+Homepage order: first screen → Current Research → Projects → News → Experience →
 Education → Technical Skills → Publications → Working Papers → Conference
 Presentations → Workshop Presentations → Awards → Research Funding → Teaching →
-Mentoring → Contact. Putting `Experience`, `Education`, and `Skills` before the papers
-helps both consulting recruiters and faculty readers.
+Mentoring → Contact.
 
 `404.html` (what an old or mistyped link shows) is generated too.
 
@@ -187,12 +186,14 @@ All in `profile` in `assets/data.js`:
 
 - `statement`: the first sentence, what the research builds and why, in words any
   reader understands.
-- `bio`: with whom, where, and the funding.
-- `researchPoints`: the research table, one line per topic, as
-  `<strong>Label:</strong> text`.
+- `bio`: with whom, where, and the funding. It looks the same as the first sentence:
+  no bold words.
+- `affiliation`: the small line above the name.
+- `researchPoints`: the Current Research box, a list of `{ topic, points }`. Three
+  topics, three points each, two or three words a point, so each stays on one line.
 - `description`: the text apps and search engines show under the link. It stands
   alone there, so it is separate from `bio`.
-- `contact`: the Contact section. Change it when the internship is settled.
+- `contact`: the sentence in the Contact band. Change it when the internship is settled.
 
 ## Page order and the menus
 
@@ -202,11 +203,24 @@ no heading. To move a section, move its line; to rename it, change the title
 there; the anchor (`#working-papers`) follows the short nav label automatically.
 
 The menu at the top of every page is `MENU` in `build.js`, in page order: Research,
-Projects, Experience, Education, Skills, Publications, Contact, and the theme button. Every item
+Projects, Experience, Education, Skills, Publications, Contact, the theme button and View CV. Every item
 jumps to its section on the home page, Projects included; the full Projects page opens
 from the cards and the link under them. Phones leave out Research, Education and
-Skills, which come right after the masthead and right after Experience. The Projects page also keeps its row of jump links, generated from
+Skills, which come right after the first screen and right after Experience. The Projects page also keeps its row of jump links, generated from
 its own section list.
+
+## How a section looks
+
+Every section has its title on top and rows under it: the date or label on the left,
+the text in the middle, the links on the right. On phones the three stack. `row()` in
+`build.js` makes every row, so a new section gets the same look by calling it. The page
+ends in a navy band: Contact on the home page, only the last line on the others.
+
+Awards are `{ date, name, detail }` and funding is `{ agency, name, detail }`; `detail`
+is optional. A paper's year is read from the end of its venue text and shown on the left.
+
+The colors are at the top of `assets/style.css`, light and dark. To change the accent,
+change `--navy`, `--link` and `--section` together in both themes.
 
 ## Add a news item
 
@@ -216,38 +230,10 @@ its own section list.
 
 Sorts newest-first on its own.
 
-## New CV or resume PDF
+## New CV
 
-Edit the `.typ` file, then from `G:\My Drive\CV-Resume-Website`:
-
-```
-bash publish.sh
-```
-
-Or double-click **PUBLISH.cmd**. It recompiles whatever changed, copies the PDFs
-into the site, rebuilds, and pushes every repo that changed. Safe to run any time —
-if nothing changed, it does nothing.
-
-Give it a commit message and every repo it pushes uses that message instead of the
-dated default:
-
-```
-bash publish.sh "Group papers the way the CV does"
-```
-
-| Flag | Effect |
-|---|---|
-| `"message"` or `-m "message"` | commit message for this run (default: `Update site (date)`) |
-| `--dry` | show what it would do, change nothing |
-| `--check` | also test every link (slower, needs network) |
-
-The site publishes **one** document: `assets/cv.pdf`, built from
-`cv-typst/cv-typst.typ` as a public build (`--input public=1`) that hides the
-phone number. Your own copy, `cv-typst/cv-typst.pdf`, keeps it. The resumes in `resume-typst/` still compile and still
-get pushed to their own repo — they are what you attach to an application — but
-they are not served here. A recruiter offered both reads them as synonyms and
-has to pick; a resume is tailored per application anyway, so one fixed public
-copy helps nobody. `publish.sh` carries the note on how to undo this.
+The site publishes one document, `assets/cv.pdf`. It is built outside this repo, and the
+publish script there copies it in, rebuilds the pages and pushes.
 
 ---
 
@@ -267,4 +253,4 @@ copy helps nobody. `publish.sh` carries the note on how to undo this.
 - Repo is public because GitHub Pages only serves public repos on the free plan.
 - `index.html`, `404.html`, `projects/`, `cv/`, `sitemap.xml` and `robots.txt` are generated.
   Don't hand-edit them; `node build.js` overwrites them.
-- Dark mode (`al-folio` Dark) is the default, with light mode as a toggle top-right (a visitor's choice is remembered) (the colors live in `assets/style.css` only); `assets/favicon.png` is the circular headshot icon from `assets/profile.jpg`.
+- Dark mode is the default, with light mode as a toggle top-right (a visitor's choice is remembered) (the colors live in `assets/style.css` only); `assets/favicon.png` is the circular headshot icon from `assets/profile.jpg`.
