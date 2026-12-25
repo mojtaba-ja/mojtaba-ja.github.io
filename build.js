@@ -580,7 +580,8 @@ const keepTogether = (html) =>
     .join("");
 
 function page({ title, description, canonical, body, base, jsonLd, ogType, ogImage, bar, noindex }) {
-  const ogImg = ogImage ? `${SITE_URL}/${ogImage}` : `${SITE_URL}/${D.profile.image}`;
+  // Telegram, LinkedIn and others save the picture by its address, so a new picture needs a new address.
+  const ogImg = ogImage ? `${SITE_URL}/${ogImage}?v=${assetHash(ogImage)}` : `${SITE_URL}/${D.profile.image}`;
   return `<!doctype html>
 <html lang="en" data-theme="dark">
   <head>
