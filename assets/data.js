@@ -480,9 +480,10 @@ const research = [
       poster: "assets/img/wind-tower-poster.jpg",
       width: 1280,
       height: 800,
-      alt: "Animation: the view turns slowly around the tallest tower of the study area while lines of air, colored by wind speed, speed up at its corners and slow down behind it.",
-      caption: `The storm around the tallest tower of the study area, shown in real time.
-        Wind: OpenFOAM simulation. City: Miami-Dade County LiDAR survey, 2021.`,
+      alt: "Animation: the view turns slowly around the tallest tower of the study area while a storm builds up and passes. The walls turn red where the wind pushes and blue where it pulls.",
+      caption: `Wind pressure on the towers while a hurricane builds up and passes, shown in a few seconds.
+        The simulated storm pressure is scaled with the wind speed. Wind: OpenFOAM simulation.
+        City: Miami-Dade County LiDAR survey, 2021.`,
     },
     links: [],
   },
