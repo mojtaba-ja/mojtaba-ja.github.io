@@ -128,7 +128,7 @@ strong { font-weight: 600; }
 .brand:hover { text-decoration: none; }
 .brand-name { display: block; font-family: var(--serif); font-size: 1.2rem; line-height: 1.2; }
 .brand-role { display: block; margin-top: 2px; color: var(--on-navy-body); font-size: .84rem; font-weight: 500; line-height: 15px; }   /* never in capitals: they would turn Ph.D. into PH.D. */
-.topnav { display: flex; gap: 1.5rem; font-size: .92rem; font-weight: 500; }
+.topnav { display: flex; gap: 1.5rem; margin-right: .5rem; font-size: .92rem; font-weight: 500; }   /* on a wide screen the theme button stands as far from the last word as the words from each other */
 .topnav a { color: var(--on-navy); padding: .4rem 0; white-space: nowrap; }
 .topbar a:focus-visible, .topbar button:focus-visible { outline-color: var(--on-navy); }
 
@@ -367,7 +367,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
 @media screen and (max-width: 859px) {
   .container { padding: 0 1.25rem; }
   .topbar-in { flex-wrap: wrap; padding: .75rem 1.25rem .45rem; gap: .35rem .7rem; }
-  .topnav { order: 5; flex: 1 0 100%; justify-content: space-between; max-width: 26rem; gap: .5rem; }
+  .topnav { order: 5; flex: 1 0 100%; justify-content: space-between; max-width: 26rem; margin-right: 0; gap: .5rem; }
   .topnav a { padding: .55rem 0; }
   section { padding: 3rem 0; }
   .content, .band .lead { margin-top: 2.25rem; }
