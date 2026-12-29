@@ -478,8 +478,8 @@ const research = [
       src: "assets/img/wind-tower-demo.mp4",
       small: "wind-tower",
       poster: "assets/img/wind-tower-poster.jpg",
-      width: 1280,
-      height: 800,
+      width: 1920,
+      height: 1200,
       alt: "Animation: gusts sweep from the bay over the high-rise district of Brickell. The walls of the towers turn from blue to red where the wind pulls hard on them.",
       caption: `Hurricane gusts over Brickell and their pull on the towers at the same moment, in real time.
         Purple: wind speed. Blue to red: how hard the wind pulls on the walls.
