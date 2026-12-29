@@ -480,10 +480,11 @@ const research = [
       poster: "assets/img/wind-tower-poster.jpg",
       width: 1280,
       height: 800,
-      alt: "Animation: the view turns slowly around the tallest tower of the study area while a storm builds up and passes. The walls turn red where the wind pushes and blue where it pulls.",
-      caption: `Wind pressure on the towers while a hurricane builds up and passes, shown in a few seconds.
-        The simulated storm pressure is scaled with the wind speed. Wind: OpenFOAM simulation.
-        City: Miami-Dade County LiDAR survey, 2021.`,
+      alt: "Animation: gusts sweep from the bay over the high-rise district of Brickell. The walls of the towers turn from blue to red where the wind pulls hard on them.",
+      caption: `Hurricane gusts over Brickell and their pull on the towers at the same moment, in real time.
+        Purple: wind speed. Blue to red: how hard the wind pulls on the walls.
+        Wind: OpenFOAM simulation. Buildings: ©&nbsp;OpenStreetMap contributors, with heights from the
+        USGS LiDAR survey of 2023–2024.`,
     },
     links: [],
   },
