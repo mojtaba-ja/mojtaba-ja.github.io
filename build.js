@@ -583,7 +583,7 @@ function page({ title, description, canonical, body, base, jsonLd, ogType, ogIma
   // Telegram, LinkedIn and others save the picture by its address, so a new picture needs a new address.
   const ogImg = ogImage ? `${SITE_URL}/${ogImage}?v=${assetHash(ogImage)}` : `${SITE_URL}/${D.profile.image}`;
   return `<!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -625,14 +625,15 @@ ${jsonLd}
     </script>
 
     <script>
-      // Dark is the default (set on <html> above). Apply a saved choice
-      // before first paint, so the page never flashes.
+      // Light or dark follows the visitor's own device setting, unless they
+      // picked the other one with the button. Set before first paint, so the
+      // page never flashes.
       (function () {
-        try {
-          var t = localStorage.getItem("theme");
-          if (t === "light" || t === "dark")
-            document.documentElement.setAttribute("data-theme", t);
-        } catch (e) {}
+        var t = null;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark")
+          t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
       })();
     </script>
   </head>

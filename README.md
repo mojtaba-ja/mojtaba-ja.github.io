@@ -253,4 +253,4 @@ publish script there copies it in, rebuilds the pages and pushes.
 - Repo is public because GitHub Pages only serves public repos on the free plan.
 - `index.html`, `404.html`, `projects/`, `cv/`, `sitemap.xml` and `robots.txt` are generated.
   Don't hand-edit them; `node build.js` overwrites them.
-- Dark mode is the default, with light mode as a toggle top-right (a visitor's choice is remembered) (the colors live in `assets/style.css` only); `assets/favicon.png` is the circular headshot icon from `assets/profile.jpg`.
+- Light or dark follows the visitor's own device setting; the button top-right switches to the other one, and that choice is remembered (the colors live in `assets/style.css` only); `assets/favicon.png` is the circular headshot icon from `assets/profile.jpg`.

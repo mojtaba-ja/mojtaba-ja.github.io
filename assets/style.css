@@ -2,9 +2,9 @@
    Palette. Navy panels, serif titles, one accent: change
    --navy, --link and --section together, in both themes.
    ============================================================ */
-/* Dark is the default: every page's <html> carries data-theme="dark" (set in
-   build.js), so it is dark even with JavaScript off. The button switches to
-   this light palette and the choice is remembered. */
+/* Light or dark follows the visitor's device setting: a short script in the head
+   (build.js) sets data-theme on <html>. The button switches to the other one.
+   With JavaScript off the page is light. */
 :root {
   --bg:      #f7f7f4;
   --line:    #cdd2d4;   /* between the rows of a section */

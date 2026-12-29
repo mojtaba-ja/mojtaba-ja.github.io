@@ -5,10 +5,12 @@
    All page content is real HTML, so the site works fully with
    JavaScript off — which is how search engines see it.
 
-   Dark is the default. Clicking switches to light and the choice
-   is remembered. The button's visible text is handled by CSS, so
-   it is already correct before this file runs; this only wires up
-   the click and keeps the screen-reader label in sync.
+   The page opens light or dark after the visitor's own device
+   setting (the short script in the head) and follows it when it
+   changes. The button switches to the other one and that choice is
+   remembered; switching back to the device's own setting forgets it.
+   The button's sign is handled by CSS; this wires up the click and
+   keeps the screen-reader label in sync.
    ============================================================ */
 
 (function () {
@@ -18,6 +20,12 @@
 
   function current() {
     return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+
+  var system = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+  function device() {
+    return system && system.matches ? "dark" : "light";
   }
 
   function label() {
@@ -31,12 +39,22 @@
     var next = current() === "light" ? "dark" : "light";
     root.setAttribute("data-theme", next);
     try {
-      localStorage.setItem("theme", next);
+      if (next === device()) localStorage.removeItem("theme");
+      else localStorage.setItem("theme", next);
     } catch (e) {
       /* private browsing — the toggle still works for this visit */
     }
     label();
   });
+
+  if (system && system.addEventListener)
+    system.addEventListener("change", function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      if (saved === "light" || saved === "dark") return;
+      root.setAttribute("data-theme", device());
+      label();
+    });
 
   label();
 })();

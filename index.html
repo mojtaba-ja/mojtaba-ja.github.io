@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -28,7 +28,7 @@
 
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png?v=766e2211" />
     <link rel="apple-touch-icon" href="assets/favicon.png?v=766e2211" />
-    <link rel="stylesheet" href="assets/style.css?v=2109f098" />
+    <link rel="stylesheet" href="assets/style.css?v=56ac73cc" />
 
     <script type="application/ld+json">
 {
@@ -81,14 +81,15 @@
     </script>
 
     <script>
-      // Dark is the default (set on <html> above). Apply a saved choice
-      // before first paint, so the page never flashes.
+      // Light or dark follows the visitor's own device setting, unless they
+      // picked the other one with the button. Set before first paint, so the
+      // page never flashes.
       (function () {
-        try {
-          var t = localStorage.getItem("theme");
-          if (t === "light" || t === "dark")
-            document.documentElement.setAttribute("data-theme", t);
-        } catch (e) {}
+        var t = null;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark")
+          t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
       })();
     </script>
   </head>
@@ -598,6 +599,6 @@
     <div class="actions"><a class="btn btn-light" href="mailto:mjafarianaby2023@fau.edu">Send an&nbsp;Email</a><a class="btn btn-line" href="assets/cv.pdf" target="_blank" rel="noopener">View&nbsp;CV</a><a class="btn btn-line" href="https://scholar.google.com/citations?user=VOvMEmIAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar<svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8"/></svg></a><a class="btn btn-line" href="https://linkedin.com/in/mojtaba-ja" target="_blank" rel="noopener noreferrer">LinkedIn<svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8"/></svg></a></div>
 <footer>&copy; 2026 Mojtaba Jafarian Abyaneh<span>Updated December&nbsp;2026</span></footer></div></section>
     </main>
-    <script src="assets/site.js?v=d5a10c5c"></script>
+    <script src="assets/site.js?v=2679ce70"></script>
   </body>
 </html>
