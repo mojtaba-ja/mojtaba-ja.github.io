@@ -124,12 +124,12 @@ const ICON = {
 };
 const iconLink = (url, label, name) =>
   `<a class="btn" href="${url}"${/^http/.test(url) ? ` target="_blank" rel="noopener noreferrer"` : ""}>${ICON[name]}<span>${label}</span></a>`;
-const cvLink = (base, cls) =>
-  `<a class="${cls}" href="${base}${urlOf("CV")}" target="_blank" rel="noopener">${ICON.cv}<span>View CV</span></a>`;
+const cvLink = (base) =>
+  `<a class="btn btn-main" href="${base}${urlOf("CV")}" target="_blank" rel="noopener">${ICON.cv}<span>View CV</span></a>`;
 
 /* ---- Section renderers ------------------------------------ */
 /* The bar at the top of every page: the name, the few sections a visitor looks
-   for, in the order they come on the page, the theme button and the CV. Every item jumps
+   for, in the order they come on the page, and the theme button. Every item jumps
    to its section on the home page. `home` is "" there and the way back to it
    elsewhere. Items marked `wide` are left out on phones, where they would not fit:
    Research comes right after the masthead there, Education and Skills right after
@@ -154,7 +154,6 @@ const topbar = (home) =>
       <button id="theme-toggle" type="button">
         <span class="when-dark">${SUN}</span><span class="when-light">${MOON}</span>
       </button>
-      ${cvLink(home, "btn btn-bar")}
     </div></div>`;
 
 /* The last thing on the page: two buttons. A printed page has no buttons, so the
@@ -176,7 +175,7 @@ const masthead = (base) => `
         <p class="place">${D.profile.location}</p>
         <p class="statement">${D.profile.statement}</p>
         <p class="statement">${tidy(D.profile.bio)}</p>
-        <div class="actions">${cvLink(base, "btn btn-main")}<div class="textlinks">${iconLink(urlOf("LinkedIn"), "LinkedIn", "linkedin")}${iconLink(urlOf("Scholar"), "Google Scholar", "scholar")}${iconLink(urlOf("GitHub"), "GitHub", "github")}${iconLink(urlOf("Email"), "Email", "email")}</div></div>
+        <div class="actions">${cvLink(base)}<div class="textlinks">${iconLink(urlOf("LinkedIn"), "LinkedIn", "linkedin")}${iconLink(urlOf("Scholar"), "Google Scholar", "scholar")}${iconLink(urlOf("GitHub"), "GitHub", "github")}${iconLink(urlOf("Email"), "Email", "email")}</div></div>
       </div>
       <img class="avatar" src="${base}${D.profile.image}" alt="${attr(D.profile.name)}" width="320" height="427">
     </header>`;

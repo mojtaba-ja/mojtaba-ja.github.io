@@ -114,10 +114,9 @@ strong { font-weight: 600; }
   white-space: nowrap;
 }
 .btn:hover, #theme-toggle:hover { background: rgba(127, 165, 200, .18); text-decoration: none; }
-.band .btn, .btn-bar { border-color: var(--on-navy-edge); color: var(--on-navy); }
+.band .btn { border-color: var(--on-navy-edge); color: var(--on-navy); }
 .btn-main { background: var(--navy); border-color: var(--navy); color: #fff; }   /* the main button */
 .btn-main:hover { background: #24496b; border-color: #24496b; }
-.btn-bar { min-height: 40px; padding: .45rem 1.05rem; }
 .icon { flex: none; width: 1.1em; height: 1.1em; margin-right: .5em; vertical-align: -.17em; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 
@@ -358,10 +357,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
   .org .where { display: block; }   /* the place on its own line, so no dot is left at a line end */
   .topic h3 { font-size: min(1.4rem, calc(((100vw - 48px) / 3 - 45px) / 13)); }   /* one line in three columns */
 }
-@media screen and (min-width: 1024px) and (max-width: 1150px) {
-  .topnav { gap: .85rem; font-size: .88rem; }
-  .topnav .wide { display: inline; }
-}
+@media screen and (min-width: 960px) and (max-width: 1150px) { .topnav .wide { display: inline; } }
 /* narrower than a laptop: the links go under the paper, so the text keeps its width */
 @media screen and (max-width: 1000px) {
   .row, .plain, #experience .row, #education .row, #teaching .row, #mentoring .row, #awards .row, #funding .row { grid-template-columns: 170px minmax(0, 1fr); }
@@ -422,7 +418,6 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
   .avatar { grid-area: 3 / 2 / 6 / 3; justify-self: end; max-width: 172px; margin-top: 1.1rem; }
   .statement { line-height: 1.5; }
   .title-row .btn { margin: .1rem 0 -.5rem; }   /* under the title here */
-  .topbar .btn-bar { display: none; }   /* the same button is right below */
   .masthead .actions { display: contents; }
   .masthead .actions > .btn { grid-column: 1 / -1; margin-top: 2.5rem; }
   .textlinks .btn, .textlinks .btn:hover { display: block; min-height: 0; padding: .35rem 0; border: 0; background: none; line-height: 1.55; }
