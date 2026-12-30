@@ -110,11 +110,22 @@ const paragraphs = (text) =>
 /* A link that leaves the site opens in its own tab and carries this small arrow. */
 const ARROW = `<svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8"/></svg>`;
 const urlOf = (name) => D.links.find((l) => l.name === name).url;
+const NEXT = `<svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5"/></svg>`;
 const outLink = (url, label, cls) =>
   `<a${cls ? ` class="${cls}"` : ""} href="${url}" target="_blank" rel="noopener noreferrer">${label}${ARROW}</a>`;
 /* The PDF opens in its own tab: reading it should never cost a visitor the page. */
+const icon = (d) => `<svg class="icon" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="${d}"/></svg>`;
+const ICON = {
+  cv: icon("M6 1.5h8.2L20 7.3v13.2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2zm7.3 1.9v4.8h4.8zM7.5 12v1.7h9V12zm0 4.2v1.7h9v-1.7z"),
+  scholar: icon("M12 4 24 9.5 12 15 0 9.5zM5 13.5v4.3C6.7 19.4 9.2 20.3 12 20.3s5.3-.9 7-2.5v-4.3l-7 3.2zM24 9.45V17h-1.8v-6.7z"),
+  linkedin: icon("M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1.3 7.7V19h2.9V9.7zM6.75 5a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM10.1 9.7V19H13v-4.9c0-1.3.5-2.1 1.6-2.1s1.5.8 1.5 2.1V19H19v-5.5c0-2.7-1.3-4-3.3-4-1.4 0-2.3.7-2.8 1.5V9.7z"),
+  github: icon("M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.75 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.42-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"),
+  email: icon("M3.5 4h17A1.5 1.5 0 0 1 22 5.5v.9l-10 6.3L2 6.4v-.9A1.5 1.5 0 0 1 3.5 4zM22 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5V8.7l10 6.3z"),
+};
+const iconLink = (url, label, name) =>
+  `<a class="btn" href="${url}"${/^http/.test(url) ? ` target="_blank" rel="noopener noreferrer"` : ""}>${ICON[name]}<span>${label}</span></a>`;
 const cvLink = (base, cls) =>
-  `<a class="${cls}" href="${base}${urlOf("CV")}" target="_blank" rel="noopener">View CV</a>`;
+  `<a class="${cls}" href="${base}${urlOf("CV")}" target="_blank" rel="noopener">${ICON.cv}<span>View CV</span></a>`;
 
 /* ---- Section renderers ------------------------------------ */
 /* The bar at the top of every page: the name, the few sections a visitor looks
@@ -132,6 +143,8 @@ const MENU = [
   ["publications", "Publications"],
   ["contact", "Contact"],
 ];
+const SUN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg>`;
+const MOON = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.8 8.8 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1z"/></svg>`;
 const topbar = (home) =>
   `<div class="topbar"><div class="topbar-in">
       <a class="brand" href="${home || "#top"}"><span class="brand-name">${D.profile.name}</span><span class="brand-role">${D.profile.title.split(",")[0]}</span></a>
@@ -139,9 +152,9 @@ const topbar = (home) =>
         ${MENU.map(([id, label, cls]) => `<a${cls ? ` class="${cls}"` : ""} href="${home}#${id}">${label}</a>`).join("\n        ")}
       </nav>
       <button id="theme-toggle" type="button">
-        <span class="when-dark">&#9728;&#65038;</span><span class="when-light">&#9789;&#65038;</span>
+        <span class="when-dark">${SUN}</span><span class="when-light">${MOON}</span>
       </button>
-      ${cvLink(home, "btn btn-light btn-small")}
+      ${cvLink(home, "btn btn-bar")}
     </div></div>`;
 
 /* The last thing on the page: what he is looking for and how to reach him. The
@@ -151,7 +164,7 @@ const contact = (base) => {
   const mail = urlOf("Email");
   return `<p class="lead">${D.profile.contact}</p>
     <p class="mail"><a href="${mail}">${mail.replace("mailto:", "")}</a></p>
-    <div class="actions"><a class="btn btn-light" href="${mail}">Send an Email</a>${cvLink(base, "btn btn-line")}${outLink(urlOf("Scholar"), "Google Scholar", "btn btn-line")}${outLink(urlOf("LinkedIn"), "LinkedIn", "btn btn-line")}</div>`;
+    <div class="actions">${iconLink(mail, "Email", "email")}${iconLink(urlOf("LinkedIn"), "LinkedIn", "linkedin")}</div>`;
 };
 
 /* The first screen. Two buttons, the CV and the projects; the profiles and the
@@ -165,8 +178,7 @@ const masthead = (base) => `
         <p class="place">${D.profile.location}</p>
         <p class="statement">${D.profile.statement}</p>
         <p class="statement">${tidy(D.profile.bio)}</p>
-        <div class="actions">${cvLink(base, "btn btn-main")}<a class="btn" href="#projects">View Projects</a></div>
-        <div class="textlinks">${outLink(urlOf("Scholar"), "Google Scholar")}${outLink(urlOf("LinkedIn"), "LinkedIn")}${outLink(urlOf("GitHub"), "GitHub")}<a href="${urlOf("Email")}">Email</a></div>
+        <div class="actions">${cvLink(base, "btn btn-main")}<div class="textlinks">${iconLink(urlOf("LinkedIn"), "LinkedIn", "linkedin")}${iconLink(urlOf("Scholar"), "Google Scholar", "scholar")}${iconLink(urlOf("GitHub"), "GitHub", "github")}${iconLink(urlOf("Email"), "Email", "email")}</div></div>
       </div>
       <img class="avatar" src="${base}${D.profile.image}" alt="${attr(D.profile.name)}" width="320" height="427">
     </header>`;
@@ -452,7 +464,7 @@ const homeSections = (base) =>
   collect((add) => {
     add("research", D.profile.researchTitle, researchTable());
     add("projects", "Projects", `${cardGrid(base, base + "projects/")}
-    <p class="cta"><a href="${base}projects/">All projects, figures and code &rarr;</a></p>`);
+    <p class="cta"><a href="${base}projects/">All projects, figures and code${NEXT}</a></p>`);
     add("news", "News", news());
     add("experience", "Experience", roles(D.experience));
     add("education", "Education", education());
@@ -573,9 +585,14 @@ const keepTogether = (html) =>
                 )
                 .replace(/\u0001/g, '<span class="nb-wide">').replace(/\u0002/g, "</span>")
             )
-            .replace(LAST, (all, before, last) =>
-              shown(last).length <= 5 || (shown(last).length <= 11 && shown(before).length + 1 + shown(last).length <= 17) ? `${before}&nbsp;${last}` : all
-            )
+            .replace(LAST, (all, before, last) => {
+              const size = shown(before).length + 1 + shown(last).length;
+              if (shown(last).length <= 5 || (shown(last).length <= 11 && size <= 17)) return `${before}&nbsp;${last}`;
+              const [, word, tags] = last.match(/^([^<>]+)((?:<\/[a-z]+>)*)$/) || [];
+              return word && size <= 23 && !/[<>]/.test(before)
+                ? `<span class="nb-wide">${before} ${word}</span>${tags}`   // no word alone on the last line of a wide screen
+                : all;
+            })
     )
     .join("");
 
@@ -618,6 +635,7 @@ ${
 
     <link rel="icon" type="image/png" sizes="192x192" href="${base}assets/favicon.png?v=${ICON_V}" />
     <link rel="apple-touch-icon" href="${base}assets/favicon.png?v=${ICON_V}" />
+    <link rel="preload" href="${base}assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="${base}assets/style.css?v=${CSS_V}" />
 
     <script type="application/ld+json">
@@ -737,7 +755,7 @@ fs.writeFileSync(
     bar: topbar("/"),
     jsonLd: personJsonLd(),
     body: column(`<header class="pagehead"><h1>Page not found</h1><p class="lead">The link may be old or mistyped.</p>
-      <div class="actions"><a class="btn btn-main" href="/">Home page</a><a class="btn" href="/projects/">Projects</a></div></header>`) + band(),
+      <div class="actions"><a class="btn" href="/">Home page</a><a class="btn" href="/projects/">Projects</a></div></header>`) + band(),
   })
 );
 

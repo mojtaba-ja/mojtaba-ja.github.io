@@ -37,9 +37,9 @@ const profile = {
   // screen: a technical term, never a sentence or a software name.
   researchTitle: `Current Research`,
   researchPoints: [
-    { topic: "Trajectory prediction", points: ["Roadside LiDAR", "Transformer models", "Intersection safety"] },
-    { topic: "Travel demand", points: ["Origin-destination flows", "Long-term forecasting", "Graph neural networks"] },
-    { topic: "Urban digital twins", points: ["3D city models", "Pedestrian wind hazard", "Hurricane winds"] },
+    { topic: "Trajectory Prediction", points: ["Roadside LiDAR", "Transformer Models", "Intersection Safety"] },
+    { topic: "Travel Demand", points: ["Origin-Destination Flows", "Long-Term Forecasting", "Graph Neural Networks"] },
+    { topic: "Urban Digital Twins", points: ["3D City Models", "Pedestrian Wind Hazard", "Hurricane Winds"] },
   ],
 };
 

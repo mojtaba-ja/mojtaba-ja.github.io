@@ -1,7 +1,13 @@
 /* ============================================================
-   Palette. Navy panels, serif titles, one accent: change
+   Palette. Navy panels, one font, one accent: change
    --navy, --link and --section together, in both themes.
    ============================================================ */
+@font-face {
+  font-family: "Geist";
+  src: url("fonts/geist.woff2") format("woff2");
+  font-weight: 400 600;   /* one file holds every weight between these */
+  font-display: swap;
+}
 /* Light or dark follows the visitor's device setting: a short script in the head
    (build.js) sets data-theme on <html>. The button switches to the other one.
    With JavaScript off the page is light. */
@@ -20,12 +26,17 @@
   --on-navy-body:  #d7e0e6;
   --on-navy-line:  #4a6076;
   --on-navy-muted: #a9bac7;
+  --on-navy-edge:  #a9cbe6;   /* outlines of the theme button and the Contact buttons */
+  /* Two sizes for all normal text; titles have their own. */
+  --read:  1.0625rem;   /* 17px: sentences, bullets, schools, authors */
+  --small:  .9375rem;   /* 15px: dates, links, menu, buttons, last line */
 
-  --serif: Georgia, "Iowan Old Style", "Noto Serif", "Times New Roman", serif;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  /* One font for everything, served from this site, so every device shows the
+     same page. The others stand in only while it loads. */
+  --sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
   color-scheme: light;
-  font-variant-numeric: lining-nums;   /* Georgia's own numbers hang below the line, which looks wrong in CS3 or 3D */
+  font-variant-numeric: lining-nums;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -52,12 +63,6 @@
   color-scheme: dark;
 }
 
-/* Apple's Georgia may have only the hanging numbers, so there the digits come from Times. */
-@font-face { font-family: "Even digits"; src: local("Times New Roman"), local("TimesNewRomanPSMT"); unicode-range: U+30-39; }
-@supports (font: -apple-system-body) {
-  :root { --serif: "Even digits", Georgia, "Iowan Old Style", "Noto Serif", "Times New Roman", serif; }
-}
-
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -79,7 +84,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-
 .statement a, .body p a, .body li a, .pub-venue a { text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
 .statement a:hover, .body p a:hover, .body li a:hover, .pub-venue a:hover { text-decoration-color: currentColor; }
 
-h1, h2, h3 { margin: 0; color: var(--text); font-family: var(--serif); font-weight: 400; }
+h1, h2, h3 { margin: 0; color: var(--text); font-weight: 600; }
 p, ul, figure { margin: 0; }
 strong { font-weight: 600; }
 .muted { color: var(--muted); }
@@ -92,22 +97,20 @@ strong { font-weight: 600; }
   justify-content: center;
   min-height: 46px;
   padding: .7rem 1.4rem;
-  border: 1px solid var(--line-2);
+  border: 1.6px solid var(--link);
   border-radius: 999px;
-  color: var(--text);
-  font-size: .95rem;
+  color: var(--link);
+  font-size: var(--small);
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
 }
-.btn:hover { border-color: var(--link); text-decoration: none; }
-.btn-main { background: var(--navy); border-color: var(--navy); color: #fff; }
+.btn:hover, #theme-toggle:hover { background: rgba(127, 165, 200, .18); text-decoration: none; }
+.band .btn, .btn-bar { border-color: var(--on-navy-edge); color: var(--on-navy); }
+.btn-main { background: var(--navy); border-color: var(--navy); color: #fff; }   /* the main button */
 .btn-main:hover { background: #24496b; border-color: #24496b; }
-.btn-small { min-height: 40px; padding: .5rem 1.1rem; font-size: .88rem; }
-.btn-light { background: #fff; border-color: #fff; color: #18324a; }
-.btn-light:hover { background: #e6ecf0; border-color: #e6ecf0; }
-.btn-line { border-color: var(--on-navy-line); color: #fff; }
-.btn-line:hover { border-color: #fff; }
+.btn-bar { min-height: 40px; padding: .45rem 1.05rem; }
+.icon { flex: none; width: 1.1em; height: 1.1em; margin-right: .5em; vertical-align: -.17em; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 
 /* ---------- Top bar ---------- */
@@ -126,9 +129,9 @@ strong { font-weight: 600; }
 }
 .brand { margin-right: auto; color: var(--on-navy); white-space: nowrap; }
 .brand:hover { text-decoration: none; }
-.brand-name { display: block; font-family: var(--serif); font-size: 1.2rem; line-height: 1.2; }
+.brand-name { display: block; font-size: 1.2rem; font-weight: 600; line-height: 1.2; }
 .brand-role { display: block; margin-top: 2px; color: var(--on-navy-body); font-size: .84rem; font-weight: 500; line-height: 15px; }   /* never in capitals: they would turn Ph.D. into PH.D. */
-.topnav { display: flex; gap: 1.5rem; margin-right: .5rem; font-size: .92rem; font-weight: 500; }   /* on a wide screen the theme button stands as far from the last word as the words from each other */
+.topnav { display: flex; gap: 1.5rem; margin-right: .5rem; font-size: var(--small); font-weight: 500; }   /* on a wide screen the theme button stands as far from the last word as the words from each other */
 .topnav a { color: var(--on-navy); padding: .4rem 0; white-space: nowrap; }
 .topbar a:focus-visible, .topbar button:focus-visible { outline-color: var(--on-navy); }
 
@@ -138,14 +141,14 @@ strong { font-weight: 600; }
   width: 40px;
   height: 40px;
   padding: 0;
-  border: 1px solid #8ea1b3;
+  border: 1.6px solid var(--on-navy-edge);
   border-radius: 50%;
   background: transparent;
   color: var(--on-navy);
-  font: 1.05rem/1 var(--sans);
+  line-height: 0;
   cursor: pointer;
 }
-#theme-toggle:hover { border-color: var(--on-navy); }
+#theme-toggle svg { width: 18px; height: 18px; vertical-align: middle; }
 #theme-toggle .when-dark { display: none; }
 :root[data-theme="dark"] #theme-toggle .when-light { display: none; }
 :root[data-theme="dark"] #theme-toggle .when-dark { display: inline; }
@@ -161,18 +164,16 @@ strong { font-weight: 600; }
 .avatar { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 30%; border-radius: 8px; }
 .eyebrow { color: var(--link); font-size: .8rem; font-weight: 600; letter-spacing: .14em; line-height: 1.4; text-transform: uppercase; }
 /* The full name stays on one line on every screen: its size is the width of its
-   column divided by 12.1. The name is at most 11.85 times its font size, in the
-   widest font (Noto Serif, on Android). */
+   column divided by 12.1. Measure again after a font change. */
 h1 { font-size: 3.6rem; letter-spacing: -.028em; line-height: 1.05; }
 .masthead h1 { margin-top: 1.25rem; white-space: nowrap; }
-.role { margin-top: 1.35rem; color: var(--link); font-family: var(--serif); font-size: 1.75rem; line-height: 1.2; }
+.role { margin-top: 1.35rem; color: var(--link); font-size: 1.75rem; font-weight: 500; line-height: 1.2; }
 .place { margin-top: 1.2rem; color: var(--muted); font-weight: 600; }
 /* the two summary sentences always look the same: change them together */
-.statement { margin-top: .9rem; font-size: 1.0625rem; }
-.place + .statement { margin-top: 1.2rem; }
-.masthead .actions { margin-top: 1.7rem; }
-.textlinks { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; margin-top: 1.1rem; font-size: .92rem; font-weight: 600; }
-.textlinks a { padding: .3rem 0; }
+.statement { margin-top: .9rem; font-size: var(--read); }
+.place + .statement { margin-top: 2.5rem; }
+.masthead .actions { margin-top: 2.875rem; }
+.textlinks { display: contents; }   /* on phones these are plain links beside the photo */
 
 /* the top of the Projects page and of the page-not-found page */
 .pagehead { padding: 3.6rem 0 2.6rem; }
@@ -195,7 +196,7 @@ h2 { font-size: 2.5rem; letter-spacing: -.02em; line-height: 1.08; }
 .topic + .topic { border-left: 1px solid var(--on-navy-line); }
 .topic h3 { margin-bottom: 1em; font-size: 1.5rem; line-height: 1.25; }
 .topic ul { padding-left: 1.1rem; }
-.topic li { margin: .4rem 0; font-size: 1.05rem; line-height: 1.5; }
+.topic li { margin: .4rem 0; font-size: var(--read); line-height: 1.5; }
 .topic li:last-child { margin-bottom: 0; }
 
 /* ---------- Rows: date or label, text, links ---------- */
@@ -211,23 +212,23 @@ h2 { font-size: 2.5rem; letter-spacing: -.02em; line-height: 1.08; }
 .row:last-child { padding-bottom: 0; }
 /* no links in these: the text runs to the right edge */
 .plain, #experience .row, #education .row, #teaching .row, #mentoring .row, #awards .row, #funding .row { grid-template-columns: 170px minmax(0, 1fr); }
-.when { margin-right: -12px; color: var(--muted); font-size: .92rem; font-weight: 600; line-height: 1.5; white-space: nowrap; }   /* Macs have wider fonts: room for the longest label */
+.when { margin-right: -12px; color: var(--muted); font-size: var(--small); font-weight: 600; line-height: 1.5; white-space: nowrap; }   /* Macs have wider fonts: room for the longest label */
 .plain { padding: 1.05rem 0; }
 .plain .when { line-height: 1.68; }
 
-.row-title { font-size: 1.3rem; letter-spacing: -.008em; line-height: 1.3; }
+.row-title { font-size: 1.2rem; letter-spacing: -.008em; line-height: 1.3; }
 .row-title a { color: var(--text); }
 .row-title a:hover { color: var(--link); }
 .org { margin-top: .4rem; font-weight: 600; }
-.pub-authors { margin-top: .5rem; font-size: .97rem; }
-.pub-venue { margin-top: .15rem; color: var(--muted); font-size: .97rem; }
+.pub-authors { margin-top: .5rem; font-size: var(--read); }
+.pub-venue { margin-top: .15rem; color: var(--muted); font-size: var(--read); }
 .row-title + .pub-venue { margin-top: .4rem; }
 .org + .pub-venue { margin-top: .25rem; }
 .body ul { margin-top: .7rem; padding-left: 1.1rem; }
-.body li { margin: .4rem 0; font-size: .97rem; }
+.body li { margin: .4rem 0; font-size: var(--read); }
 .body li:last-child { margin-bottom: 0; }
 
-.row-links { display: flex; flex-direction: column; align-items: flex-end; font-size: .92rem; font-weight: 600; white-space: nowrap; }
+.row-links { display: flex; flex-direction: column; align-items: flex-end; font-size: var(--small); font-weight: 600; white-space: nowrap; }
 .row-links a, .cite { padding: .2rem 0; }
 .cite { border: 0; background: none; color: var(--link); font: inherit; cursor: pointer; }
 .cite:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -278,7 +279,7 @@ a.card:hover .card-media img { transform: scale(1.03); }
 .card-kind { display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .6rem; color: var(--muted); font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .card-kind .badge { margin: -3px 0; }   /* cards with and without a badge keep the same first line */
 .card-kind .arrow { margin-left: -.3em; }
-.card-title { color: var(--text); font-family: var(--serif); font-size: 1.15rem; line-height: 1.3; }
+.card-title { color: var(--text); font-size: 1.15rem; font-weight: 600; line-height: 1.3; }
 .card-wide .card-title { font-size: 1.3rem; }
 .card-text { font-size: .92rem; line-height: 1.5; }
 .cta { margin-top: 1.5rem; font-weight: 600; }
@@ -294,7 +295,7 @@ a.card:hover .card-media img { transform: scale(1.03); }
 .project { padding: 2.4rem 0; }
 .project .row-title { font-size: 1.5rem; }
 .body .hook { margin-top: .6rem; color: var(--text); font-size: 1.0625rem; }
-.body .hook + p:not(.pub-venue), .row-title + p:not(.hook) { margin-top: .5rem; font-size: .97rem; }
+.body .hook + p:not(.pub-venue), .row-title + p:not(.hook) { margin-top: .5rem; font-size: var(--read); }
 .fig { margin-top: 1.4rem; }
 .fig img, video.demo { display: block; width: 100%; height: auto; border: 1px solid var(--line-2); border-radius: 8px; background: var(--card); }
 .fig figcaption { margin-top: .6rem; color: var(--muted); font-size: .88rem; line-height: 1.5; }
@@ -319,7 +320,7 @@ dialog.lightbox img { display: block; max-width: 96vw; max-height: 94vh; width: 
 .mail a:hover { text-decoration-color: currentColor; }
 .band .actions { margin-top: 2rem; }
 @media screen {
-  .band .actions { display: grid; grid-template-columns: repeat(4, minmax(0, 11rem)); }
+  .band .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 11rem)); }
   .band .btn { padding-left: .5rem; padding-right: .5rem; }
 }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1.5rem; margin-top: 2.4rem; padding-top: 1.1rem; border-top: 1px solid var(--on-navy-line); color: var(--on-navy-muted); font-size: .9rem; }
@@ -342,7 +343,6 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
   .masthead { grid-template-columns: minmax(0, 1fr) 28vw; gap: 3rem; }
   .masthead h1 { font-size: min(3.6rem, calc((72vw - 96px) / 12.1)); }
   .role { font-size: 1.55rem; }
-  .statement { font-size: 1.125rem; }
   .topnav { gap: 1.1rem; }
   .topnav .wide { display: none; }
   h2 { font-size: 2.3rem; }
@@ -395,19 +395,14 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
   .topnav a { padding: .4rem 0; }
   .masthead { grid-template-columns: minmax(0, 1fr) auto; align-items: start; padding: 1.25rem 0 2.25rem; }
   .avatar { width: auto; height: calc(100vh - 120px); height: calc(100svh - 120px); min-height: 150px; max-height: 320px; }
-  section { padding: 2rem 0; }
+  section { padding: 1.85rem 0; }
   .pagehead { padding: 1.5rem 0; }
-  .content, .band .lead { margin-top: 1.5rem; }
+  .content, .band .lead { margin-top: 1.4rem; }
   .band { padding: 1.1rem 0 .6rem; }
   .band .actions { margin-top: 1rem; }
   footer { margin-top: .9rem; padding-top: .5rem; }
 }
 @media screen and (min-width: 860px) and (max-height: 480px) { .topics { padding: 1.5rem 0; } }
-/* four Contact buttons still fit in one row here, a little smaller */
-@media screen and (min-width: 640px) and (max-width: 759px) {
-  .band .actions { gap: .6rem; }
-  .band .btn { font-size: .88rem; }
-}
 /* phones */
 @media screen and (max-width: 639px) {
   /* the name runs across, then the photo beside the title and the links, so the
@@ -418,14 +413,13 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
   .masthead h1 { margin-top: .7rem; font-size: min(2.9rem, calc((100vw - 40px) / 12.1)); line-height: 1.15; }
   .identity > .role { grid-area: 3 / 1; margin-top: 1rem; font-size: min(1.4rem, calc((100vw - 40px) / 17.6)); line-height: 1.3; }
   .identity > .place { grid-area: 4 / 1; margin-top: .6rem; font-size: min(1rem, calc((100vw - 40px) / 22)); }
-  .identity > .textlinks { grid-area: 5 / 1; align-self: end; flex-direction: column; gap: 0; margin-top: .6rem; }
+  .identity .textlinks { display: flex; grid-area: 5 / 1; align-self: end; flex-direction: column; margin-top: .6rem; }
   .avatar { grid-area: 3 / 2 / 6 / 3; justify-self: end; max-width: 172px; margin-top: 1.1rem; }
-  .place + .statement { margin-top: 1.4rem; }
   .statement { line-height: 1.5; }
-  .masthead .actions { gap: .6rem; margin-top: 1.4rem; }
-  .masthead .actions .btn { flex: 1 1 auto; padding-left: .75rem; padding-right: .75rem; }
-  .textlinks a { padding: .35rem 0; }
-  .topbar .btn-small { display: none; }   /* the same button is right below */
+  .topbar .btn-bar { display: none; }   /* the same button is right below */
+  .masthead .actions { display: contents; }
+  .masthead .actions > .btn { grid-column: 1 / -1; margin-top: 2.5rem; }
+  .textlinks .btn, .textlinks .btn:hover { display: block; min-height: 0; padding: .35rem 0; border: 0; background: none; line-height: 1.55; }
   h1 { font-size: 2.3rem; }
   h2 { font-size: min(2.3rem, calc((100vw - 40px) / 13.6)); }   /* never larger than the name */
   .topic h3 { font-size: min(1.25rem, calc((100vw - 88px) / 13)); }
@@ -460,6 +454,13 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
 }
 @media screen and (max-width: 345px) { .topnav { gap: .3rem; font-size: .82rem; } }
 
+/* tablets: slightly tighter buttons, so all of them stay in one row */
+@media screen and (min-width: 640px) and (max-width: 1140px) {
+  .masthead .actions { gap: .4rem; }
+  .masthead .btn { padding-left: 1.25vw; padding-right: 1.25vw; font-size: clamp(.8rem, 1.75vw, var(--small)); }
+  .masthead .icon { display: none; }
+}
+
 /* ---------- Print: a clean paper version ---------- */
 @media print {
   :root, :root[data-theme="dark"] {
@@ -469,7 +470,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
     font-size: 9.5pt;
     line-height: 1.4;
   }
-  .topbar, .actions, .textlinks, .arrow, .cta, .sectionnav, .cite, .card-text, .card video { display: none; }
+  .topbar, .btn, .actions, .textlinks, .arrow, .cta, .sectionnav, .cite, .card-text, .card video { display: none; }
   .container { max-width: none; padding: 0; }
   .masthead { grid-template-columns: 1fr 110px; gap: 1.5rem; padding: 0 0 1rem; align-items: start; }
   .masthead h1, h1 { margin-top: .3rem; font-size: 22pt; }
