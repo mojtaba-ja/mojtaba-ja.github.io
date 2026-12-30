@@ -11,23 +11,21 @@
   html, body { margin: 0; overflow: hidden; }
   body { position: relative; width: 1200px; height: 630px; background: #18324a; color: #fff;
          font-family: "Geist", "Segoe UI", sans-serif; }
-  .photo { position: absolute; left: 0; top: 0; width: 392px; height: 630px;
-           background: url(../assets/profile.jpg) center top / 420px auto no-repeat; }
-  .text { position: absolute; left: 446px; top: 84px; width: 700px; }
-  h1 { font: 600 58px/1.08 "Geist", sans-serif; letter-spacing: -1.6px; margin: 0; white-space: nowrap; }
+  /* Everything stands in the middle 630 px, so an app that cuts the picture to a square loses nothing. */
+  .card { position: absolute; left: 285px; top: 0; width: 630px; text-align: center; }
+  .photo { width: 252px; height: 280px; margin: 28px auto 0; border-radius: 10px;
+           background: url(../assets/profile.jpg) 50% 12% / 280px auto no-repeat; }
+  h1 { font: 600 50px/1.1 "Geist", sans-serif; letter-spacing: -1.4px; margin: 20px 0 0; white-space: nowrap; }
   p { margin: 0; }
-  .title { margin-top: 12px; font-size: 33px; line-height: 1.3; color: #d7e0e6; }
-  .statement { margin-top: 28px; padding-top: 26px; border-top: 2px solid #4a6076;
-               font-size: 39px; line-height: 1.27; font-weight: 600; }
-  .topics { margin-top: 24px; font-size: 31px; line-height: 1.35; color: #d7e0e6; }
-  .url { margin-top: 20px; font-size: 31px; color: #a9cbe6; }
+  .title { margin-top: 8px; font-size: 28px; line-height: 1.3; color: #d7e0e6; }
+  .statement { margin-top: 16px; font-size: 30px; line-height: 1.25; font-weight: 600; }
+  .topics { margin-top: 12px; font-size: 26px; line-height: 1.3; color: #a9cbe6; }
 </style>
-<div class="photo"></div>
-<div class="text">
+<div class="card">
+  <div class="photo"></div>
   <h1>Mojtaba Jafarian Abyaneh</h1>
   <p class="title">Ph.D. Candidate, Transportation Engineering<br>Florida Atlantic University</p>
-  <p class="statement">AI models and digital twins for safer, more resilient city streets</p>
+  <p class="statement">AI models and digital twins for<br>safer, more resilient city streets</p>
   <p class="topics">Traffic Safety · ITS · LiDAR · GIS</p>
-  <p class="url">mojtaba-ja.github.io</p>
 </div>
 </html>
