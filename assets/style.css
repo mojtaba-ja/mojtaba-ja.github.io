@@ -387,7 +387,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
   .masthead { grid-template-columns: minmax(0, 1fr) 28vw; gap: 2rem; padding: 2.5rem 0 3rem; align-items: start; }
   .masthead h1 { font-size: calc((72vw - 72px) / 12.1); }
   h2 { font-size: min(2.3rem, calc((72vw - 72px) / 13.6)); }   /* never larger than the name */
-  .role { font-size: 1.35rem; }
+  .role { font-size: min(1.35rem, calc((72vw - 72px) / 21)); }   /* one line, down to the narrowest */
   .topnav { max-width: none; justify-content: flex-start; gap: clamp(1rem, 2.6vw, 1.6rem); }
   .topnav .wide { display: inline; }
 }
