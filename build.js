@@ -497,8 +497,13 @@ const sectionNav = (sections, extra) =>
   ].join("")}</nav>`;
 
 /* Every section reads the same way: the title on top, its rows under it. */
+/* The Publications title carries a button to the whole list on Google Scholar. */
+const titleRow = (x) =>
+  x.id === "publications"
+    ? `<div class="title-row"><h2>${x.title}</h2>${iconLink(urlOf("Scholar"), "All on Google Scholar", "scholar")}</div>`
+    : `<h2>${x.title}</h2>`;
 const sectionHtml = (x) =>
-  `<section id="${x.id}"><h2>${x.title}</h2><div class="content">${x.inner}</div></section>`;
+  `<section id="${x.id}">${titleRow(x)}<div class="content">${x.inner}</div></section>`;
 
 /* The text column in the middle of the window. */
 const column = (html) => `<div class="container">\n${html}\n</div>`;
