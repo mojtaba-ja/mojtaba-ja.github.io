@@ -283,7 +283,7 @@ a.card:hover .card-media img { transform: scale(1.03); }
 .card-kind .arrow { margin-left: -.3em; }
 .card-title { color: var(--text); font-size: 1.15rem; font-weight: 600; line-height: 1.3; }
 .card-wide .card-title { font-size: 1.3rem; }
-.card-text { font-size: .92rem; line-height: 1.5; }
+.card-text { font-size: var(--small); line-height: 1.5; }
 .cta { margin-top: 1.5rem; font-weight: 600; }
 .cta a { display: inline-block; padding: .3rem 0; }
 @media (prefers-reduced-motion: reduce) {
@@ -292,7 +292,7 @@ a.card:hover .card-media img { transform: scale(1.03); }
 }
 
 /* ---------- The Projects page ---------- */
-.sectionnav { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; margin: 2rem 0 2.2rem; font-size: .92rem; font-weight: 600; }
+.sectionnav { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; margin: 2rem 0 2.2rem; font-size: var(--small); font-weight: 600; }
 .sectionnav a { padding: .3rem 0; }
 .project { padding: 2.4rem 0; }
 .project .row-title { font-size: 1.5rem; }
@@ -325,7 +325,7 @@ dialog.lightbox img { display: block; max-width: 96vw; max-height: 94vh; width: 
   .band .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 11rem)); }
   .band .btn { padding-left: .5rem; padding-right: .5rem; }
 }
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1.5rem; margin-top: 2.4rem; padding-top: 1.1rem; border-top: 1px solid var(--on-navy-line); color: var(--on-navy-muted); font-size: .9rem; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1.5rem; margin-top: 2.4rem; padding-top: 1.1rem; border-top: 1px solid var(--on-navy-line); color: var(--on-navy-muted); font-size: var(--small); }
 .band-end { margin-top: 3.6rem; padding: 1.3rem 0; }
 .band-end footer { margin-top: 0; padding-top: 0; border-top: 0; }
 

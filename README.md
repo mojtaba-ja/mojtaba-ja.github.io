@@ -22,6 +22,17 @@ Live in about a minute.
 
 ---
 
+## Look
+
+- One font for titles and text: Geist, in `assets/fonts/` with its free license, so the site
+  looks the same on every device. It holds the Latin letters only. A sign it lacks, such as an
+  arrow, is drawn as a small SVG in `build.js` (`ARROW`, `NEXT`, `SUN`, `MOON`, `ICON`).
+- The two sizes for normal text are `--read` and `--small` at the top of `assets/style.css`.
+- Buttons are outlines with an icon, made by `iconLink()` in `build.js`. View CV is the only filled one.
+- The site opens light or dark after the visitor's device; the button in the top bar switches it.
+
+---
+
 ## Add a paper
 
 Paste into the `publications` list in `assets/data.js`, at the top of its own

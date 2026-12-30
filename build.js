@@ -632,7 +632,8 @@ ${
     <meta property="og:url" content="${canonical}" />
     <meta property="og:image" content="${ogImg}" />${ogImage ? `
     <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />` : ""}
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${attr(title)}" />` : ""}
     <meta name="twitter:card" content="${ogImage ? "summary_large_image" : "summary"}" />
     <meta name="twitter:title" content="${attr(title)}" />
     <meta name="twitter:description" content="${attr(description)}" />
