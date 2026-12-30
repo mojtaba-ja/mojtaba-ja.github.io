@@ -20,9 +20,6 @@ const profile = {
   // The first sentence under the name: what the research builds and why, for all
   // three lines (author, 2026-12-21). Keep it short enough for one desktop line.
   statement: `My research develops AI models and digital twins for safer, more resilient city streets.`,
-  // Shown in the Contact band, above the email address and the buttons. Change it
-  // when the internship is settled.
-  contact: `I am looking for a Summer 2027 internship in transportation or civil engineering.`,
   // With whom, where, and the funding.
   bio: `I work with Dr. Jinwoo Jang in the
         <a href="https://www.fau.edu/research/smart/" target="_blank" rel="noopener">Institute for Smarter Cities, Spaces, and Health <span class="nw">(I-SMART)</span></a>

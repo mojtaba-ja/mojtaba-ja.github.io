@@ -204,7 +204,6 @@ All in `profile` in `assets/data.js`:
   topics, three points each, two or three words a point, so each stays on one line.
 - `description`: the text apps and search engines show under the link. It stands
   alone there, so it is separate from `bio`.
-- `contact`: the sentence in the Contact band. Change it when the internship is settled.
 
 ## Page order and the menus
 

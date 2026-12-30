@@ -157,13 +157,11 @@ const topbar = (home) =>
       ${cvLink(home, "btn btn-bar")}
     </div></div>`;
 
-/* The last thing on the page: what he is looking for and how to reach him. The
-   address is written out too: on a computer without a mail program the button does
-   nothing, and a reader can still copy it. */
+/* The last thing on the page: two buttons. A printed page has no buttons, so the
+   address is written out there. */
 const contact = (base) => {
   const mail = urlOf("Email");
-  return `<p class="lead">${D.profile.contact}</p>
-    <p class="mail"><a href="${mail}">${mail.replace("mailto:", "")}</a></p>
+  return `<p class="on-paper">${mail.replace("mailto:", "")}</p>
     <div class="actions">${iconLink(mail, "Email", "email")}${iconLink(urlOf("LinkedIn"), "LinkedIn", "linkedin")}</div>`;
 };
 
