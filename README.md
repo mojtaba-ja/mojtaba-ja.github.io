@@ -230,7 +230,8 @@ Awards are `{ date, name, detail }` and funding is `{ agency, name, detail }`; `
 is optional. A paper's year is read from the end of its venue text and shown on the left.
 
 The colors are at the top of `assets/style.css`, light and dark. To change the accent,
-change `--navy`, `--link` and `--section` together in both themes.
+change `--navy`, `--link`, `--section` and the `--box` colors (Current Research) together
+in both themes.
 
 ## Add a news item
 

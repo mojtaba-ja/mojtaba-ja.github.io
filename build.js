@@ -186,7 +186,7 @@ const masthead = (base) => `
    nav and the page can never drift apart. */
 /* What he works on: the topics side by side, each with a few short points. */
 const researchTable = () =>
-  `<div class="panel topics">${D.profile.researchPoints
+  `<div class="topics">${D.profile.researchPoints
     .map((t) => `<div class="topic"><h3>${t.topic}</h3><ul>${t.points.map((p) => `<li>${p}</li>`).join("")}</ul></div>`)
     .join("")}</div>`;
 
