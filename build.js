@@ -125,7 +125,7 @@ const ICON = {
 const iconLink = (url, label, name) =>
   `<a class="btn" href="${url}"${/^http/.test(url) ? ` target="_blank" rel="noopener noreferrer"` : ""}>${ICON[name]}<span>${label}</span></a>`;
 const cvLink = (base) =>
-  `<a class="btn btn-main" href="${base}${urlOf("CV")}" target="_blank" rel="noopener">${ICON.cv}<span>View CV</span></a>`;
+  `<a class="btn" href="${base}${urlOf("CV")}" target="_blank" rel="noopener">${ICON.cv}<span>View CV</span></a>`;
 
 /* ---- Section renderers ------------------------------------ */
 /* The bar at the top of every page: the name, the few sections a visitor looks

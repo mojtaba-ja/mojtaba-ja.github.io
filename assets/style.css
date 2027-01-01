@@ -115,8 +115,6 @@ strong { font-weight: 600; }
 }
 .btn:hover, #theme-toggle:hover { background: rgba(127, 165, 200, .18); text-decoration: none; }
 .band .btn { border-color: var(--on-navy-edge); color: var(--on-navy); }
-.btn-main { background: var(--navy); border-color: var(--navy); color: #fff; }   /* the main button */
-.btn-main:hover { background: #24496b; border-color: #24496b; }
 .icon { flex: none; width: 1.1em; height: 1.1em; margin-right: .5em; vertical-align: -.17em; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 
