@@ -80,7 +80,7 @@ const interests = [
                     EXCEPTION: when a paper has no working DOI, the best stable
                     record takes slot 1 instead. grey-system-two-stage is the one
                     case - its DOI (10.22075/jrce.2016.369) points at a journal
-                    server that is offline, so DOAJ leads.
+                    server that is often offline, so DOAJ leads.
    status        -> colored badge: "published" | "review" | "preprint" | "prep"
    slug          -> the permalink, e.g. /pub/sipt-multi-agent/
    abstract      -> VERBATIM published abstract, or null. Kept as a record only:
@@ -238,11 +238,10 @@ const publications = [
   doi     = {10.22075/jrce.2016.369}
 }`,
     status: "published",
-    // The journal server was offline when this entry was written, so DOAJ stood
-    // in. Rechecked 2026-09-10: the DOI resolves again, to the journal's own
-    // article page, so every paper on the site now carries a DOI and nothing else.
+    // The journal server goes offline from time to time (again on 2027-01-01), so
+    // the DOAJ record, which is always reachable, leads here instead of the DOI.
     links: [
-      { label: "DOI", url: "https://doi.org/10.22075/jrce.2016.369" },
+      { label: "DOAJ", url: "https://doaj.org/article/7dff699120cd4ba3ba2336eb9725b1a9" },
       { label: "Scholar", url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VOvMEmIAAAAJ&citation_for_view=VOvMEmIAAAAJ:d1gkVwhDpl0C" },
     ],
     // Verbatim published abstract. Open access (DOAJ).
